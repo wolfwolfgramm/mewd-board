@@ -163,9 +163,8 @@ i{font-style:normal}.short{display:none}
 #first{display:none}#veil{position:absolute;inset:0;z-index:31;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}#veil.on{opacity:1}
 @media (orientation:portrait){html.intro.intro,.intro body,.intro #stage{background:#000}.intro #padside,.intro #cap,.intro #now,.intro #hint{visibility:hidden}
  .intro #c,.intro #first{inset:auto;left:0;top:100%;width:100vw;height:var(--long);transform-origin:0 0;transform:rotate(-90deg)}
- .intro #first{display:block;position:absolute;z-index:30;color:#fff;text-align:center;pointer-events:auto;outline-offset:-6px;background:linear-gradient(#0000 64%,#0006 76%,#000b 86%,#000 calc(100% - var(--gap,0px)))}
- #first span{position:absolute;left:0;right:0;top:77.5%;font-size:18px;font-weight:650;color:#ffd9ec;text-shadow:0 1px 8px #000;animation:tapme 2.4s ease-in-out infinite}}
-@keyframes tapme{50%{opacity:.5}}@media (prefers-reduced-motion:reduce){#first span{animation:none}#veil{transition:none}}
+ .intro #first{display:block;position:absolute;z-index:30;color:#fff;text-align:center;pointer-events:auto;outline-offset:-6px;background:linear-gradient(#0000 64%,#0006 76%,#000b 86%,#000 calc(100% - var(--gap,0px)))}}
+@media (prefers-reduced-motion:reduce){#veil{transition:none}}
 /* ---------- a computer: the same view, with everything grown to suit the window (--u is one phone dot) ---------- */
 .desk{--u:clamp(1px,min(100vw/1150,100vh/640),2px);--m:calc(12*var(--u))}
 .wide.desk .long{display:none}.wide.desk .short{display:inline}
@@ -230,7 +229,7 @@ i{font-style:normal}.short{display:none}
 .wide .pad.wet .next{color:#bfeaff;opacity:1}.wide .pad.wet:not(.down){box-shadow:inset 0 0 0 1.5px #8fd6ff}.desk .pad.wet:not(.down){box-shadow:inset 0 0 0 calc(1.5*var(--u)) #8fd6ff}
 @container pad (max-height:385px){.wide:not(.desk) .word{padding-top:4px;padding-bottom:3px}.wide:not(.desk) .word kbd{font-size:12px}}
 </style></head><body>
-<button id="first"><span>Tap to play</span></button><div id="veil"></div>
+<button id="first" aria-label="Open the pads"></button><div id="veil"></div>
 <div id="padside"><div id="pad">
 <div class="sets" id="sets" role="group" aria-label="Music sets"></div>
 <div class="screen"><canvas id="scope"></canvas><div class="say" id="say" role="status">Press Play set, or tap the pads</div><div class="bpmbig" id="big"></div></div>
