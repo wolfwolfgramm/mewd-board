@@ -141,7 +141,7 @@ i{font-style:normal}.short{display:none}
 /* talking to Mew: Mew alone in the middle, words where the pads were */
 .wide #talkbtn{position:absolute;left:calc(12px + var(--L));top:calc(62px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
 /* listen mode: Mew dances behind transparent mic pads */
-.wide #listenbtn{position:absolute;left:calc(12px + var(--L));top:calc(112px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+.wide #listenbtn{position:absolute;left:calc(12px + var(--L));top:calc(112px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;z-index:4;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
 .wide #play[aria-pressed=true]~#listenbtn{display:none}
 .wide.listening #play,.wide.listening #now,.wide.listening #speed,.wide.listening .chk{display:none}
 .wide.listening .listen{display:contents}.wide.listening .pads{display:none}
