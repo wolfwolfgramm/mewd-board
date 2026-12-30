@@ -58,6 +58,15 @@ input[type=range]{width:100%;margin:0;accent-color:var(--glacier);height:24px;to
 .chk{display:flex;gap:9px;align-items:center;font-size:clamp(14px,1.6cqw,17px)}
 .chk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--glacier)}
 /* talking to Mew: the pads make room for words */
+/* Listen mode */
+#listenbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
+#listenbtn[aria-pressed=true]{background:var(--glacier);color:#fff}
+.listen{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:clamp(8px,1.6cqh,18px)}
+.listening .listen{display:flex}.listening .pads{display:none}.listening .sets{display:none}
+.listen-vis{flex:1 1 0;min-height:0;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:clamp(7px,1.4cqw,16px)}
+.mic-pad{--glow:0;border-radius:14px;background:hsl(var(--h) calc(60% + 32%*var(--glow)) calc(90% - 40%*var(--glow)));box-shadow:0 0 calc(20px*var(--glow)) hsl(var(--h) 90% 70%/.5);transition:background .08s;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(10px,1.6cqw,16px);color:hsl(var(--h) 60% calc(70% - 40%*var(--glow)));overflow:hidden;position:relative}
+.mic-pad::before{content:"";position:absolute;inset:0;background:#fff;opacity:calc(.42 - .3*var(--glow));clip-path:polygon(0 0,100% 0,62% 34%,28% 26%);pointer-events:none}
+.listen-status{text-align:center;font-weight:650;font-size:clamp(14px,1.8cqw,18px);padding:6px 0;color:var(--glacier)}
 #talkbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
 #talkbtn[aria-pressed=true]{background:var(--glacier);color:#fff}
 .talk{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:clamp(8px,1.6cqh,18px)}
@@ -131,6 +140,15 @@ i{font-style:normal}.short{display:none}
 .wide .chk{top:calc(58px + var(--U));gap:10px}.wide .chk input{accent-color:hsl(var(--h) 85% 62%)}
 /* talking to Mew: Mew alone in the middle, words where the pads were */
 .wide #talkbtn{position:absolute;left:calc(12px + var(--L));top:calc(62px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+/* listen mode: Mew dances behind transparent mic pads */
+.wide #listenbtn{position:absolute;left:calc(12px + var(--L));top:calc(112px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+.wide #play[aria-pressed=true]~#listenbtn{display:none}
+.wide.listening #play,.wide.listening #now,.wide.listening #speed,.wide.listening .chk{display:none}
+.wide.listening .listen{display:contents}.wide.listening .pads{display:none}
+.wide.listening .listen-vis{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(62cqh,264px);grid-template:repeat(4,minmax(0,1fr))/repeat(4,clamp(57px,7.3cqw,76px)) minmax(0,1fr) repeat(4,clamp(57px,7.3cqw,76px));gap:5px}
+.wide.listening .mic-pad{pointer-events:auto;padding:5px 2px 5px 5px;text-align:left;font-size:12px;color:#fff;text-shadow:0 1px 3px #1a0714,0 0 1px #1a0714;background:linear-gradient(hsl(var(--h) 95% calc(50% + 28%*var(--glow))/.12),hsl(var(--h) 95% calc(42% + 28%*var(--glow))/.2)),#1b0a1852;box-shadow:inset 0 0 0 1.5px hsl(var(--h) 100% calc(70% + 20%*var(--glow))/.5),0 0 calc(12px*var(--glow)) hsl(var(--h) 90% 70%/.4)}
+.wide.listening .listen-status{position:absolute;left:50%;top:calc(8px + var(--U));transform:translateX(-50%);color:#fff1f7;font-size:15px;text-shadow:0 1px 3px #1a0714;pointer-events:none;white-space:nowrap}
+.wide.listening #cap{max-width:calc(50% - 142px - var(--L))}
 .wide #play[aria-pressed=true]~#talkbtn{display:none}
 .wide.talking #play,.wide.talking #now,.wide.talking #speed,.wide.talking .chk{display:none}
 .wide.talking .talk{display:contents}.wide.talking .pads{display:none}.wide.talking #cap{max-width:calc(50% - 142px - var(--L))}
@@ -174,6 +192,11 @@ i{font-style:normal}.short{display:none}
 .desk #bpm,.desk #vol{flex:1 1 0;min-width:0;height:calc(24*var(--u));pointer-events:auto;cursor:pointer;accent-color:hsl(var(--h) 95% 74%)}
 .desk .chk input{width:calc(18*var(--u));height:calc(18*var(--u))}
 .wide.desk.talking #volbox{display:none}.wide.desk.talking #cap{max-width:calc(50% - 200*var(--u))}
+.desk #listenbtn{left:var(--m);top:calc(108*var(--u));height:calc(40*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));font-size:calc(14.5*var(--u))}
+.wide.desk.listening #volbox{display:none}.wide.desk.listening #cap{max-width:calc(50% - 200*var(--u))}
+.wide.desk.listening .listen-vis{left:var(--m);right:var(--m);bottom:var(--m);height:min(56cqh,264*var(--u));gap:calc(6*var(--u));grid-template-columns:repeat(4,calc(74*var(--u))) minmax(0,1fr) repeat(4,calc(74*var(--u)))}
+.wide.desk.listening .mic-pad{padding:calc(6*var(--u)) calc(4*var(--u)) calc(6*var(--u)) calc(7*var(--u));border-radius:calc(11*var(--u));font-size:calc(13*var(--u))}
+.desk .mic-pad:hover{box-shadow:inset 0 0 0 calc(1.5*var(--u)) #ffffffd9}
 .desk #askbox{top:var(--m);width:calc(364*var(--u));margin-left:calc(-182*var(--u));height:calc(42*var(--u))}
 .desk #ask{height:100%;padding:0 calc(14*var(--u));font-size:calc(14*var(--u));border-radius:calc(12*var(--u))}
 .desk #gone{font-size:calc(14*var(--u))}.desk #gone b{font-size:calc(20*var(--u))}
@@ -195,9 +218,14 @@ i{font-style:normal}.short{display:none}
  <form id="askbox"><input id="ask" type="text" aria-label="Tell Mew what to do" placeholder="Press Enter to type to Mew" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
  <div class="words" id="words" role="group" aria-label="Things Mew can do"></div>
 </div>
+<div class="listen" id="listen">
+ <div class="listen-vis" id="micpads"></div>
+ <div class="listen-status" id="micstatus">Tap Listen to start</div>
+</div>
 <div class="bar">
  <button id="play" aria-pressed="false">Play set</button>
  <button id="talkbtn" aria-pressed="false">Talk to Mew</button>
+ <button id="listenbtn" aria-pressed="false">Listen</button>
 <label class="ctl" id="speed"><span>Speed <output id="bpmo"></output></span><input id="bpm" type="range" min="80" max="140"></label>
  <label class="ctl" id="volbox"><span>Volume <output id="volo"></output></span><input id="vol" type="range" min="0" max="100" value="80"></label>
  <label class="chk"><input id="snap" type="checkbox" checked><span class="long">Keep my hits on the beat</span><span class="short">Hits on beat</span></label>
@@ -1625,12 +1653,12 @@ const ICE=[332,312,352,298,340,278,336,320,346,290,328,354,288,306,272,344,310,2
 let stageSeen=0, sayTimer, played=false, ending=0, rising=false, wet=false;   // Build ends in Psychic (0) or Bubble Beam (2), taking turns. Hyper Beam (1) is only in Talk to Mew; the Psychic pad takes turns with Bubble
 const ENDS=['Psychic','Hyper Beam','Bubble Beam'], SHORT=['Psychic','<i class="hy">Hyper </i>Beam','Bubble<i class="by"> Beam</i>'];
 const say=(m,keep)=>{ tell(m); clearTimeout(sayTimer); if(!keep) sayTimer=setTimeout(()=>tell(line()),2600); };
-const line=()=>E.S.playing?(E.S.auto?'Playing the full '+E.SETS[E.S.set].name+' set':E.S.dropBar>=0?'Building up… '+ENDS[E.S.ending]+' is coming':'You\'re in control'):talking?M.status():document.documentElement.classList.contains('keys')?'Press Space to play, or any letter':'Press Play set, or tap the pads';
+const line=()=>E.S.playing?(E.S.auto?'Playing the full '+E.SETS[E.S.set].name+' set':E.S.dropBar>=0?'Building up… '+ENDS[E.S.ending]+' is coming':'You\'re in control'):talking?M.status():listening?'Mew is listening to your music':document.documentElement.classList.contains('keys')?'Press Space to play, or any letter':'Press Play set, or tap the pads';
 
 // ---------- talking to Mew ----------
 let talking=false, askTimer=0, ranAt=0; const page0=document.documentElement;
 const M=Talk(E,chan,{idle:'Pick a word, or say it to Mew',say:(m,keep)=>say(m,keep),show:v=>setTalk(v),gone:()=>{ page0.classList.add('gone'); if(!TOUCHY) setTimeout(()=>close(),200); }});
-function setTalk(v){ if(v&&E.S.playing) E.stop(); if(talking===v) return; talking=v; page0.classList.toggle('talking',v); $('#talkbtn').textContent=v?'Back to pads':'Talk to Mew'; $('#talkbtn').setAttribute('aria-pressed',v); $('#ask').value=''; $('#ask').blur(); clearTimeout(askTimer); if(v) PADS.forEach(release); mark(null); say(line()); }
+function setTalk(v){ if(v&&E.S.playing) E.stop(); if(v&&listening) setListen(false); if(talking===v) return; talking=v; page0.classList.toggle('talking',v); $('#talkbtn').textContent=v?'Back to pads':'Talk to Mew'; $('#talkbtn').setAttribute('aria-pressed',v); $('#ask').value=''; $('#ask').blur(); clearTimeout(askTimer); if(v) PADS.forEach(release); mark(null); say(line()); }
 const mark=id=>document.querySelectorAll('.word').forEach(b=>b.classList.toggle('now',b.dataset.id===id));
 WORDKEYS.forEach((id,i)=>{ const w=WORDS.find(x=>x.id===id), b=document.createElement('button'); b.className='word'; b.type='button'; b.dataset.id=id; b.innerHTML=`<kbd>${KEYS[i]==='Comma'?',':KEYS[i].slice(-1)}</kbd><b>${w.name}</b>`; b.onclick=()=>{ if(M.run(id)&&w.stay) mark(id); else mark(null); b.blur(); }; $('#words').append(b); });
 // the talk screen has the same keys as the pads. Q asks twice, so one slip does not close the app
@@ -1668,7 +1696,7 @@ const playStop=()=>E.S.playing?E.stop():E.show();
 $('#play').onclick=playStop;
 $('#bpm').oninput=e=>E.setBpm(+e.target.value);
 const vol=()=>{ $('#volo').textContent=$('#vol').value+'%'; if(E.ac) E.volume($('#vol').value/100); }; $('#vol').oninput=vol;
-function key(code,down,rep){ if(talking) return false; const i=KEYS.indexOf(code); if(i>=0){ if(down&&!rep) press(PADS[i]); if(!down) release(PADS[i]); return true; }
+function key(code,down,rep){ if(talking||listening) return false; const i=KEYS.indexOf(code); if(i>=0){ if(down&&!rep) press(PADS[i]); if(!down) release(PADS[i]); return true; }
   if(code==='Space'){ if(down&&!rep) playStop(); return true; }
   if((code==='ArrowRight'||code==='ArrowLeft')){ if(down&&!rep) E.setSet((E.S.set+(code==='ArrowRight'?1:E.SETS.length-1))%E.SETS.length); return true; } }
 addEventListener('keydown',e=>{ if(e.ctrlKey||e.altKey||e.metaKey) return; if(e.target.type==='range'&&e.code.startsWith('Arrow')) return; if(key(e.code,true,e.repeat)) e.preventDefault(); });
@@ -1699,6 +1727,33 @@ function draw(){ requestAnimationFrame(draw); const now=performance.timeOrigin+p
   const cur=E.S.playing&&lastBeat.at?Math.floor((lastBeat.n%4+(now-lastBeat.at)/(60000/E.S.bpm))*4)%16:-1, sw=(w-40*r-15*6*r)/16; for(let i=0;i<16;i++){ c.fillStyle=i===cur?'#8f1f58':i%4?`hsl(${hue} 80% 91%)`:`hsl(${hue} 78% 80%)`; c.fillRect(20*r+i*(sw+6*r),h-22*r,sw,8*r); } }
 E.setSet(0); vol(); draw(); chan.postMessage({k:'ping'});
 const _i=E.init; addEventListener('pointerdown',()=>{ E.init(); vol(); },{once:true}); addEventListener('keydown',()=>{ E.init(); vol(); },{once:true});
+
+// ---------- Listen mode: mic-reactive pads ----------
+let listening=false, micStream=null, micAnalyser=null, micData=null, micPads=[], micRaf=0;
+const MIC_BANDS=['Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top'];
+const MIC_RANGES=[[2,6],[6,10],[10,18],[18,30],[30,50],[50,80],[80,120],[120,170]];
+function buildMicPads(){ const g=$('#micpads'); g.innerHTML=''; micPads=[];
+  for(let i=0;i<32;i++){ const d=document.createElement('div'); d.className='mic-pad'; d.textContent=MIC_BANDS[i]; g.append(d); micPads.push(d); } }
+buildMicPads();
+async function startMic(){
+  try{ micStream=await navigator.mediaDevices.getUserMedia({audio:true}); const ac=new AudioContext(), src=ac.createMediaStreamSource(micStream);
+    micAnalyser=ac.createAnalyser(); micAnalyser.fftSize=512; micAnalyser.smoothingTimeConstant=.7; src.connect(micAnalyser);
+    micData=new Uint8Array(micAnalyser.frequencyBinCount); $('#micstatus').textContent='Listening to your music…'; micLoop();
+  } catch(e){ $('#micstatus').textContent='Mic access denied'; setListen(false); } }
+function stopMic(){ if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream=null; } cancelAnimationFrame(micRaf); $('#micstatus').textContent='Tap Listen to start'; micPads.forEach(p=>p.style.setProperty('--glow','0')); }
+let micBeatCd=0;
+function micLoop(){ micRaf=requestAnimationFrame(micLoop); if(!micAnalyser||!micData) return; micAnalyser.getByteFrequencyData(micData);
+  let energy=0, kickE=0;
+  for(let i=0;i<32;i++){ const r=MIC_RANGES[i%8]; let sum=0,cnt=0; for(let b=r[0];b<r[1]&&b<micData.length;b++){ sum+=micData[b]; cnt++; } const v=cnt?sum/cnt/255:0;
+    micPads[i].style.setProperty('--glow',v.toFixed(3)); energy+=v; if(i%8===0) kickE+=v; }
+  const now=performance.now();
+  if(kickE>.6&&now-micBeatCd>200){ micBeatCd=now; chan.postMessage({k:'hit',kind:'beat',at:performance.timeOrigin+now,v:Math.min(kickE,1),x:0});
+    chan.postMessage({k:'hit',kind:'kick',at:performance.timeOrigin+now,v:Math.min(kickE,1)}); }
+  if(energy>4&&now-micBeatCd>100){ chan.postMessage({k:'hit',kind:'chord',at:performance.timeOrigin+now,v:Math.min(energy/16,1)}); } }
+function setListen(v){ if(listening===v) return; listening=v; if(v&&talking) setTalk(false); if(v&&E.S.playing) E.stop();
+  page0.classList.toggle('listening',v); $('#listenbtn').textContent=v?'Back to pads':'Listen'; $('#listenbtn').setAttribute('aria-pressed',v);
+  if(v){ startMic(); chan.postMessage(state()); } else { stopMic(); } say(v?'Mew is listening to your music':line()); }
+$('#listenbtn').onclick=()=>{ setListen(!listening); $('#listenbtn').blur(); };
 
 
 // the box you talk through: the page must not stay pushed up after the phone's keyboard closes
