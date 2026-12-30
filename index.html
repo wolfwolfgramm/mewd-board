@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mew'd board</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mew'd board"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a0a16">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjZmZkOWU4Ii8+PHBhdGggZD0iTTY0IDUyYzE0IDIgMjYgOSAzNCAxOCAxOS02IDQxLTYgNjAgMCA4LTkgMjAtMTYgMzQtMTggNiAxOCA1IDM2LTIgNTEgNyAxMSAxMCAyMyAxMCAzNSAwIDQxLTMzIDY2LTcyIDY2cy03Mi0yNS03Mi02NmMwLTEyIDMtMjQgMTAtMzUtNy0xNS04LTMzLTItNTF6IiBmaWxsPSIjZWM2ZmE1Ii8+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTM2IiByeD0iMTMiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMzYiIHJ4PSIxMyIgcnk9IjIwIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9Ijk4IiBjeT0iMTM5IiByeD0iOCIgcnk9IjE0IiBmaWxsPSIjMmI3ZmM0Ii8+PGVsbGlwc2UgY3g9IjE1OCIgY3k9IjEzOSIgcng9IjgiIHJ5PSIxNCIgZmlsbD0iIzJiN2ZjNCIvPjwvc3ZnPg=="><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjZmZkOWU4Ii8+PHBhdGggZD0iTTY0IDUyYzE0IDIgMjYgOSAzNCAxOCAxOS02IDQxLTYgNjAgMCA4LTkgMjAtMTYgMzQtMTggNiAxOCA1IDM2LTIgNTEgNyAxMSAxMCAyMyAxMCAzNSAwIDQxLTMzIDY2LTcyIDY2cy03Mi0yNS03Mi02NmMwLTEyIDMtMjQgMTAtMzUtNy0xNS04LTMzLTItNTF6IiBmaWxsPSIjZWM2ZmE1Ii8+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTM2IiByeD0iMTMiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMzYiIHJ4PSIxMyIgcnk9IjIwIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9Ijk4IiBjeT0iMTM5IiByeD0iOCIgcnk9IjE0IiBmaWxsPSIjMmI3ZmM0Ii8+PGVsbGlwc2UgY3g9IjE1OCIgY3k9IjEzOSIgcng9IjgiIHJ5PSIxNCIgZmlsbD0iIzJiN2ZjNCIvPjwvc3ZnPg=="><!--TOUCHICON-->
 <script>document.documentElement.className=matchMedia('(hover:none) and (pointer:coarse)').matches?'wide':'wide desk keys';   // desk: a computer, with a mouse and keys</script>
 <style>
 :root{--h:338;--ink:#4b1231;--dim:#85445f;--lit:hsl(var(--h) 92% 74%);--glacier:hsl(calc(var(--h) - 6) 62% 42%);--edge:hsl(var(--h) 58% 84%);color-scheme:light;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
@@ -61,13 +61,67 @@ input[type=range]{width:100%;margin:0;accent-color:var(--glacier);height:24px;to
 #talkbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
 #talkbtn[aria-pressed=true]{background:var(--glacier);color:#fff}
 .talk{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:clamp(8px,1.6cqh,18px)}
-.talking .talk{display:flex}.talking .pads{display:none}
+.talking .talk{display:flex}.talking .pads{display:none}.talking .maker{display:none}
 #askbox{display:flex}
 #ask{flex:1 1 0;min-width:0;margin:0;font:600 clamp(17px,2.2cqw,24px)/1.2 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:12px;padding:12px 16px;box-shadow:inset 0 0 0 2px var(--edge);-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 #ask::placeholder{color:var(--dim);opacity:1}
 .words{flex:1 1 0;min-height:0;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:clamp(7px,1.4cqw,16px)}
 .word{border-radius:14px;background:#ffffffd9;box-shadow:0 5px 0 var(--edge);font-weight:700;font-size:clamp(14px,2.1cqw,24px)}
 .word:active,.word.now{background:var(--glacier);color:#fff;box-shadow:0 5px 0 hsl(calc(var(--h) - 6) 62% 29%)}
+/* Music Maker: step sequencer */
+#makebtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
+#makebtn[aria-pressed=true]{background:var(--glacier);color:#fff}
+.maker{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:0;overflow:hidden}
+.making .maker{display:flex}.making .pads{display:none}.making .talk{display:none}
+.seq-head{display:flex;align-items:center;gap:clamp(8px,1.4cqw,16px);padding:0 0 clamp(6px,.8cqh,12px) 0;flex-shrink:0}
+.seq-head button{font:700 clamp(13px,1.5cqw,18px)/1 system-ui,-apple-system,sans-serif;padding:clamp(8px,1.2cqh,12px) clamp(14px,2cqw,22px);border-radius:10px;background:var(--glacier);color:#fff;box-shadow:0 4px 0 hsl(calc(var(--h) - 6) 62% 29%)}
+.seq-head button:active{transform:translateY(3px);box-shadow:0 1px 0 hsl(calc(var(--h) - 6) 62% 29%)}
+.seq-head button[aria-pressed=true]{background:#ffffffb8;color:var(--ink);box-shadow:0 4px 0 var(--edge)}
+.seq-label{font-weight:700;font-size:clamp(13px,1.5cqw,18px);color:var(--dim)}
+.seq-grid{flex:1 1 0;min-height:0;display:grid;gap:3px;overflow-y:auto;padding:2px 0}
+.seq-row{display:contents}
+.seq-name{display:flex;align-items:center;font:700 clamp(11px,1.3cqw,16px)/1 system-ui,-apple-system,sans-serif;padding:0 6px;border-radius:8px;background:#ffffffb8;min-height:clamp(28px,3.5cqh,44px);cursor:pointer;user-select:none}
+@media (hover:hover){.seq-name:hover{background:#fff}}
+.seq-name.active{background:var(--glacier);color:#fff}
+.seq-cell{border-radius:5px;background:#ffffffb8;min-height:clamp(28px,3.5cqh,44px);cursor:pointer;transition:background .08s;position:relative}
+@media (hover:hover){.seq-cell:hover{background:#fff}}
+.seq-cell.on{background:var(--glacier)}
+.seq-cell.on:hover{background:hsl(calc(var(--h) - 6) 62% 48%)}
+.seq-cell.beat{box-shadow:inset 0 -2px 0 var(--edge)}
+.seq-cell.now{outline:2px solid var(--lit);outline-offset:-2px}
+.seq-foot{display:flex;align-items:center;gap:clamp(8px,1.4cqw,20px);padding:clamp(6px,.8cqh,12px) 0 0 0;flex-shrink:0;flex-wrap:wrap}
+.seq-foot select{font:600 clamp(12px,1.3cqw,16px)/1.3 system-ui,-apple-system,sans-serif;padding:8px 12px;border-radius:10px;border:2px solid var(--edge);background:#ffffffb8;color:var(--ink);cursor:pointer}
+.seq-bars{font:600 clamp(12px,1.3cqw,16px)/1 system-ui,-apple-system,sans-serif;color:var(--dim)}
+/* phone Music Maker */
+.wide #makebtn{position:absolute;left:calc(12px + var(--L));top:calc(108px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+.wide.making #play,.wide.making #now,.wide.making #speed,.wide.making .chk,.wide.making #talkbtn{display:none}
+.wide.making .maker{display:contents}.wide.making .pads{display:none}
+.wide .seq-head{position:absolute;left:calc(12px + var(--L));top:calc(8px + var(--U));gap:8px;padding:0;z-index:3}
+.wide .seq-head button{height:40px;padding:0 16px;font-size:14px;border-radius:12px;color:#fff;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+.wide .seq-head button[aria-pressed=true]{background:#22101ce4;box-shadow:inset 0 0 0 2px #fff}
+.wide .seq-label{color:#fff1f7;font-size:14px}
+.wide .seq-grid{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(62cqh,264px);gap:3px;overflow:visible;padding:0}
+.wide .seq-name{background:linear-gradient(hsl(var(--h) 95% 78%/.15),hsl(var(--h) 95% 70%/.22)),#1b0a1850;color:#fff;font-size:11px;border-radius:8px;box-shadow:inset 0 0 0 1.5px hsl(var(--h) 100% 90%/.4);pointer-events:auto}
+.wide .seq-name.active{background:hsl(calc(var(--h) - 6) 85% 52%/.72);box-shadow:inset 0 0 0 2px #fff}
+.wide .seq-cell{background:linear-gradient(hsl(var(--h) 95% 78%/.08),hsl(var(--h) 95% 70%/.12)),#1b0a1830;border-radius:4px;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 90%/.2);pointer-events:auto}
+.wide .seq-cell.on{background:hsl(calc(var(--h) - 6) 85% 52%/.72);box-shadow:inset 0 0 0 1.5px #fff}
+.wide .seq-cell.beat{box-shadow:inset 0 -2px 0 hsl(var(--h) 100% 90%/.3)}
+.wide .seq-cell.on.beat{box-shadow:inset 0 0 0 1.5px #fff}
+.wide .seq-cell.now{outline:2px solid #fff;outline-offset:-1px}
+.wide .seq-foot{position:absolute;right:calc(12px + var(--R));top:calc(8px + var(--U));gap:8px;padding:0;z-index:3}
+.wide .seq-foot select{background:#22101c9e;color:#fff1f7;border:1.5px solid #ffffff5c;font-size:13px;padding:8px 10px;border-radius:12px;pointer-events:auto}
+.wide .seq-bars{color:#fff1f7;font-size:13px}
+/* desk Music Maker */
+.desk #makebtn{top:calc(100*var(--u));height:calc(40*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));font-size:calc(14.5*var(--u))}
+.desk .seq-head{top:var(--m);gap:calc(8*var(--u))}
+.desk .seq-head button{height:calc(38*var(--u));padding:0 calc(16*var(--u));font-size:calc(14*var(--u));border-radius:calc(12*var(--u))}
+.desk .seq-label{font-size:calc(13*var(--u))}
+.desk .seq-grid{left:var(--m);right:var(--m);bottom:var(--m);height:min(56cqh,264*var(--u));gap:calc(3*var(--u))}
+.desk .seq-name{font-size:calc(12*var(--u));border-radius:calc(8*var(--u));min-height:0}
+.desk .seq-cell{border-radius:calc(4*var(--u));min-height:0}
+.desk .seq-foot{top:var(--m);right:auto;left:calc(240*var(--u));gap:calc(8*var(--u))}
+.desk .seq-foot select{font-size:calc(13*var(--u));padding:calc(8*var(--u)) calc(10*var(--u));border-radius:calc(12*var(--u))}
+.desk .seq-bars{font-size:calc(12*var(--u))}
 #gone{display:none}.gone #gone{display:grid;place-content:center;gap:8px;position:fixed;inset:0;z-index:20;width:100%;height:100%;background:#000;color:#ffe3ef;font-size:18px;text-align:center;pointer-events:auto}#gone b{display:block;font-size:24px}
 i{font-style:normal}.short{display:none}
 @container pad (max-height:900px){.set span{display:none}}
@@ -131,9 +185,10 @@ i{font-style:normal}.short{display:none}
 .wide .chk{top:calc(58px + var(--U));gap:10px}.wide .chk input{accent-color:hsl(var(--h) 85% 62%)}
 /* talking to Mew: Mew alone in the middle, words where the pads were */
 .wide #talkbtn{position:absolute;left:calc(12px + var(--L));top:calc(62px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
-.wide #play[aria-pressed=true]~#talkbtn{display:none}
-.wide.talking #play,.wide.talking #now,.wide.talking #speed,.wide.talking .chk{display:none}
+.wide #play[aria-pressed=true]~#talkbtn,.wide #play[aria-pressed=true]~#makebtn{display:none}
+.wide.talking #play,.wide.talking #now,.wide.talking #speed,.wide.talking .chk,.wide.talking #makebtn{display:none}
 .wide.talking .talk{display:contents}.wide.talking .pads{display:none}.wide.talking #cap{max-width:calc(50% - 142px - var(--L))}
+.wide.making #cap{max-width:calc(50% - 142px - var(--L))}
 .wide #askbox{position:absolute;left:50%;top:calc(8px + var(--U));width:244px;height:44px;margin-left:-122px;pointer-events:auto}
 .wide #ask{height:44px;padding:0 14px;font-size:16px;color:#fff1f7;background:#22101cc4;box-shadow:inset 0 0 0 1.5px #ffffff8c}.wide #ask::placeholder{color:#f3c9dc}.wide #ask:focus{outline:2px solid #fff;outline-offset:1px}
 .wide .words{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(62cqh,264px);grid-template:repeat(4,minmax(0,1fr))/repeat(4,clamp(57px,7.3cqw,76px)) minmax(0,1fr) repeat(4,clamp(57px,7.3cqw,76px));gap:5px}
@@ -174,6 +229,7 @@ i{font-style:normal}.short{display:none}
 .desk #bpm,.desk #vol{flex:1 1 0;min-width:0;height:calc(24*var(--u));pointer-events:auto;cursor:pointer;accent-color:hsl(var(--h) 95% 74%)}
 .desk .chk input{width:calc(18*var(--u));height:calc(18*var(--u))}
 .wide.desk.talking #volbox{display:none}.wide.desk.talking #cap{max-width:calc(50% - 200*var(--u))}
+.wide.desk.making #volbox{display:none}.wide.desk.making #cap{max-width:calc(50% - 200*var(--u))}
 .desk #askbox{top:var(--m);width:calc(364*var(--u));margin-left:calc(-182*var(--u));height:calc(42*var(--u))}
 .desk #ask{height:100%;padding:0 calc(14*var(--u));font-size:calc(14*var(--u));border-radius:calc(12*var(--u))}
 .desk #gone{font-size:calc(14*var(--u))}.desk #gone b{font-size:calc(20*var(--u))}
@@ -195,9 +251,22 @@ i{font-style:normal}.short{display:none}
  <form id="askbox"><input id="ask" type="text" aria-label="Tell Mew what to do" placeholder="Press Enter to type to Mew" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
  <div class="words" id="words" role="group" aria-label="Things Mew can do"></div>
 </div>
+<div class="maker" id="maker">
+ <div class="seq-head">
+  <button id="seqplay" aria-pressed="false">Play</button>
+  <button id="seqclear">Clear</button>
+  <span class="seq-label" id="seqinfo">Tap cells to place beats</span>
+ </div>
+ <div class="seq-grid" id="seqgrid"></div>
+ <div class="seq-foot">
+  <label class="seq-bars">Pattern: <select id="seqlen"><option value="1">1 bar</option><option value="2" selected>2 bars</option><option value="4">4 bars</option></select></label>
+  <label class="seq-bars">Swing: <select id="seqswing"><option value="0">Off</option><option value="0.12" selected>Light</option><option value="0.24">Heavy</option></select></label>
+ </div>
+</div>
 <div class="bar">
  <button id="play" aria-pressed="false">Play set</button>
  <button id="talkbtn" aria-pressed="false">Talk to Mew</button>
+ <button id="makebtn" aria-pressed="false">Music Maker</button>
  <label class="ctl" id="speed"><span>Speed <output id="bpmo"></output></span><input id="bpm" type="range" min="80" max="140"></label>
  <label class="ctl" id="volbox"><span>Volume <output id="volo"></output></span><input id="vol" type="range" min="0" max="100" value="80"></label>
  <label class="chk"><input id="snap" type="checkbox" checked><span class="long">Keep my hits on the beat</span><span class="short">Hits on beat</span></label>
@@ -1134,7 +1203,7 @@ const line=()=>E.S.playing?(E.S.auto?'Playing the full '+E.SETS[E.S.set].name+' 
 // ---------- talking to Mew ----------
 let talking=false, askTimer=0, ranAt=0; const page0=document.documentElement;
 const M=Talk(E,chan,{idle:'Pick a word, or say it to Mew',say:(m,keep)=>say(m,keep),show:v=>setTalk(v),gone:()=>{ page0.classList.add('gone'); if(!TOUCHY) setTimeout(()=>close(),200); }});
-function setTalk(v){ if(v&&E.S.playing) E.stop(); if(talking===v) return; talking=v; page0.classList.toggle('talking',v); $('#talkbtn').textContent=v?'Back to pads':'Talk to Mew'; $('#talkbtn').setAttribute('aria-pressed',v); $('#ask').value=''; $('#ask').blur(); clearTimeout(askTimer); if(v) PADS.forEach(release); mark(null); say(line()); }
+function setTalk(v){ if(v&&E.S.playing) E.stop(); if(v&&making) setMake(false); if(talking===v) return; talking=v; page0.classList.toggle('talking',v); $('#talkbtn').textContent=v?'Back to pads':'Talk to Mew'; $('#talkbtn').setAttribute('aria-pressed',v); $('#ask').value=''; $('#ask').blur(); clearTimeout(askTimer); if(v) PADS.forEach(release); mark(null); say(line()); }
 const mark=id=>document.querySelectorAll('.word').forEach(b=>b.classList.toggle('now',b.dataset.id===id));
 WORDKEYS.forEach((id,i)=>{ const w=WORDS.find(x=>x.id===id), b=document.createElement('button'); b.className='word'; b.type='button'; b.dataset.id=id; b.innerHTML=`<kbd>${KEYS[i]==='Comma'?',':KEYS[i].slice(-1)}</kbd><b>${w.name}</b>`; b.onclick=()=>{ if(M.run(id)&&w.stay) mark(id); else mark(null); b.blur(); }; $('#words').append(b); });
 // the talk screen has the same keys as the pads. Q asks twice, so one slip does not close the app
@@ -1203,6 +1272,121 @@ function draw(){ requestAnimationFrame(draw); const now=performance.timeOrigin+p
   const cur=E.S.playing&&lastBeat.at?Math.floor((lastBeat.n%4+(now-lastBeat.at)/(60000/E.S.bpm))*4)%16:-1, sw=(w-40*r-15*6*r)/16; for(let i=0;i<16;i++){ c.fillStyle=i===cur?'#8f1f58':i%4?`hsl(${hue} 80% 91%)`:`hsl(${hue} 78% 80%)`; c.fillRect(20*r+i*(sw+6*r),h-22*r,sw,8*r); } }
 E.setSet(0); vol(); draw(); chan.postMessage({k:'ping'});
 const _i=E.init; addEventListener('pointerdown',()=>{ E.init(); vol(); },{once:true}); addEventListener('keydown',()=>{ E.init(); vol(); },{once:true});
+
+// ---------- Music Maker: step sequencer ----------
+const SEQ = (() => {
+  const TRACKS = [
+    {id:'kick',name:'Kick',play:(t,v)=>E.I.kick(t,v)},
+    {id:'clap',name:'Clap',play:(t,v)=>E.I.clap(t,v)},
+    {id:'hat',name:'Hat',play:(t,v)=>E.I.hat(t,v)},
+    {id:'perc',name:'Shaker',play:(t,v)=>E.I.shaker(t,v)},
+    {id:'bass',name:'Bass',play:(t,v)=>{const m=E.SETS[E.S.set].low[0]; E.I.sub(t,m,.3,v*.8); E.I.organBass(t,m,.26,v*.55);}},
+    {id:'chord',name:'Chords',play:(t,v)=>E.I.stab(t,E.SETS[E.S.set].prog[0],v)},
+    {id:'lead',name:'Melody',play:(t,v)=>{const c=E.SETS[E.S.set].prog[0]; E.I.bell(t,c[1]+12,v,{len:.7});}},
+    {id:'pad',name:'Pad',play:(t,v)=>{/*pad handled per bar*/}},
+  ];
+  const maxSteps = 64;
+  let grid = TRACKS.map(() => new Uint8Array(maxSteps));
+  let bars = 2, steps = bars * 16;
+  let playing = false, step = 0, next = 0, swing = .12;
+  let activeTrack = 0, curStep = -1;
+
+  function buildUI() {
+    const g = $('#seqgrid');
+    g.innerHTML = '';
+    TRACKS.forEach((tr, row) => {
+      const name = document.createElement('div');
+      name.className = 'seq-name' + (row === activeTrack ? ' active' : '');
+      name.textContent = tr.name;
+      name.onclick = () => { activeTrack = row; g.querySelectorAll('.seq-name').forEach((n, i) => n.classList.toggle('active', i === row)); };
+      g.appendChild(name);
+      for (let s = 0; s < steps; s++) {
+        const cell = document.createElement('div');
+        cell.className = 'seq-cell' + (s % 4 === 0 ? ' beat' : '') + (grid[row][s] ? ' on' : '');
+        cell.dataset.r = row; cell.dataset.s = s;
+        cell.onpointerdown = () => { grid[row][s] = grid[row][s] ? 0 : 1; cell.classList.toggle('on'); if (grid[row][s] && !playing) { E.init(); if (E.ac.state === 'running') tr.play(E.ac.currentTime + .01, 1); else E.ac.resume().then(() => tr.play(E.ac.currentTime + .01, 1)); } };
+        g.appendChild(cell);
+      }
+    });
+    g.style.gridTemplateColumns = `clamp(70px,8vw,110px) repeat(${steps},minmax(0,1fr))`;
+  }
+
+  function highlight(s) {
+    const g = $('#seqgrid');
+    g.querySelectorAll('.seq-cell.now').forEach(c => c.classList.remove('now'));
+    if (s >= 0) {
+      const cells = g.querySelectorAll('.seq-cell');
+      TRACKS.forEach((_, row) => { const idx = row * steps + s; if (cells[idx]) cells[idx].classList.add('now'); });
+    }
+    curStep = s;
+  }
+
+  function tick() {
+    if (!playing) return;
+    while (next < E.ac.currentTime + 0.14) {
+      const st = 60 / E.S.bpm / 4;
+      const t = next + (step % 2 ? st * swing : 0);
+      const bar = Math.floor(step / 16) % bars;
+      TRACKS.forEach((tr, row) => {
+        if (grid[row][step]) {
+          if (tr.id === 'bass') { const m = E.SETS[E.S.set].low[bar % E.SETS[E.S.set].low.length]; E.I.sub(t, m, .3, .8); E.I.organBass(t, m, .26, .55); }
+          else if (tr.id === 'chord') E.I.stab(t, E.SETS[E.S.set].prog[bar % 4], .9);
+          else if (tr.id === 'lead') { const c = E.SETS[E.S.set].prog[bar % 4]; E.I.bell(t, c[1] + 12, .9, { len: .7 }); }
+          else if (tr.id === 'pad') E.I.pad(t, E.SETS[E.S.set].prog[bar % 4].map(n => n + 12), st * 15.5, .7);
+          else tr.play(t, 1);
+        }
+      });
+      const epoch = E.epoch(t);
+      setTimeout(() => highlight(step % steps), Math.max(0, epoch - performance.timeOrigin - performance.now()));
+      chan.postMessage({k:'hit',kind:'beat',at:epoch,v:step%4===0?1:.7,x:step});
+      next += st;
+      step++;
+      if (step >= steps) step = 0;
+    }
+  }
+
+  const w2 = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'])));
+  w2.onmessage = tick;
+
+  async function start() {
+    E.init(); if (E.ac.state !== 'running') await E.ac.resume();
+    if (playing) return;
+    if (E.S.playing) E.stop();
+    playing = true; step = 0; next = E.ac.currentTime + .06;
+    $('#seqplay').textContent = 'Stop'; $('#seqplay').setAttribute('aria-pressed', 'true');
+    say('Music Maker is playing', true);
+    chan.postMessage({k:'state',playing:true,auto:false,set:E.S.set,name:E.SETS[E.S.set].name,hue:E.SETS[E.S.set].hue,bpm:E.S.bpm,soft:!!E.SETS[E.S.set].soft,on:[]});
+  }
+  function stop() {
+    playing = false; highlight(-1);
+    $('#seqplay').textContent = 'Play'; $('#seqplay').setAttribute('aria-pressed', 'false');
+    say('Music Maker stopped');
+  }
+
+  function clear() { grid = TRACKS.map(() => new Uint8Array(maxSteps)); buildUI(); }
+
+  $('#seqplay').onclick = () => playing ? stop() : start();
+  $('#seqclear').onclick = clear;
+  $('#seqlen').onchange = e => { bars = +e.target.value; steps = bars * 16; if (playing) { stop(); } buildUI(); };
+  $('#seqswing').onchange = e => { swing = +e.target.value; };
+
+  buildUI();
+  return { stop, get playing() { return playing; }, buildUI };
+})();
+
+// Music Maker view toggle
+let making = false;
+function setMake(v) {
+  if (v && E.S.playing) E.stop();
+  if (v && talking) setTalk(false);
+  if (!v && SEQ.playing) SEQ.stop();
+  making = v;
+  page0.classList.toggle('making', v);
+  $('#makebtn').textContent = v ? 'Back to pads' : 'Music Maker';
+  $('#makebtn').setAttribute('aria-pressed', v);
+  say(v ? 'Tap cells to place beats, then press Play' : line());
+}
+$('#makebtn').onclick = () => { setMake(!making); $('#makebtn').blur(); };
 
 // the box you talk through: the page must not stay pushed up after the phone's keyboard closes
 ['focus','blur'].forEach(n=>$('#ask').addEventListener(n,()=>{ document.body.classList.toggle('asking',n==='focus'); if(n==='blur') setTimeout(()=>scrollTo(0,0),60); }));
