@@ -6,7 +6,7 @@
 (()=>{ const h=document.documentElement, fit=()=>{ const gap=Math.max(screen.width,screen.height)-innerHeight;
   if(navigator.standalone!==true||innerWidth>innerHeight) h.classList.remove('gap'); else if(gap<=100){ h.style.setProperty('--gap',gap+'px'); h.classList.toggle('gap',gap>0); } };   // more than 100 is the keyboard
   fit(); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,400));
-  if(!h.classList.contains('desk')&&innerHeight>innerWidth) h.classList.add('intro'); })();</script>
+  if(!h.classList.contains('desk')) h.classList.add('intro'); })();</script>
 <style>
 :root{--h:338;--ink:#4b1231;--dim:#85445f;--lit:hsl(var(--h) 92% 74%);--glacier:hsl(calc(var(--h) - 6) 62% 42%);--edge:hsl(var(--h) 58% 84%);color-scheme:light;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -161,9 +161,10 @@ i{font-style:normal}.short{display:none}
 @media (orientation:portrait){html.gap{background:#2b242b;height:calc(100vh + var(--gap))}.wide.gap:not(.desk){--long:calc(100vh + var(--gap));--R:max(var(--gap),var(--b))}}
 /* the first screen on an upright phone: Mew round the moon, drawn upright, fading to black at the end so the strip does not show (first.js, and "the first screen" in stage.js) */
 #first{display:none}#veil{position:absolute;inset:0;z-index:31;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}#veil.on{opacity:1}
-@media (orientation:portrait){html.intro.intro,.intro body,.intro #stage{background:#000}.intro #padside,.intro #cap,.intro #now,.intro #hint{visibility:hidden}
- .intro #c,.intro #first{inset:auto;left:0;top:100%;width:100vw;height:var(--long);transform-origin:0 0;transform:rotate(-90deg)}
- .intro #first{display:block;position:absolute;z-index:30;color:#fff;text-align:center;pointer-events:auto;outline-offset:-6px;background:linear-gradient(#0000 64%,#0006 76%,#000b 86%,#000 calc(100% - var(--gap,0px)))}}
+.intro #stage{background:#000}.intro #padside,.intro #cap,.intro #now,.intro #hint{visibility:hidden}
+.intro #first{display:block;position:absolute;inset:0;z-index:30;border:0;pointer-events:auto;outline-offset:-6px;background:none}
+/* held upright in the Home Screen app, both ends fade out so the iPhone's strip cannot be seen */
+@media (orientation:portrait){.intro.gap #first{background:linear-gradient(90deg,#000,#000a 5%,#0000 17%,#0000 74%,#0009 86%,#000 calc(100% - var(--gap)))}}
 @media (prefers-reduced-motion:reduce){#veil{transition:none}}
 /* ---------- a computer: the same view, with everything grown to suit the window (--u is one phone dot) ---------- */
 .desk{--u:clamp(1px,min(100vw/1150,100vh/640),2px);--m:calc(12*var(--u))}
@@ -1664,8 +1665,8 @@ function camera(dt,m){ const live=st.playing&&!calm, b=m.b;
   return {e,x,y,z,far,VR:[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]],VP:m4([1/(tv*asp),0,0,0,0,1/tv,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0],[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]),px:FB.h/(2*tv)}; }
 let last={p:[0,10,20],l:C0,f:36,r:0};
 
-// ---------- the first screen on an upright phone: Mew flies a ring over the courtyard and lights the stars, with the camera going all the way round like in battle (the only moon is the courtyard's own, up in the sky; the user had the big one taken away) ----------
-const MC=add(HOME,[0,25,0]), RING=7, LAP=9.8, NS=8;   // the middle of the ring, how far out Mew flies, seconds a lap, stars
+// ---------- the first screen on a phone, drawn sideways: Mew flies a ring over the courtyard and lights the stars, with the camera going all the way round like in battle (the only moon is the courtyard's own, up in the sky; the user had the big one taken away) ----------
+const MC=add(HOME,[0,25,0]), RING=9, LAP=9.8, NS=8;   // the middle of the ring, how far out Mew flies, seconds a lap, stars
 // (the first screen also leaves out arena part 3, stone slabs that float in the sky by the dome)
 let intro=null, paleT, goldT;
 const ring=a=>add(MC,[Math.sin(a)*RING,1.7*Math.sin(a+.9),Math.cos(a)*RING]), wrap=a=>a-TAU*Math.round(a/TAU);
@@ -1677,17 +1678,17 @@ function introMew(m){ const t=(T-intro.at)/1000, a=lapAt(t); let reach=0, side=0
     if(d<0&&d>-.3&&T-q.hit>LAP*500&&T>intro.all+850){ q.hit=T; for(let i=0;i<34;i++){ const u=unit([R(),R(),R()]); bit(add(q.p,mul(u,.3)),mul(u,2.5+Math.random()*7),650+Math.random()*900,.35+Math.random()*.55,i%3?46+R(10):hue+R(30),{d:1.7,l:.84,g:-1.2}); } } }
   const r=ease(reach), f=.5+.5*Math.sin(t*5.2); return {...m,p:add(ring(a),[0,.22*Math.sin(t*2.1),0]),q:flight(a),w:0,hd:[-.95-.1*r,.1*side*r,.16*Math.sin(t*.8)],arm:[.75+.15*f+(side>0?.9*r:0),.75+.15*f+(side<0?.9*r:0),-.35-(side>0?.8*r:0),-.35-(side<0?.8*r:0)],leg:[.75+.22*Math.sin(t*4.4),.75-.22*Math.sin(t*4.4),.06,-.06],tl:[.42,t*4.2,-.15],eye:r>.25||T-intro.all<1500?[.5,0]:m.eye,name:'moon',charge:0,sc:1}; }
 // each move: seconds, how far it swings round the ring (null: it keeps to Mew instead), then its height angle, distance, how far to look from the middle towards Mew, zoom, tilt, and how high the subject sits
-const MOVES=[[5.8,null,u=>({a:-.61+.4*u,e:-.26+.1*u,r:30-2*u,m:.42,z:.62,t:0,h:.16})],      // the whole ring in front of the moon in the sky (it is at about -.41). Four laps fill the loop, so the last move always ends facing this way
-  [8.4,-4.4,u=>({e:-.2+.5*ease(u*1.3)-.36*ease((u-.72)/.28),r:28-3*Math.sin(u*Math.PI),m:.5,z:.62,t:.07*Math.sin(u*TAU),h:.16})],      // right round it
-  [6.4,null,(u,a)=>({a:a-.5+.16*u,e:.2-.14*u,r:19.5-1.6*u,m:.86,z:.56,t:-.1,h:.12})],      // chasing Mew
-  [5.8,1.9,u=>({e:-.66+.05*u,r:26,m:.5,z:.62,t:.05*u,h:.1})],      // up from the courtyard floor
-  [6.2,1.2,u=>({e:1.02-.24*u,r:27-3*u,m:.5,z:.62,t:.1*(1-u),h:.14})],      // down from above
-  [6.6,null,(u,a)=>({a:a+.92-.3*u,e:-.06+.14*u,r:18-1.6*u,m:.88,z:.56,t:.08,h:.1})]], SPAN=MOVES.reduce((s,m)=>s+m[0],0), SWING=2.4;      // face to face
+const MOVES=[[5.8,null,u=>({a:-.61+.4*u,e:-.25+.09*u,r:31-2*u,m:.3,z:.31,t:0,h:-.12})],      // the whole ring in front of the moon in the sky (it is at about -.41). Four laps fill the loop, so the last move always ends facing this way
+  [8.4,-4.4,u=>({e:-.16+.46*ease(u*1.3)-.36*ease((u-.72)/.28),r:32-1.5*Math.sin(u*Math.PI),m:.4,z:.34,t:.07*Math.sin(u*TAU),h:0})],      // right round it
+  [6.4,null,(u,a)=>({a:a-.5+.16*u,e:.2-.14*u,r:28-1.4*u,m:.8,z:.41,t:-.1,h:-.04})],      // chasing Mew
+  [5.8,1.9,u=>({e:-.6+.05*u,r:29,m:.45,z:.36,t:.05*u,h:0})],      // up from the courtyard floor
+  [6.2,1.2,u=>({e:1.02-.24*u,r:30-2*u,m:.4,z:.36,t:.1*(1-u),h:0})],      // down from above
+  [6.6,null,(u,a)=>({a:a+.92-.3*u,e:-.06+.14*u,r:27-1.4*u,m:.8,z:.41,t:.08,h:-.06})]], SPAN=MOVES.reduce((s,m)=>s+m[0],0), SWING=2.4;      // face to face
 function introCam(m){ const t=(T-intro.at)/1000, asp=FB.w/FB.h, L=MOVES.length; let k=0, x=calm?2:t%SPAN; while(x>MOVES[k][0]){ x-=MOVES[k][0]; k++; }
   const go=(q,x,t)=>{ const [d,,f]=MOVES[q.k], c=f(x/d,lapAt(t)); c.a=c.a===undefined?q.a+q.d*x/d:c.a+q.a; return c; };      // q.a: where the move starts, or whole turns to add; q.d: how far it swings
   if(!intro.now||intro.now.k!==k){ const t0=t-x, was=intro.was=intro.now, from=was?go(was,MOVES[was.k][0],t0).a:0, [d,by,f]=MOVES[k], q=intro.now={k,a:from,d:by}; if(by===null) q.a=TAU*Math.round((from-f(0,lapAt(t0)).a)/TAU); else { const nx=MOVES[(k+1)%L]; if(nx[1]===null) q.d=by+wrap(nx[2](0,lapAt(t0+d)).a-from-by); } }      // a free swing ends where the next move needs to be, so nothing whips round
   let c=go(intro.now,x,t); if(!calm&&intro.was&&x<SWING){ const p=go(intro.was,MOVES[intro.was.k][0]+x,t), w=ease(x/SWING); for(const i in c) c[i]=lerp(p[i],c[i],w); }
-  const e=add(MC,[Math.sin(c.a)*Math.cos(c.e)*c.r,Math.sin(c.e)*c.r,Math.cos(c.a)*Math.cos(c.e)*c.r]); e[1]=Math.max(1.6,e[1]); const l=mix3(MC,m.p,c.m), z=unit(sub(e,l)), y=cross(z,unit(cross([0,1,0],z))), tv=c.z*.46/Math.min(asp,.62); return aim(e,sub(l,mul(y,c.h*tv*len(sub(e,l)))),tv,c.t); }
+  const e=add(MC,[Math.sin(c.a)*Math.cos(c.e)*c.r,Math.sin(c.e)*c.r,Math.cos(c.a)*Math.cos(c.e)*c.r]); e[1]=Math.max(1.6,e[1]); const l=mix3(MC,m.p,c.m), z=unit(sub(e,l)), y=cross(z,unit(cross([0,1,0],z))), tv=c.z*Math.max(1,1.6/asp); return aim(e,sub(l,mul(y,c.h*tv*len(sub(e,l)))),tv,c.t); }
 function introStars(c,dt){ const t=T/1000, lit=STARS.filter(q=>T-q.hit<LAP*1000).length; if(lit===NS&&T-intro.all>LAP*900&&STARS.every(q=>T-q.hit>240)){ intro.all=T; for(const q of STARS) for(let i=0;i<12;i++){ const u=unit([R(),R()+.4,R()]); bit(q.p,mul(u,3+Math.random()*8),900+Math.random()*900,.4+Math.random()*.5,46+R(14),{d:1.4,l:.86}); } }
   gl.useProgram(zzP.p); const u=zzP.u; gl.bindVertexArray(QUAD); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(u.t,0); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.X,c.x); gl.uniform3fv(u.Y,c.y); const born=clamp((T-intro.at)/900), done=T-intro.all, far=q=>-dot(sub(q.p,c.e),c.z);
   for(const q of [...STARS].sort((a,b)=>far(b)-far(a))){ const h=T-q.hit, on=h<LAP*1000&&!(done>900&&q.hit<intro.all), pop=on?1+.5*Math.exp(-h/190)*Math.cos(h/75)+.15*Math.exp(-h/900):1, tw=.88+.12*Math.sin(t*2.6+q.i*1.9), w=.14*Math.sin(t*1.1+q.i)+(on?2.6*Math.exp(-h/420):0), r=(on?.92:.8)*pop*tw*ease(born), near=clamp((far(q)-2.5)/4), p=add(q.p,mul(c.y,.12*Math.sin(t*1.4+q.i*2.2))); gl.uniform3fv(u.o,p); gl.uniform2f(u.s,Math.max(.01,r*1.75),w); tex(0,on?goldT:paleT); gl.uniform1f(u.a,(on?1:.8*tw)*near); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
@@ -1897,13 +1898,12 @@ addEventListener('keydown',e=>{ if(!TOUCH||e.repeat||e.ctrlKey||e.altKey||e.meta
   setTimeout(()=>{ if(E.ac&&E.ac.state!=='running') say('Tap the screen once to turn the sound on',1); },700); },true);
 })();
 (()=>{ 'use strict';
-// The first screen on an upright phone: Mew flies round the moon and lights the stars (drawn by stage.js). A tap or a key opens the pads, and so does turning the phone.
+// The first screen on a phone, drawn sideways like the pads: Mew flies a ring and lights the stars (drawn by stage.js). A tap or a key opens the pads; turning the phone does not, since that is how it is watched.
 const root=document.documentElement, first=document.getElementById('first'), veil=document.getElementById('veil');
 if(root.classList.contains('intro')){ let left=false; BUS.a.postMessage({k:'intro',on:1});
   const open=()=>{ root.classList.remove('intro'); BUS.a.postMessage({k:'intro',on:0}); };
-  const leave=fade=>{ if(left) return; left=true; if(!fade){ open(); return; } veil.classList.add('on'); setTimeout(()=>{ open(); setTimeout(()=>veil.classList.remove('on'),140); },260); };   // fades through black, because the picture turns
-  const turned=()=>{ if(innerWidth>innerHeight) leave(false); };
-  first.addEventListener('click',()=>leave(true)); addEventListener('keydown',()=>leave(false),{capture:true,once:true}); addEventListener('resize',turned); addEventListener('orientationchange',()=>setTimeout(turned,80)); }
+  const leave=fade=>{ if(left) return; left=true; if(!fade){ open(); return; } veil.classList.add('on'); setTimeout(()=>{ open(); setTimeout(()=>veil.classList.remove('on'),140); },260); };   // fades through black, because the camera jumps
+  first.addEventListener('click',()=>leave(true)); addEventListener('keydown',()=>leave(false),{capture:true,once:true}); }
 })();
 }
 </script>
