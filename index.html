@@ -102,7 +102,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--glacier);height:24px;to
 .wide .seq-head button:active{transform:none;box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-head button[aria-pressed=true]{background:#22101ce4;box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-label{display:none}
-.wide .seq-grid{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(55cqh,220px);gap:2px;overflow:auto;padding:0}
+.wide .seq-grid{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(72cqh,280px);gap:2px;overflow:auto;padding:0;-webkit-overflow-scrolling:touch;touch-action:auto;pointer-events:auto}
+.wide .seq-name,.wide .seq-cell{min-height:0}
 .wide .seq-name{background:linear-gradient(hsl(var(--h) 95% 78%/.15),hsl(var(--h) 95% 70%/.22)),#1b0a1850;color:#fff;font-size:10px;border-radius:6px;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 90%/.4);pointer-events:auto;padding:0 3px}
 .wide .seq-name.active{background:hsl(calc(var(--h) - 6) 85% 52%/.72);box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-cell{background:linear-gradient(hsl(var(--h) 95% 78%/.08),hsl(var(--h) 95% 70%/.12)),#1b0a1830;border-radius:3px;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 90%/.15);pointer-events:auto}
@@ -458,14 +459,17 @@ const Engine = (() => {
         case 'sing': { const N = [[0, 74, .5], [.55, 77, .5], [1.1, 81, .8], [2.05, 79, .28], [2.35, 77, .28], [2.65, 74, .5], [3.2, 72, .3], [3.55, 74, .95]]; N.forEach(([d, m, l]) => { const hz = mtof(m); say(d, [[0, hz * .9], [.16, hz], [1, hz * .995]], l, .8, { vib: 30, rate: 5.6, echo: .3 }); }); return 4.5; }
         case 'laugh': [0, 1, 2, 3, 4].forEach(i => say(i * .19, [[0, 1180 - i * 45], [.4, 1420 - i * 60], [1, 1000 - i * 50]], .12, .95 - i * .06)); [0, 1, 2, 3].forEach(i => say(1.25 + i * .19, [[0, 1240 - i * 50], [.4, 1500 - i * 70], [1, 1040 - i * 50]], .12, .8 - i * .08)); return 2;
         case 'cry': say(0, [[0, 980], [.3, 1120], [1, 640]], .8, .9, { vib: 60, rate: 7, round: 1300 }); say(1.05, [[0, 900], [.3, 1040], [1, 580]], .8, .85, { vib: 65, rate: 7.5, round: 1300 }); return say(2.15, [[0, 760], [.3, 860], [1, 480]], .7, .7, { vib: 50, rate: 7, round: 1200 });
-        case 'angry': say(0, [[0, 480], [.25, 640], [1, 420]], .5, 1.1, { vib: 95, rate: 24, round: 1500 }); return say(.75, [[0, 560], [.2, 900], [.7, 780], [1, 520]], .65, 1.15, { vib: 95, rate: 24, round: 1700 });
-        case 'scared': say(0, [[0, 1200], [.2, 1900], [1, 1700]], .34, 1); return say(.55, [[0, 1100], [.5, 1180], [1, 980]], .9, .7, { vib: 70, rate: 13, round: 1500 });
+        case 'yawn': return say(0, [[0, 680], [.3, 820], [.65, 580], [1, 380]], 1.5, .75, { vib: 10, rate: 3.5, round: 1000, air: .14 });
+        case 'stretch': say(0, [[0, 600], [.4, 780], [1, 920]], .6, .65, { vib: 8, rate: 3, round: 1100 }); return say(.85, [[0, 920], [.4, 780], [1, 600]], .7, .7, { vib: 10, rate: 3.5, round: 1100 });
         case 'dizzy': return say(0, [[0, 800], [.2, 1080], [.4, 720], [.6, 980], [.8, 620], [1, 700]], 1.7, .85, { vib: 45, rate: 4, round: 1300 });
-        case 'kiss': say(0, [[0, 620], [1, 760]], .32, .7, { shut: 1, vib: 4 }); return say(.62, [[0, 760], [.3, 1500], [1, 1250]], .3, 1.05);
+        case 'pounce': say(0, [[0, 580], [.3, 680], [.6, 580]], .18, .8); say(.28, [[0, 640], [.3, 760], [.6, 640]], .18, .85); return say(.56, [[0, 900], [.3, 1480], [.7, 1350], [1, 1100]], .55, 1.1, { vib: 20, rate: 7, echo: .2 });
         case 'jump': [0, 1, 2].forEach(i => say(.08 + i * .8, [[0, 780 + i * 80], [.6, 1300 + i * 110], [1, 1150 + i * 100]], .24)); return 2;
-        case 'no': say(0, [[0, 820], [.4, 760], [1, 600]], .24); return say(.34, [[0, 760], [.4, 700], [1, 520]], .34);
+        case 'wink': say(0, [[0, 820], [.4, 1020], [1, 880]], .2, .9, { vib: 5 }); return say(.32, [[0, 1020], [.5, 1180], [1, 940]], .18, .95, { vib: 8 });
         case 'vanish': say(0, [[0, 900], [.6, 1500], [1, 2000]], .3, .8, { echo: .4 }); return say(2.6, [[0, 820], [.4, 1420], [1, 1200]], .4, 1);
         case 'look': say(.1, [[0, 720], [.5, 700], [1, 860]], .4, .7, { shut: 1, vib: 5 }); return say(1.5, [[0, 740], [.45, 690], [1, 1120]], .45, .8, { vib: 6 });
+        case 'sneeze': say(0, [[0, 620], [.5, 580], [1, 540]], .9, .6, { vib: 8, rate: 3, round: 1000, air: .15 }); return say(1.15, [[0, 1600], [.15, 2200], [.5, 1800], [1, 900]], .22, 1.2, { vib: 110, rate: 30, round: 3200, air: .25 });
+        case 'purr': { for (let i = 0; i < 8; i++) say(i * .45, [[0, 340], [.5, 380], [1, 340]], .35, .3 + .1 * Math.sin(i * .8), { vib: 8, rate: 22, shut: 1, round: 800, air: .08, echo: 0 }); return 3.6; }
+        case 'hiccup': { [0, 1, 2, 3, 4].forEach(i => say(.6 * i, [[0, 900 + i * 40], [.3, 1300 + i * 50], [1, 850 + i * 30]], .08, .9 - .05 * i)); return 2.5; }
         default: say(0, [[0, 880], [.5, 1180], [1, 1120]], .17); return say(.21, [[0, 960], [.4, 1380], [1, 1180]], .32); } },
 
     // ---------- show-stoppers ----------
@@ -719,6 +723,490 @@ const Engine = (() => {
           chords: pat('......X.........  ......X...x.....', (t, v, s, b) => { I.stab(t, C[b % 4], v * 1.05, { cut: 2300, len: .24, echo: .55 }); I.organ(t, C[b % 4], v * .5, { len: .2 }); }),
           lead: (s, b, t) => { const n = b % 2 * 16 + s; if (n % 3 && n !== 31) return; const c = C[b % 4], i = W[Math.floor(n / 3) % 11]; I.marimba(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), n % 6 ? .8 : 1.05, { pan: n % 2 ? .28 : -.28 }); if (b % 8 > 3 && n % 6 === 0) I.marimba(t, c[(i + 2) % 4] + 12, .6, { pan: .1 }); },
           pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .7); } }; })() },
+
+    { name: 'Neon Drift', prog: [[57,61,64,69],[55,59,64,67],[53,57,60,64],[55,60,64,67]], low: [45,43,41,43], about: 'Tight tech house with a punchy groove', bpm: 126, swing: .08, hue: 310, root: 81, order: ['kick', 'hats', 'bass', 'claps', 'chords', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[57, 61, 64, 69], [55, 59, 64, 67], [53, 57, 60, 64], [55, 60, 64, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('..........x.x...  ..x..x......x.x.', [139, 110, 87]), tamb: pat('..x...x...x...x.', I.tamb), strings: STRINGS([[73, 81], [71, 79], [72, 76], [72, 79]]), sparkle: SPARKLE('x.xo.xo.x.xo.x.', C, [0, 2, 1, 3, 4, 2]),
+          vocals: VOCALS('......X.........  ......X...x.....', C, [2, 1, 3], 1, 'eo'), horns: HORNS('X..x............  ........x..X....', C, 2), flute: FLUTE([{ 0: [81, 6], 8: [78, 7] }, { 0: [79, 12] }, { 0: [76, 6], 8: [81, 7] }, { 0: [79, 6], 8: [76, 7] }]), wind: WIND(.8),
+          kick: pat('X...X...X...X...  X...X...X...X.o.', (t, v) => I.kick(t, v, { top: 210, low: 47, len: .3, duck: .18 })), claps: both(pat('....X.......X...', I.clap), pat('..............x.  ...............o', I.snare)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.2, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5, { pan: -.15 }))),
+          perc: both(pat('x..x..x...x..x..', I.rim), pat('oxoxoxoxoxoxoxox', I.shaker)),
+          bass: pat('X..x..xX..X.x...  X..x..xX..X..xX.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0); I.sub(t, m, st * 1.4, v * .85); I.organBass(t, m, st * 1, v * .4); }),
+          chords: pat('..X..X....X..X..  ..X..X..X.....x.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.1, { cut: 3800, len: .12, echo: .28 })),
+          lead: pat('x..x......x.x...  ....x..x......x.', (t, v, s, b) => I.pluck(t, [81, 78, 76, 73, 81, 85][(s + b * 2) % 6], v * 1.2)),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .55); } }; })() },
+
+    { name: 'Velvet Floor', prog: [[58,62,65,70],[56,60,65,68],[53,58,62,65],[55,60,63,67]], low: [34,44,41,43], about: 'Smooth deep house with velvet pads', bpm: 122, swing: .16, hue: 282, root: 78, order: ['kick', 'pad', 'bass', 'hats', 'chords', 'claps', 'lead', 'perc'],
+      loops: (() => { const C = [[58, 62, 65, 70], [56, 60, 65, 68], [53, 58, 62, 65], [55, 60, 63, 67]], R = [34, 32, 29, 31];
+        return { toms: TOMS('......x..x......  ......x..x..x...', [131, 110, 92]), tamb: pat('o.ooX.ooo.ooX.oo', I.tamb), strings: STRINGS([[74, 82], [72, 80], [74, 77], [72, 79]]), sparkle: SPARKLE('..x..x....x..x..', C, [0, 2, 3, 1, 4]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [70, 68, 65, 67][b % 4], st * 11, .9); }, horns: HORNS('........X.......  ................', C, 4, .6), flute: FLUTE([{ 0: [82, 8], 10: [78, 5] }, { 0: [80, 13] }, { 0: [77, 7], 8: [82, 7] }, { 0: [79, 7], 8: [75, 7] }]), wind: WIND(.9),
+          kick: pat(FOUR, I.kick), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('x.o.x.o.x.o.x.oo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x....x....', I.rim)),
+          bass: pat('X..x..x...X.x...  X..x..x...X.x.x.', (t, v, s, b, st) => { I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0), st * 1.8, v * .9); }),
+          chords: pat('X.....x...x.....  X.....x..x......', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v, { len: st * 5, roll: .01, echo: .15 })),
+          lead: pat('....x..x..x.....  ..x..x......x...', (t, v, s, b) => I.bell(t, [82, 78, 74, 80, 77, 82, 85, 78][(s + b * 3) % 8], v * .9)),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4].map(n => n + 12), st * 16, .8); I.pad(t, C[b % 4].slice(1).map(n => n + 24), st * 16, .3); } } }; })() },
+
+    { name: 'Cherry Blossom', prog: [[56,59,63,68],[54,59,63,66],[51,56,59,63],[53,56,61,66]], low: [44,42,39,41], about: 'Dreamy, floating progressive house', bpm: 120, swing: .1, hue: 338, root: 80, order: ['kick', 'chords', 'pad', 'hats', 'bass', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[56, 59, 63, 68], [54, 59, 63, 66], [51, 56, 59, 63], [53, 56, 61, 66]], R = [32, 30, 27, 29];
+        return { toms: TOMS('............x.x.', [147, 117, 92]), tamb: pat('....x.......x...', I.tamb), strings: STRINGS([[75, 80], [78, 83], [75, 79], [73, 78]]), sparkle: SPARKLE('X.xoX.xoX.xoX.x.', C, [0, 1, 3, 2, 4, 1]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [68, 66, 63, 66][b % 4], st * 12, .95); }, horns: HORNS('X.......x.......', C, 4, .55), flute: FLUTE([{ 0: [80, 6], 8: [75, 7] }, { 0: [78, 10] }, { 0: [75, 6], 8: [80, 7] }, { 0: [78, 6], 8: [73, 7] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 145, len: .36, duck: .2 })), claps: pat('....X.......X...', (t, v) => I.clap(t, v * .85)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x......x..x..', I.rim)),
+          bass: pat('..Xx..Xx..Xx..Xx', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s % 4 === 3 ? 12 : 0), st * 1.1, v * .9)),
+          chords: pat('X..x..X...x.X...  X..x..X..x..x...', (t, v, s, b, st) => I.piano(t, [C[b % 4][0] - 12, ...C[b % 4]], v * .85, { len: .6 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], i = [0, 2, 1, 3, 2, 4, 3, 5][(s + b) % 8]; I.glass(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.4, { len: .35, pan: (s % 4 - 1.5) * .3 }); }),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .75); } }; })() },
+
+    { name: 'Molten Groove', prog: [[53,57,60,65],[55,58,62,65],[53,58,62,67],[55,57,60,65]], low: [41,43,38,43], about: 'Driving afro tech with rolling percussion', bpm: 125, swing: .1, hue: 348, root: 77, order: ['kick', 'perc', 'bass', 'hats', 'chords', 'claps', 'lead', 'pad'],
+      loops: (() => { const C = [[53, 57, 60, 65], [55, 58, 62, 65], [53, 58, 62, 67], [55, 57, 60, 65]], R = [29, 31, 26, 31];
+        return { toms: TOMS('X..x..x...x..x..  X..x..x...x.xxxx', [147, 110, 131, 87], .9), tamb: pat('X.oxo.x.X.oxo.xo', (t, v) => I.tamb(t, v * .85)), strings: STRINGS([[72, 77], [74, 78], [74, 79], [72, 77]]), sparkle: SPARKLE('x..x..x..x..x.x.', C, [0, 2, 3, 1, 2, 4]),
+          vocals: VOCALS('X...x.X.........  X...x.X...x.....', C, [2, 1, 3], 1, 'oe'), horns: HORNS('X..X..x.........', C, 2.2, .9), flute: FLUTE([{ 0: [77, 3], 4: [80, 3], 8: [82, 7] }, { 2: [80, 3], 6: [77, 8] }, { 0: [79, 3], 4: [82, 3], 8: [85, 7] }, { 0: [84, 6], 8: [80, 3], 12: [77, 4] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 195, low: 46, len: .32, duck: .22 })), claps: both(pat('....x.......x...', I.clap), pat('...x..x....x..x.', (t, v) => I.rim(t, v * .85))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.1, { open: 1 })), pat('x.oxx.oxx.oxx.ox', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('X..xo.X..oX.xoxo  X..xo.X..oX.xXxx', (t, v, s) => I.conga(t, v * .95, { f: [196, 262, 294][(s * 2 + (s >> 2)) % 3], pan: s % 3 ? .3 : -.3 })), pat('XoxXoxXoxXoxXoxo', I.shaker)),
+          bass: pat('X.....x..x......  X.....x..x..x...', (t, v, s, b, st) => { const m = R[b % 4] + (s === 9 ? 7 : s === 12 ? 12 : 0); I.sub(t, m, st * 2.8, v); I.organBass(t, m + 12, st * 1.3, v * .3); }),
+          chords: pat('......X.........  ......X...x.....', (t, v, s, b) => { I.stab(t, C[b % 4], v, { cut: 2600, len: .2, echo: .45 }); I.organ(t, C[b % 4], v * .45, { len: .18 }); }),
+          lead: (s, b, t) => { const n = b % 2 * 16 + s; if (n % 3 && n !== 31) return; const c = C[b % 4], W = [0, 2, 1, 3, 4, 2, 3, 1, 5, 3, 2], i = W[Math.floor(n / 3) % 11]; I.marimba(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), n % 6 ? .8 : 1, { pan: n % 2 ? .25 : -.25 }); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .65); } }; })() },
+
+    { name: 'Silk Road', prog: [[60,64,67,72],[58,62,67,70],[55,60,64,67],[57,62,65,69]], low: [36,34,43,45], about: 'Warm organic textures and flowing melodies', bpm: 121, swing: .18, hue: 296, root: 79, order: ['kick', 'chords', 'bass', 'pad', 'hats', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[60, 64, 67, 72], [58, 62, 67, 70], [55, 60, 64, 67], [57, 62, 65, 69]], R = [36, 34, 31, 33];
+        return { toms: TOMS('.......x..x.....', [139, 117, 98], .8), tamb: pat('....x.......x..o', I.tamb), strings: STRINGS([[76, 84], [74, 82], [72, 79], [74, 81]]), sparkle: SPARKLE('..x...o...x..o..', C, [2, 0, 3, 1, 4], 1.2),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [72, 70, 67, 69][b % 4], st * 10, .9); }, horns: HORNS('........x.......', C, 5, .5), flute: FLUTE([{ 0: [79, 8], 10: [76, 5] }, { 0: [82, 13] }, { 0: [79, 6], 8: [76, 7] }, { 0: [81, 6], 8: [77, 7] }], .85), wind: WIND(1),
+          kick: pat('X.....x..oX.....  X..o..x...X....o', (t, v) => I.kick(t, v * .8, { top: 130, low: 46, len: .28, duck: .6 })), claps: both(pat('....X.......X...', both(I.brush, I.snap)), pat('.......o.o.....o', (t, v) => I.brush(t, v * .4))),
+          hats: both(pat('X...X..xX...X..x', I.ride), pat('..o...o...o...o.', (t, v) => I.hat(t, v * .7, { pan: -.2 }))),
+          perc: both(pat('oooooooooooooooo', (t, v, s) => I.shaker(t, v * (s % 4 === 2 ? 1.8 : 1))), pat('.............o.o', (t, v, s) => I.conga(t, v * .7, { f: s === 13 ? 230 : 185 }))),
+          bass: (s, b, t, st) => { const B = [{ 0: 36, 6: 43, 8: 48, 14: 43 }, { 0: 34, 6: 41, 8: 46, 14: 39 }, { 0: 43, 6: 48, 8: 43, 14: 41 }, { 0: 45, 6: 40, 8: 45, 14: 43 }]; const m = B[b % 4][s]; if (m) I.upright(t, m, st * (s === 0 ? 4.2 : 2.1), s === 0 ? 1 : .85); },
+          chords: pat('X......x..o.....  ..X....x.....o..', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v, { len: v === 1 ? st * 8 : st * 3, roll: .015, echo: .1 })),
+          lead: (s, b, t) => { const M = [{ 2: 79, 5: 76, 10: 72 }, { 4: 74, 10: 70, 13: 72 }, { 2: 72, 5: 76, 8: 79, 14: 77 }, { 3: 77, 8: 74 }]; const m = M[b % 4][s]; if (m) I.vibe(t, m, s % 4 ? .85 : 1); },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .45); I.rain(t, st * 16); } } }; })() },
+
+    { name: 'Phantom Club', prog: [[55,58,62,67],[53,58,62,65],[52,55,58,63],[53,57,60,65]], low: [43,41,40,41], about: 'Dark melodic house with shadowy stabs', bpm: 127, swing: .06, hue: 276, root: 79, order: ['kick', 'bass', 'hats', 'claps', 'chords', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[55, 58, 62, 67], [53, 58, 62, 65], [52, 55, 58, 63], [53, 57, 60, 65]], R = [31, 29, 28, 29];
+        return { toms: TOMS('........x..x.x..  x..x..x.........', [131, 98, 82]), tamb: pat('x.x.x.x.x.x.x.x.', I.tamb), strings: STRINGS([[74, 79], [74, 77], [75, 79], [72, 77]]), sparkle: SPARKLE('xo.xo.xoxo.xo.xo', C, [0, 1, 3, 2, 4]),
+          vocals: VOCALS('..x..x.X........  ..x..x.X..x.x.xx', C, [2, 1, 3], 1, 'ea'), horns: HORNS('X..X............  X..X......x.X...', C, 1.8), flute: FLUTE([{ 0: [79, 6], 8: [77, 7] }, { 0: [82, 10] }, { 0: [75, 6], 8: [79, 7] }, { 0: [77, 6], 8: [72, 7] }]), wind: WIND(.9),
+          kick: pat('X...X...X...X...  X...X...X...X.o.', (t, v) => I.kick(t, v, { top: 220, low: 48, len: .32, duck: .24 })), claps: both(pat('....X.......X...  ....X.......X..x', I.clap), pat('....x.......x...', (t, v) => I.snare(t, v * .5))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.3, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5, { pan: -.2 }))),
+          perc: both(pat('x..x..x..x..x.x.', I.rim), pat('oxXxoxXxoxXxoxXx', (t, v) => I.shaker(t, v * .75))),
+          bass: pat('X..X..XX..X.X...  X..X..XX..X..xX.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 10 : s === 12 ? 7 : 0); I.sub(t, m, st * 1.5, v * .9); I.organBass(t, m + 12, st * 1.1, v * .35); }),
+          chords: pat('..X..X....X..X..  ..X..X..X..X..x.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.15, { cut: 4200, len: .1, echo: .35 })),
+          lead: (s, b, t) => { const M = [{ 2: 74, 5: 77, 10: 79 }, { 2: 74, 5: 77, 8: 82, 13: 79 }, { 2: 75, 5: 79, 10: 82 }, { 2: 72, 5: 77, 8: 81, 14: 79 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.3); I.glass(t, m + 12, .7); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .55); } }; })() },
+
+    { name: 'Golden Dust', prog: [[55,59,62,67],[57,60,64,69],[55,60,62,67],[53,57,60,65]], low: [43,45,36,41], about: 'Funky house with disco chords and bass', bpm: 124, swing: .1, hue: 342, root: 79, order: ['kick', 'chords', 'bass', 'hats', 'claps', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[55, 59, 62, 67], [57, 60, 64, 69], [55, 60, 62, 67], [53, 57, 60, 65]], R = [31, 33, 36, 29];
+        return { toms: TOMS('..............xx  ......x..x..xxxx', [165, 131, 98]), tamb: pat('..X...X...X...Xo', I.tamb), strings: STRINGS([[74, 79], [76, 81], [74, 79], [72, 77]]), sparkle: SPARKLE('x.xox.xox.xox.xo', C, [0, 2, 1, 3, 4, 2, 3, 1]),
+          vocals: VOCALS('..X..x....x.....  ..X..x..X...x...', C, [2, 3, 1], 1, 'ao'), horns: HORNS('X.....X..X......  X.....X...x.x...', C, 2), flute: FLUTE([{ 0: [79, 6], 8: [82, 7] }, { 0: [81, 6], 8: [78, 7] }, { 0: [79, 5], 6: [82, 5], 12: [85, 4] }, { 0: [77, 8], 10: [74, 5] }]), wind: WIND(.8),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 180, len: .34, duck: .28 })), claps: both(pat('....X.......X...  ....X.......X.x.', I.clap), pat('....x.......x...', I.snap)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.2, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .55, { pan: -.15 }))),
+          perc: both(pat('oxXxoxXxoxXxoxXx', (t, v) => I.shaker(t, v * .8)), pat('......o..x....x.', (t, v, s) => I.conga(t, v, { f: s === 9 ? 280 : 220 }))),
+          bass: pat('X..xX.x.X..xX.x.  X..xX.x.X.xxX.xx', (t, v, s, b, st) => { const m = R[b % 4] + (s % 4 === 0 ? 0 : s === 14 ? 7 : 12); I.organBass(t, m, st * 1.3, v); if (s % 4 === 0) I.sub(t, m, st * 1.6, v * .8); }),
+          chords: pat('X.xX..xX..xX..x.  X.xX..xX..xX.xx.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.3, { cut: 900 + 2800 * (.5 + .5 * Math.sin((b % 8 * 16 + s) / 128 * Math.PI * 2)), len: .16, echo: .2 })),
+          lead: (s, b, t) => { const M = [{ 0: 79, 3: 77, 6: 74, 10: 72 }, { 0: 72, 3: 76, 6: 79, 12: 81 }, { 0: 79, 4: 76, 8: 74, 14: 79 }, { 0: 77, 6: 74, 10: 72, 13: 69 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.2); if (b % 8 > 3) I.bell(t, m + 12, .4, { len: .5 }); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Coral Reef', prog: [[58,61,65,68],[56,61,65,70],[54,58,61,66],[56,59,63,68]], low: [34,44,42,44], about: 'Relaxed chill house with gentle waves', bpm: 118, swing: .24, hue: 302, root: 77, soft: true, order: ['chords', 'pad', 'hats', 'bass', 'kick', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[58, 61, 65, 68], [56, 61, 65, 70], [54, 58, 61, 66], [56, 59, 63, 68]], R = [34, 32, 30, 32];
+        return { toms: TOMS('..............x.  ......x.......oo', [110, 92, 82], .5), tamb: pat('....x.......x..o', (t, v) => I.tamb(t, v * .75)), strings: STRINGS([[73, 80], [73, 82], [74, 78], [71, 80]], .7), sparkle: SPARKLE('..x...o...x..o..', C, [2, 0, 3, 1], 1.2),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [68, 70, 66, 68][b % 4], st * 12, .75); }, horns: HORNS('........x.......  ................', C, 6, .45), flute: FLUTE([{ 0: [77, 14] }, { 0: [82, 14] }, { 0: [78, 7], 8: [74, 7] }, { 0: [80, 14] }], .7), wind: WIND(.7),
+          kick: pat('X.....x..oX.....  X..o..x...X....o', (t, v) => I.kick(t, v * .7, { top: 115, low: 46, len: .24, duck: .7 })),
+          claps: both(pat('....X.......X...', both(I.brush, I.snap)), pat('.......o.o.....o  ..o....o.o....oo', (t, v) => I.brush(t, v * .4))),
+          hats: both(pat('X...X..xX...X..x', (t, v) => I.ride(t, v * .9)), pat('..o...o...o...o.', (t, v) => I.hat(t, v * .7, { pan: -.2 }))),
+          perc: both(pat('oooooooooooooooo', (t, v, s) => I.shaker(t, v * (s % 4 === 2 ? 1.6 : .9))), pat('.............o.o', (t, v, s) => I.conga(t, v * .6, { f: s === 13 ? 220 : 180 }))),
+          bass: (s, b, t, st) => { const B = [{ 0: 34, 6: 41, 8: 46, 14: 43 }, { 0: 44, 6: 37, 8: 44, 14: 41 }, { 0: 42, 6: 47, 8: 42, 14: 40 }, { 0: 44, 6: 39, 8: 44, 14: 37 }]; const m = B[b % 4][s]; if (m) I.upright(t, m, st * (s === 0 ? 4.4 : 2), s === 0 ? 1 : .8); },
+          chords: pat('X......x..o.....  ..X....x.....o..', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * .95, { len: v === 1 ? st * 9 : st * 3.2, roll: .02, echo: .08 })),
+          lead: (s, b, t) => { const M = [{ 2: 77, 5: 74, 8: 70 }, { 4: 74, 10: 70, 13: 73 }, { 2: 73, 5: 77, 14: 74 }, { 3: 76, 8: 73 }]; const m = M[b % 4][s]; if (m) I.vibe(t, m, .85, { len: 1.3 }); },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .5); I.rain(t, st * 16, .8); } } }; })() },
+
+    { name: 'Voltage', prog: [[57,60,64,69],[55,60,64,67],[52,57,60,64],[55,59,62,67]], low: [33,43,40,43], about: 'High-energy electro with a buzzing edge', bpm: 128, swing: 0, hue: 316, root: 81, order: ['kick', 'bass', 'claps', 'hats', 'lead', 'chords', 'perc', 'pad'],
+      loops: (() => { const C = [[57, 60, 64, 69], [55, 60, 64, 67], [52, 57, 60, 64], [55, 59, 62, 67]], R = [33, 31, 28, 31];
+        return { toms: TOMS('..............x.  ........x.x.xxxx', [156, 117, 87]), tamb: pat('....x.......x...  ....x.......x.x.', I.tamb), strings: STRINGS([[72, 81], [72, 79], [72, 76], [74, 79]]), sparkle: SPARKLE('XoxoXoxoXoxoXoxo', C, [0, 1, 2, 3, 4, 5, 6, 7], .95),
+          vocals: VOCALS('X.x.x.X.........  X.x.x.X...x.x.xx', C, [2, 2, 3, 1], 1.1, 'aeo'), horns: HORNS('X..X..X.........  X..X..X..X..X.X.', C, 1.8), flute: FLUTE([{ 0: [81, 7], 8: [84, 7] }, { 0: [79, 7], 8: [76, 7] }, { 0: [76, 7], 8: [81, 7] }, { 0: [79, 7], 8: [74, 7] }]), wind: WIND(1.1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 225, low: 47, len: .28, duck: .14 })), claps: both(pat('....X.......X...', I.clap), pat('....x.......x.ox', (t, v) => I.snare(t, v * .6))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.4, { open: 1 })), pat('x.x.x.x.x.x.x.xx', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oooxoooxoooxooox', (t, v) => I.shaker(t, v * .9)), pat('......x.....x...', I.rim)),
+          bass: pat('..xX..xX..xX..xX  ..xX..xX..xXx.xX', (t, v, s, b, st) => I.buzz(t, R[b % 4] + (s % 4 === 2 && s !== 2 ? 12 : 0), st * .9, v, { cut: 1800 + 1400 * (.5 - .5 * Math.cos((b % 4 * 16 + s) / 64 * Math.PI * 2)) })),
+          chords: pat('X..X..X...X..X..  X..X..X..X..X.x.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.2, { cut: 4800, len: .13, echo: .2 })),
+          lead: (s, b, t) => { const M = [{ 0: 81, 3: 81, 6: 84, 8: 81, 14: 76 }, { 0: 76, 3: 76, 6: 79, 8: 76, 14: 72 }, { 0: 76, 3: 76, 6: 81, 8: 84, 14: 81 }, { 0: 79, 3: 79, 6: 84, 8: 81, 14: 74 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.3); if (b % 8 > 3) I.pluck(t, m + 12, .6); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4], st * 16, .7); } }; })() },
+
+    { name: 'Paper Moon', prog: [[57,60,62,65],[55,57,60,64],[53,57,60,64],[55,58,60,65]], low: [45,43,41,43], about: 'Lo-fi house with warm crackle and soft keys', bpm: 116, swing: .24, hue: 268, root: 77, order: ['kick', 'chords', 'hats', 'bass', 'pad', 'claps', 'lead', 'perc'],
+      loops: (() => { const C = [[57, 60, 62, 65], [55, 57, 60, 64], [53, 57, 60, 64], [55, 58, 60, 65]], R = [33, 31, 29, 31];
+        return { toms: TOMS('..........x..x..  ......x...x..x.x', [131, 110, 92], .7), tamb: pat('....x.......x...', (t, v) => I.tamb(t, v * .75)), strings: STRINGS([[74, 77], [72, 76], [72, 76], [72, 77]], .8), sparkle: SPARKLE('x...x..x...x..x.', C, [2, 3, 1, 4, 0, 3], 1),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [65, 64, 64, 65][b % 4], st * 9, .85); }, horns: HORNS('........x.......  ....x.......x...', C, 3.4, .6), flute: FLUTE([{ 0: [77, 8], 10: [74, 5] }, { 0: [76, 13] }, { 0: [72, 6], 8: [77, 6] }, { 0: [77, 6], 8: [74, 7] }], .8), wind: WIND(.6),
+          kick: pat(FOUR, (t, v) => I.kick(t, v * .88, { top: 135, low: 48, len: .26, duck: .22 })), claps: pat('....X.......X...  ....X.......X..o', (t, v) => { I.clap(t, v * .65); I.brush(t, v * .45); }),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.ride(t, v * 1.3)), pat('x.oxx.oxx.oxx.ox', (t, v) => I.hat(t, v * .7, { pan: -.2 }))),
+          perc: both(pat('oxoxoxoxoxoxoxox', (t, v) => I.shaker(t, v * .8)), pat('.......x.....x..', I.rim)),
+          bass: pat('X.....x.X..x..x.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 11 ? 7 : 0); I.sub(t, m, st * 2.4, v * .9); I.upright(t, m + 12, st * 1.4, v * .4); }),
+          chords: pat('..X..x....x..X..  ..X..x..x....x..', (t, v, s, b, st) => { I.rhodes(t, C[b % 4], v, { len: st * (v > .9 ? 3.4 : 1.6), roll: .006, echo: .2 }); I.stab(t, C[b % 4], v * .3, { cut: 1200, len: .15, echo: .18 }); }),
+          lead: (s, b, t) => { const M = [{ 4: 77, 7: 80, 12: 74 }, { 3: 76, 8: 72 }, { 4: 77, 7: 80, 10: 84 }, { 2: 82, 6: 80, 12: 77 }]; const m = M[b % 4][s]; if (m) { I.bell(t, m, .75, { len: .65 }); if (b % 8 > 3) I.vibe(t, m - 12, .6); } },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); I.crackle(t, st * 16); } } }; })() },
+
+    { name: 'Prism Light', prog: [[60,63,67,70],[58,63,67,72],[56,60,63,68],[58,61,65,70]], low: [36,34,44,34], about: 'Bright, shimmering progressive house', bpm: 123, swing: .08, hue: 334, root: 82, order: ['kick', 'lead', 'pad', 'hats', 'bass', 'chords', 'claps', 'perc'],
+      loops: (() => { const C = [[60, 63, 67, 70], [58, 63, 67, 72], [56, 60, 63, 68], [58, 61, 65, 70]], R = [36, 34, 32, 34];
+        return { toms: TOMS('............x.x.  ......x...x.x.xx', [147, 117, 92], .85), tamb: pat('....x.......x...  ....x..o....x.oo', I.tamb), strings: STRINGS([[75, 82], [75, 84], [72, 80], [73, 82]]), sparkle: SPARKLE('X..x..X..x..X.x.', C, [3, 1, 4, 2, 5, 0]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [70, 72, 68, 70][b % 4], st * 11, 1); if (s === 12) I.ooh(t, [72, 70, 65, 70][b % 4], st * 3.5, .65); }, horns: HORNS('X.......x.......  X.........x.....', C, 3.5, .7), flute: FLUTE([{ 0: [82, 6], 8: [79, 7] }, { 0: [84, 10], 12: [82, 4] }, { 0: [80, 6], 8: [84, 7] }, { 0: [82, 6], 8: [78, 7] }]), wind: WIND(.9),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 155, len: .34, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', (t, v) => I.clap(t, v * .9)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x......x..x..', I.rim)),
+          bass: pat('..Xx..Xx..Xx..Xx', (t, v, s, b, st) => { const m = R[b % 4] + (s % 4 === 3 ? 12 : 0); I.sub(t, m, st * .95, v * .88); I.organBass(t, m, st * .8, v * .3); }),
+          chords: pat('X.....X...x.....  X.....X..x..x...', (t, v, s, b) => I.piano(t, [C[b % 4][0] - 12, ...C[b % 4], C[b % 4][1] + 12], v * .8, { len: .8, echo: .14 })),
+          lead: pat('x.xox.xox.xoxoxo', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 2, 4, 3, 5]; const i = A[(s + b) % 8]; I.pluck(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.1); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .65); I.pad(t, C[b % 4].slice(1).map(n => n + 12), st * 16, .35); } } }; })() },
+
+    { name: 'Sapphire Night', prog: [[56,60,63,67],[54,58,63,66],[51,56,60,63],[53,58,60,65]], low: [44,42,39,41], about: 'Hypnotic deep tech with a pulsing bass', bpm: 126, swing: .06, hue: 286, root: 79, order: ['kick', 'hats', 'bass', 'perc', 'chords', 'claps', 'lead', 'pad'],
+      loops: (() => { const C = [[56, 60, 63, 67], [54, 58, 63, 66], [51, 56, 60, 63], [53, 58, 60, 65]], R = [32, 30, 27, 29];
+        return { toms: TOMS('..........x.x...  ..x..x......x.x.', [139, 110, 87]), tamb: pat('x.x.x.x.x.x.x.x.', I.tamb), strings: STRINGS([[72, 79], [70, 78], [72, 75], [72, 77]]), sparkle: SPARKLE('x.xo.xo.x.xo.x.', C, [0, 2, 1, 3, 4, 2]),
+          vocals: VOCALS('......X.........  ......X...x.....', C, [2, 1, 3], .9, 'eo'), horns: HORNS('X..x............', C, 2.4), flute: FLUTE([{ 0: [79, 6], 8: [75, 7] }, { 0: [78, 12] }, { 0: [75, 6], 8: [79, 7] }, { 0: [77, 6], 8: [72, 7] }]), wind: WIND(.7),
+          kick: pat('X...X...X...X...', (t, v) => I.kick(t, v, { top: 205, low: 47, len: .3, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.25, { open: 1 })), pat('xoooxoooxoooxooo', (t, v) => I.hat(t, v * .5, { pan: -.15 }))),
+          perc: both(pat('..x..x....x..x..', I.rim), pat('oxoxoxoxoxoxoxox', I.shaker)),
+          bass: (s, b, t, st) => { const A = [32, 32, 44, 32, 35, 32, 42, 44, 32, 32, 47, 32, 30, 32, 44, 39], ON = P('X.xXx.XxX.X.xxXx'), SL = [3, 7, 14], AC = [0, 6, 10, 14]; if (!ON[s]) return; const sl = SL.includes(s); I.acid(t, A[s], st * (sl ? 1.3 : .8), 1, { acc: AC.includes(s), from: sl ? A[(s + 15) % 16] : 0, open: .8 + .5 * Math.sin((b * 16 + s) / 128 * Math.PI * 2) }); },
+          chords: pat('...X.......X....  ...X......X..x..', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.2, { cut: 3600, len: .12, echo: .4 })),
+          lead: pat('....x..x..x.....  ..x..x......x...', (t, v, s, b) => I.pluck(t, [79, 82, 75, 87, 84][(s + b) % 5], v * 1.1)),
+          pad: (s, b, t, st) => { if (s === 0 && b % 2 === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 32, .9); } }; })() },
+
+    { name: 'Honey Trap', prog: [[58,62,65,69],[57,60,65,69],[55,60,62,67],[57,60,64,69]], low: [34,45,43,45], about: 'Soulful house with lush vocals and keys', bpm: 122, swing: .18, hue: 326, root: 81, order: ['kick', 'chords', 'claps', 'bass', 'hats', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[58, 62, 65, 69], [57, 60, 65, 69], [55, 60, 62, 67], [57, 60, 64, 69]], R = [34, 33, 31, 33];
+        return { toms: TOMS('............x.xx  ......x..x..x.xx', [175, 131, 110]), tamb: pat('o.ooX.ooo.ooX.oo  o.ooX.ooo.ooX.xx', (t, v) => I.tamb(t, v)), strings: STRINGS([[74, 81], [76, 81], [74, 79], [76, 81]]), sparkle: SPARKLE('X..xX..xX..xX.x.', C, [0, 1, 2, 3, 4, 5]),
+          vocals: pat('X...x...........  X...x..x..x.....', (t, v, s, b, st) => I.choir(t, C[b % 4].slice(1).map(n => n + 12), st * (v > .9 ? 2.4 : 1.1), v, s % 8 ? 'o' : 'a')), horns: HORNS('..........X.x...  X..x............', C, 2.4, .9), flute: FLUTE([{ 0: [81, 6], 8: [84, 6] }, { 0: [81, 6], 8: [77, 6] }, { 0: [79, 11] }, { 0: [81, 6], 8: [78, 6] }]), wind: WIND(.7),
+          kick: pat('X...X...X...X...  X...X...X...X..o', (t, v) => I.kick(t, v, { top: 170, low: 47, len: .33, duck: .25 })), claps: both(pat('....X.......X...  ....X.......X.x.', I.clap), pat('....x.......x...', (t, v) => { I.snap(t + .01, v * .6); I.clap(t + .015, v * .35); })),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.1, { open: 1 })), pat('xo.oxo.oxo.oxo.o', (t, v) => I.hat(t, v * .6, { pan: -.15 }))),
+          perc: both(pat('oxXxoxXxoxXxoxXx', (t, v) => I.shaker(t, v * .8)), pat('...x.....x....x.', (t, v, s) => I.conga(t, v * .85, { f: s % 2 ? 262 : 196 }))),
+          bass: (s, b, t, st) => { const n = { 0: [0, 2.1], 3: [0, 1], 6: [12, 1.2], 8: [7, 1.3], 11: [12, 1] }[s]; const m = s === 14 ? [33, 34, 36, 36][b % 4] : n && R[b % 4] + n[0]; if (m === undefined) return; const l = st * (n ? n[1] : 1.4), v = s ? .85 : 1; I.organBass(t, m, l, v); if (s === 0 || s === 8) I.sub(t, m, l, .58); },
+          chords: pat('X..x..X...x.X...  X..x..X..x..x.x.', (t, v, s, b) => { const c = C[b % 4]; I.organ(t, [...c, c[1] + 12], v * .45, { len: v > .9 ? .18 : .1 }); if (v > .9) I.piano(t, [c[0] - 12, ...c], v * .4, { len: .38 }); }),
+          lead: (s, b, t) => { const M = [{ 2: 81, 4: 82, 6: 84, 10: 86 }, { 2: 86, 5: 84, 8: 81, 12: 77 }, { 2: 79, 4: 81, 6: 84, 11: 86 }, { 0: 88, 4: 86, 7: 84, 10: 81, 13: 79 }]; const m = M[b % 4][s]; if (m) I.organ(t, b % 8 > 3 ? [m, m + 12] : [m], b % 8 > 3 ? .55 : .8, { len: .12 }); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Aurora', prog: [[52,56,59,64],[55,59,62,67],[53,57,60,64],[52,55,60,64]], low: [40,43,41,40], about: 'Luminous melodic house with arpeggio leads', bpm: 121, swing: .04, hue: 304, root: 80, order: ['kick', 'lead', 'chords', 'hats', 'bass', 'pad', 'claps', 'perc'],
+      loops: (() => { const C = [[52, 56, 59, 64], [55, 59, 62, 67], [53, 57, 60, 64], [52, 55, 60, 64]], R = [28, 31, 29, 28];
+        return { toms: TOMS('......x.....x...  ......x...x.x.x.', [139, 117, 92]), tamb: pat('o.X.o.X.o.X.o.Xo', I.tamb), strings: STRINGS([[71, 76], [74, 79], [72, 76], [72, 76]]), sparkle: SPARKLE('XoxoXoxoXoxoXoxo', C, [0, 1, 2, 3, 4, 3, 2, 1]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [64, 67, 64, 64][b % 4], st * 12, .9); if (s === 10) I.ooh(t, [68, 70, 67, 67][b % 4], st * 5, .7); }, horns: HORNS('x..X............  ........x..X....', C, 2.6, .7), flute: FLUTE([{ 0: [80, 5], 6: [76, 4], 12: [73, 4] }, { 0: [79, 9], 10: [76, 5] }, { 0: [76, 5], 6: [80, 4], 12: [84, 4] }, { 0: [80, 7], 8: [76, 3], 12: [73, 4] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 150, len: .35, duck: .18 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x...x..x..', (t, v, s) => I.conga(t, v * .75, { f: s % 2 ? 285 : 220 }))),
+          bass: pat('X..x..x...X.x...  X..x..x...X.x.x.', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0), st * 1.6, v * .9)),
+          chords: pat('X..X..x...X..x..  ..X..X....X.....', (t, v, s, b) => I.stab(t, C[b % 4], v * .9, { cut: s === 5 ? 3200 : 2100, len: .18, echo: .3 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 4, 2, 3, 5]; const i = A[(s + b * 3) % 8]; I.bell(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * .85, { len: .6, pan: (s % 4 - 1.5) * .25 }); }),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .7); } }; })() },
+
+    { name: 'Chrome Heart', prog: [[56,60,63,68],[54,58,63,66],[52,56,60,63],[54,58,61,66]], low: [44,42,40,42], about: 'Pounding hard house with sharp metallic stabs', bpm: 128, swing: .04, hue: 294, root: 80, order: ['kick', 'bass', 'hats', 'claps', 'chords', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[56, 60, 63, 68], [54, 58, 63, 66], [52, 56, 60, 63], [54, 58, 61, 66]], R = [32, 30, 28, 30];
+        return { toms: TOMS('........x..x.x..  x..x..x...x.xxxx', [139, 117, 87]), tamb: pat('X.x.X.x.X.x.X.xo', (t, v) => I.tamb(t, v * .9)), strings: STRINGS([[72, 80], [70, 78], [72, 75], [70, 78]]), sparkle: SPARKLE('xo.xo.xoxo.xo.xo', C, [0, 1, 3, 2, 4]),
+          vocals: VOCALS('..x..x.X........  ..x..x.X..x.x.xx', C, [2, 1, 3], 1.1, 'ea'), horns: HORNS('X..X............  X..X......x.X...', C, 1.6, 1.05), flute: FLUTE([{ 0: [80, 6], 8: [76, 7] }, { 0: [78, 10] }, { 0: [75, 6], 8: [80, 7] }, { 0: [78, 6], 8: [73, 7] }]), wind: WIND(1),
+          kick: pat('X...X...X...X...  X...X...X...X.o.', (t, v) => I.kick(t, v, { top: 230, low: 48, len: .3, duck: .3 })), claps: both(pat('....X.......X...  ....X.......X..x', I.clap), pat('................  .............o.x', (t, v) => I.snare(t, v * .75))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.4, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('x..x..x..x..x.x.', (t, v) => I.rim(t, v * .9)), pat('oxXxoxXxoxXxoxXx', I.shaker)),
+          bass: pat('X..X..XX..X.X...  X..X..XX..X..xX.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 10 : s === 12 ? 7 : 0); I.buzz(t, m, st * 1.1, v, { cut: 2000 }); }),
+          chords: pat('..X..X....X..X..  ..X..X..X..X..x.', (t, v, s, b) => { I.stab(t, C[b % 4], v * 1.2, { cut: 4500, len: .09, echo: .28 }); I.organ(t, C[b % 4], v * .4, { len: .08 }); }),
+          lead: (s, b, t) => { const M = [{ 2: 80, 5: 75, 10: 72 }, { 2: 78, 5: 70, 8: 75, 13: 72 }, { 2: 72, 5: 75, 10: 80 }, { 2: 70, 5: 73, 8: 78, 14: 75 }]; const m = M[b % 4][s]; if (m) { I.glass(t, m, 1.1); I.pluck(t, m, .8); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .45); } }; })() },
+
+    { name: 'Jasmine Air', prog: [[60,64,67,71],[58,62,67,70],[56,60,64,67],[58,62,65,69]], low: [36,34,44,34], about: 'Soft organic deep house with airy pads', bpm: 119, swing: .22, hue: 274, root: 79, soft: true, order: ['chords', 'pad', 'lead', 'hats', 'bass', 'kick', 'claps', 'perc'],
+      loops: (() => { const C = [[60, 64, 67, 71], [58, 62, 67, 70], [56, 60, 64, 67], [58, 62, 65, 69]], R = [36, 34, 32, 34];
+        return { toms: TOMS('..............x.', [110, 92, 82], .5), tamb: pat('....x.......x..o', (t, v) => I.tamb(t, v * .7)), strings: STRINGS([[76, 83], [74, 82], [72, 79], [74, 81]], .7), sparkle: SPARKLE('..x..x....x..x..', C, [0, 2, 3, 1, 4, 2], 1.1),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [71, 70, 67, 69][b % 4], st * 13, .8); }, horns: HORNS('........x.......', C, 6, .4), flute: FLUTE([{ 0: [79, 14] }, { 0: [82, 14] }, { 0: [79, 7], 8: [76, 7] }, { 0: [81, 14] }, { 0: [76, 14] }, { 0: [74, 14] }, { 0: [76, 7], 8: [72, 7] }, { 0: [72, 7], 8: [77, 7] }], .7), wind: WIND(.6),
+          kick: pat('X.....x..oX.....  X..o..x...X....o', (t, v) => I.kick(t, v * .7, { top: 120, low: 46, len: .24, duck: .7 })),
+          claps: both(pat('....X.......X...', both(I.brush, I.snap)), pat('.......o.o.....o', (t, v) => I.brush(t, v * .35))),
+          hats: both(pat('X...X..xX...X..x', (t, v) => I.ride(t, v * .85)), pat('..o...o...o...o.', (t, v) => I.hat(t, v * .65, { pan: -.2 }))),
+          perc: both(pat('oooooooooooooooo', (t, v, s) => I.shaker(t, v * (s % 4 === 2 ? 1.5 : .85))), pat('..........x.....', I.rim)),
+          bass: (s, b, t, st) => { const B = [{ 0: 36, 6: 43, 8: 48, 14: 44 }, { 0: 34, 6: 39, 8: 46, 14: 41 }, { 0: 44, 6: 48, 8: 44, 14: 40 }, { 0: 34, 6: 41, 8: 46, 14: 39 }]; const m = B[b % 4][s]; if (m) I.upright(t, m, st * (s === 0 ? 4.5 : 2), s === 0 ? 1 : .82); },
+          chords: pat('X......x..o.....  ..X....x.....o..', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * .9, { len: v === 1 ? st * 9 : st * 3, roll: .018, echo: .06 })),
+          lead: (s, b, t) => { const M = [{ 2: 79, 5: 76, 8: 72 }, { 4: 74, 10: 70, 13: 74 }, { 2: 76, 5: 79, 14: 76 }, { 3: 77, 8: 74 }, { 2: 76, 5: 79, 8: 83 }, { 4: 82, 8: 79, 13: 76 }, { 0: 84, 6: 83, 9: 79, 12: 76 }, { 4: 74, 7: 77, 10: 79 }]; const m = M[b % 8][s]; if (m) I.vibe(t, m, .8, { len: 1.2 }); },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .5); I.rain(t, st * 16, .7); } } }; })() },
+
+    { name: 'Thunder Road', prog: [[57,61,64,68],[55,60,64,67],[53,57,61,64],[55,58,62,67]], low: [45,43,41,43], about: 'Heavy driving house with rolling bass', bpm: 127, swing: .08, hue: 322, root: 80, order: ['kick', 'bass', 'hats', 'claps', 'perc', 'chords', 'lead', 'pad'],
+      loops: (() => { const C = [[57, 61, 64, 68], [55, 60, 64, 67], [53, 57, 61, 64], [55, 58, 62, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('X..x..x.........  ..........x.x.xx', [124, 98, 82]), tamb: pat('xoxoxoxoxoxoxoxo', I.tamb), strings: STRINGS([[73, 80], [72, 79], [73, 76], [74, 79]]), sparkle: SPARKLE('XoxXoxXoXoxXoxXo', C, [0, 2, 4, 1, 3, 5, 2, 4]),
+          vocals: VOCALS('........X.......  ........x..x.X..', C, [0, 2, 1], 1, 'eo'), horns: HORNS('X..x..x.........  ................', C, 2.2, 1.05), flute: FLUTE([{ 0: [80, 7], 10: [76, 5] }, { 0: [79, 12] }, { 0: [76, 7], 10: [73, 5] }, { 0: [79, 8], 8: [74, 7] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 215, low: 47, len: .3, duck: .2 })), claps: both(pat('....X.......X...', I.clap), pat('..............o.  ...............o', I.snare)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.3, { open: 1 })), pat('xoooxoooxoooxooo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('..x..x....x..x..', I.rim), pat('oooooooooooooooo', I.shaker)),
+          bass: pat('X.xXx.XxX.X.xxXx', (t, v, s, b, st) => { const m = R[b % 4]; I.sub(t, m + (s % 4 === 0 ? 0 : s % 8 === 6 ? 12 : 7), st * .85, v * .9); I.organBass(t, m + (s % 4 === 0 ? 0 : 12), st * .7, v * .35); }),
+          chords: pat('...X.......X....  ...X......X..x..', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.3, { cut: 4000, len: .12, echo: .45 })),
+          lead: pat('....x..x..x.....  ..x..x......x...', (t, v, s, b) => I.pluck(t, [80, 76, 73, 68, 76][(s + b) % 5], v * 1.15)),
+          pad: (s, b, t, st) => { if (s === 0 && b % 2 === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 32, 1); } }; })() },
+
+    { name: 'Opal Sky', prog: [[54,58,61,66],[56,59,63,66],[54,57,61,66],[52,56,61,64]], low: [42,44,42,40], about: 'Atmospheric and wide, with swirling textures', bpm: 118, swing: .14, hue: 266, root: 78, order: ['kick', 'pad', 'chords', 'hats', 'bass', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[54, 58, 61, 66], [56, 59, 63, 66], [54, 57, 61, 66], [52, 56, 61, 64]], R = [30, 32, 30, 28];
+        return { toms: TOMS('.......x..x.....', [131, 110, 92], .7), tamb: pat('....x.......x...', (t, v) => I.tamb(t, v * .7)), strings: STRINGS([[73, 78], [71, 78], [73, 78], [72, 76]], .9), sparkle: SPARKLE('..x...o...x..o..  ..x..o....x...o.', C, [2, 0, 3, 1, 4], 1.3),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [66, 66, 66, 64][b % 4], st * 14, .9); }, horns: HORNS('........x.......  ................', C, 5.5, .5), flute: FLUTE([{ 0: [78, 14] }, { 0: [78, 7], 8: [75, 7] }, { 0: [78, 14] }, { 0: [76, 7], 8: [73, 7] }], .8), wind: WIND(1.1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v * .85, { top: 130, len: .34, duck: .3 })), claps: pat('....X.......X...', (t, v) => I.clap(t, v * .8)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x......x..x..', I.rim)),
+          bass: pat('X.....x.X..x....  X.....x.X..x..x.', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 11 ? 7 : 0), st * 2.4, v * .88)),
+          chords: pat('X.....X...x.....  X.....X..x......', (t, v, s, b, st) => I.piano(t, [C[b % 4][0] - 12, ...C[b % 4]], v * .75, { len: .9, echo: .2 })),
+          lead: pat('x...x..x...x..x.', (t, v, s, b) => { const c = C[b % 4], A = [3, 1, 4, 2, 5, 0]; const i = A[(s + b) % 6]; I.glass(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.3, { len: .4, pan: (s % 4 - 1.5) * .3 }); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .75); I.pad(t, C[b % 4].slice(2).map(n => n + 12), st * 16, .4); } } }; })() },
+
+    { name: 'Wildfire', prog: [[53,57,60,65],[55,58,62,67],[53,58,62,65],[52,55,60,65]], low: [41,43,38,40], about: 'Fierce tribal tech with blazing percussion', bpm: 126, swing: .12, hue: 350, root: 77, order: ['kick', 'perc', 'bass', 'hats', 'claps', 'chords', 'lead', 'pad'],
+      loops: (() => { const C = [[53, 57, 60, 65], [55, 58, 62, 67], [53, 58, 62, 65], [52, 55, 60, 65]], R = [29, 31, 26, 28], K = [196, 262, 220, 330];
+        return { toms: TOMS('X..x..x...x..x..  X..x..x...x.xxxx', [147, 110, 131, 87], .95), tamb: pat('X.oxo.x.X.oxo.xo', (t, v) => I.tamb(t, v * .85)), strings: STRINGS([[72, 77], [74, 79], [74, 78], [72, 77]]), sparkle: SPARKLE('x..x..x..x..x.x.', C, [0, 2, 3, 1]),
+          vocals: VOCALS('X...x.X.........  X...x.X...x.x...', C, [2, 2, 1], 1.1, 'oe'), horns: HORNS('..........X..x..  X..x............', C, 2), flute: FLUTE([{ 0: [77, 3], 4: [80, 3], 8: [82, 7] }, { 2: [80, 3], 6: [77, 8] }, { 0: [79, 3], 4: [82, 3], 8: [85, 7] }, { 0: [84, 6], 8: [80, 7] }]), wind: WIND(1),
+          kick: pat('X...X...X...X...  X...X...X...X..o', (t, v) => I.kick(t, v, { top: 200, low: 45, len: .3, duck: .2 })), claps: both(pat('....x.......x...', I.clap), pat('...x..x....x..x.  ...x..x..x.x..xo', (t, v) => I.rim(t, v * .85))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.1, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .55, { pan: -.2 }))),
+          perc: both(pat('X.oxo.xoX.oxoxxo  X.oxo.xxo.xoXoxx', (t, v, s) => I.conga(t, v * .95, { f: K[(s * 3 + (s >> 2)) % 4], pan: s % 2 ? .3 : -.3 })), pat('oxoxoxoxoxoxoxox', I.shaker), pat('......o.....o...', (t, v) => I.cowbell(t, v * .5))),
+          bass: pat('..X..X....X..X..  ..X..X....X.xX..', (t, v, s, b, st) => { const m = R[b % 4] + (s === 10 ? 12 : s === 13 ? 7 : 0); I.sub(t, m, st * 1.8, v * .85); I.organBass(t, m + 12, st * 1.2, v * .35); }),
+          chords: pat('......X....x....  ......X..x......', (t, v, s, b) => { I.organ(t, C[b % 4], v * .7, { len: .1 }); I.stab(t, C[b % 4], v * .5, { cut: 2800, len: .11, echo: .4 }); }),
+          lead: pat('x..x..x...x..x..  x..x..x.x..x..x.', (t, v, s, b) => I.glass(t, (b % 4 === 3 ? [72, 76, 77, 80, 84, 80, 77, 76] : [72, 74, 77, 80, 82, 77, 74, 76])[(s + b * 3) % 8], v * 1.6, { len: .35, pan: s % 2 ? .3 : -.3 })),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4], st * 16, .55); } }; })() },
+
+    { name: 'Glass Garden', prog: [[55,58,62,67],[53,58,62,65],[55,60,64,67],[53,57,60,65]], low: [43,41,36,41], about: 'Melodic deep house with crystalline leads', bpm: 120, swing: .12, hue: 330, root: 79, order: ['kick', 'lead', 'bass', 'hats', 'chords', 'pad', 'claps', 'perc'],
+      loops: (() => { const C = [[55, 58, 62, 67], [53, 58, 62, 65], [55, 60, 64, 67], [53, 57, 60, 65]], R = [31, 29, 36, 29];
+        return { toms: TOMS('......x..x......', [131, 110, 92], .8), tamb: pat('o.ooX.ooo.ooX.oo', I.tamb), strings: STRINGS([[74, 79], [74, 77], [76, 79], [72, 77]]), sparkle: SPARKLE('X.oxo.xoX.oxo.xo', C, [0, 2, 1, 3, 2, 4]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [67, 65, 67, 65][b % 4], st * 11, .95); if (s === 10) I.ooh(t, [70, 69, 72, 69][b % 4], st * 5, .75); }, horns: HORNS('........X.......', C, 3.5, .6), flute: FLUTE([{ 0: [79, 6], 8: [74, 7] }, { 0: [77, 10] }, { 0: [79, 6], 8: [84, 7] }, { 0: [77, 6], 8: [72, 7] }]), wind: WIND(.9),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 150, len: .35, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('x.o.x.o.x.o.x.oo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x....x....', I.rim)),
+          bass: pat('X..x..x...X.x...  X..x..x...X.x.x.', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0) + 12, st * 1.6, v * .88)),
+          chords: pat('..x..X....x..x..', (t, v, s, b) => I.stab(t, C[b % 4], v * .95, { cut: 2600, len: .2, echo: .25 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 2, 4, 3, 5]; const i = A[(s + b * 2) % 8]; I.glass(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.5, { len: .3, pan: (s % 4 - 1.5) * .3 }); }),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .7); } }; })() },
+
+    { name: 'Rust Belt', prog: [[57,60,64,67],[55,60,62,67],[53,57,62,65],[55,58,62,67]], low: [45,43,41,43], about: 'Raw jackin house with a dirty groove', bpm: 127, swing: .2, hue: 318, root: 79, order: ['kick', 'claps', 'bass', 'hats', 'chords', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[57, 60, 64, 67], [55, 60, 62, 67], [53, 57, 62, 65], [55, 58, 62, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('...x.........x.x', [147, 117, 98]), tamb: pat('....X..o....X.o.  ..o.X..o....X..o', I.tamb), strings: STRINGS([[72, 79], [72, 79], [74, 77], [74, 79]]), sparkle: SPARKLE('x.oX.ox.x.oX.ox.', C, [0, 3, 1, 4, 2]),
+          vocals: VOCALS('....X..x........  ..x....X..x.....', C, [3, 2, 1], 1, 'ae'), horns: HORNS('x..X............  ........x..X....', C, 2.4), flute: FLUTE([{ 0: [79, 5], 6: [82, 4], 12: [84, 4] }, { 0: [84, 9], 10: [82, 5] }, { 0: [77, 5], 6: [82, 4], 12: [85, 4] }, { 0: [84, 7], 8: [82, 3], 12: [79, 4] }]), wind: WIND(.8),
+          kick: pat('X...X...X...X..o', I.kick), claps: pat('....X.......X...  ....X..o....X...', both(I.clap, (t, v) => I.snare(t, v * .4))),
+          hats: both(pat('..X..oX...X..oX.', (t, v) => I.hat(t, v, { open: v > .9 })), pat('xo.oxo.oxo.oxo.x', (t, v) => I.hat(t, v * .6))),
+          perc: both(pat('.o.x.o.x.o.x.o.x', I.shaker), pat('...x..o..x....x.', I.rim)),
+          bass: pat('X..x..X..x.x..X.  X..x..X...xx..X.', (t, v, s, b, st) => I.organBass(t, R[b % 4] + (s === 6 ? 12 : s === 9 || s === 10 ? 7 : s === 14 ? 10 : 0), st * 1, v)),
+          chords: pat('..X..x....X..x..  ..X..x.x..X.....', (t, v, s, b) => I.organ(t, C[b % 4], v * .95)),
+          lead: pat('x..x......x.x...  ....x..x......x.', (t, v, s, b) => I.vox(t, (b % 4 === 3 ? [67, 70, 74, 77, 67, 65] : [67, 72, 74, 76, 67, 64])[(s + b * 2) % 6], v, { v: 'aoe'[(s + b) % 3], len: s % 4 ? .1 : .2 })),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .45); } }; })() },
+
+    { name: 'Moonstone', prog: [[58,62,65,69],[56,60,65,68],[54,58,62,65],[56,60,63,68]], low: [34,32,42,32], about: 'Ethereal house with distant chimes and mist', bpm: 117, swing: .24, hue: 270, root: 77, soft: true, order: ['chords', 'pad', 'hats', 'lead', 'bass', 'kick', 'claps', 'perc'],
+      loops: (() => { const C = [[58, 62, 65, 69], [56, 60, 65, 68], [54, 58, 62, 65], [56, 60, 63, 68]], R = [34, 32, 30, 32];
+        return { toms: TOMS('..............x.  ................', [110, 98, 82], .45), tamb: pat('....x.......x...', (t, v) => I.tamb(t, v * .65)), strings: STRINGS([[74, 81], [72, 80], [74, 77], [72, 80]], .7), sparkle: SPARKLE('..x...o...x..o..  ..x..o....x...o.', C, [2, 0, 3, 1, 4], 1.4),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [69, 68, 65, 68][b % 4], st * 14, .75); }, horns: HORNS('................  ........x.......', C, 7, .35), flute: FLUTE([{ 0: [77, 14] }, { 0: [80, 14] }, { 0: [77, 7], 8: [74, 7] }, { 0: [80, 14] }, { 0: [74, 14] }, { 0: [72, 14] }, { 0: [74, 7], 8: [69, 7] }, { 0: [72, 7], 8: [77, 7] }], .65), wind: WIND(.65),
+          kick: pat('X.....x..oX.....  X..o..x...X....o', (t, v) => I.kick(t, v * .65, { top: 110, low: 46, len: .22, duck: .75 })),
+          claps: both(pat('....X.......X...', both(I.brush, I.snap)), pat('.......o.o.....o  ..o....o.o....oo', (t, v) => I.brush(t, v * .35))),
+          hats: both(pat('X...X..xX...X..x', (t, v) => I.ride(t, v * .8)), pat('..o...o...o...o.', (t, v) => I.hat(t, v * .6, { pan: -.2 }))),
+          perc: both(pat('oooooooooooooooo', (t, v, s) => I.shaker(t, v * (s % 4 === 2 ? 1.4 : .75))), pat('.............o.o', (t, v, s) => I.conga(t, v * .55, { f: s === 13 ? 210 : 175 }))),
+          bass: (s, b, t, st) => { const B = [{ 0: 34, 6: 41, 8: 46, 14: 41 }, { 0: 32, 6: 39, 8: 44, 14: 37 }, { 0: 42, 6: 47, 8: 42, 14: 39 }, { 0: 32, 6: 39, 8: 44, 14: 37 }]; const m = B[b % 4][s]; if (m) I.upright(t, m, st * (s === 0 ? 4.6 : 2), s === 0 ? .95 : .78); },
+          chords: pat('X......x..o.....  ..X....x.....o..', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * .85, { len: v === 1 ? st * 10 : st * 3, roll: .022, echo: .06 })),
+          lead: (s, b, t) => { const M = [{ 2: 77, 8: 74 }, { 4: 72, 10: 68 }, { 2: 74, 5: 77, 14: 74 }, { 3: 76, 8: 72 }, { 2: 77, 8: 81 }, { 4: 80, 13: 77 }, { 0: 81, 6: 80, 12: 77 }, { 4: 72, 10: 77 }]; const m = M[b % 8][s]; if (m) I.vibe(t, m, .75, { len: 1.5 }); },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .55); I.rain(t, st * 16, .9); } } }; })() },
+
+    { name: 'Solar Flare', prog: [[57,60,64,69],[55,60,64,67],[53,57,60,64],[55,60,62,67]], low: [45,43,41,43], about: 'Blazing peak-time energy with big drops', bpm: 128, swing: .04, hue: 356, root: 81, order: ['kick', 'chords', 'claps', 'hats', 'bass', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[57, 60, 64, 69], [55, 60, 64, 67], [53, 57, 60, 64], [55, 60, 62, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('..............xx  ........x.x.xxxx', [156, 131, 98]), tamb: pat('x.X.x.X.x.X.x.Xo', I.tamb), strings: STRINGS([[72, 81], [72, 79], [72, 76], [72, 79]], 1.1), sparkle: SPARKLE('XoxoXoxoXoxoXoxo', C, [0, 1, 2, 3, 4, 5]),
+          vocals: VOCALS('X.x.x.X.........  X.x.x.X...x.x...', C, [2, 2, 3, 1], 1.1, 'aeo'), horns: HORNS('X..X..X.........  X..X..X..X..X.X.', C, 1.6, 1.1), flute: FLUTE([{ 0: [81, 7], 8: [84, 7] }, { 0: [79, 7], 8: [76, 7] }, { 0: [76, 7], 8: [81, 7] }, { 0: [79, 7], 8: [74, 7] }]), wind: WIND(1.2),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 220, low: 47, len: .28, duck: .14 })), claps: both(pat('....X.......X...', I.clap), pat('....x.......x...', (t, v) => I.snare(t, v * .5))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.35, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oooxoooxoooxooox', I.shaker), pat('......x.....x...', I.rim)),
+          bass: pat('X..x..xX..X.x...  X..x..xX..X..xX.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0); I.sub(t, m, st * 1.4, v * .95); I.organBass(t, m, st * 1, v * .45); }),
+          chords: pat('X..X..X.X..X..X.  X..X..X.X..X.xX.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.3, { cut: 4200, len: .14, echo: .18 })),
+          lead: (s, b, t) => { const M = [{ 0: 81, 3: 84, 6: 81, 10: 76 }, { 0: 79, 3: 76, 8: 72, 14: 76 }, { 0: 76, 3: 81, 6: 84, 10: 88 }, { 0: 79, 3: 84, 8: 81, 14: 76 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.4); if (b % 8 > 3) I.pluck(t, m + 12, .55); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .6); } }; })() },
+
+    { name: 'Pepper Mint', prog: [[55,58,62,67],[53,58,62,65],[56,60,63,67],[53,57,60,65]], low: [43,41,44,41], about: 'Cool funky deep house with a minty bounce', bpm: 124, swing: .14, hue: 340, root: 79, order: ['kick', 'bass', 'chords', 'hats', 'claps', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[55, 58, 62, 67], [53, 58, 62, 65], [56, 60, 63, 67], [53, 57, 60, 65]], R = [31, 29, 32, 29];
+        return { toms: TOMS('......x.x.x.....  ......x.x.xxx.xx', [196, 165, 131, 110], .85), tamb: pat('..x...x...x...x.  ..x...x...x.x.xo', I.tamb), strings: STRINGS([[74, 79], [74, 77], [75, 79], [72, 77]]), sparkle: SPARKLE('x.xx.xx.x.xx.xx.', C, [3, 2, 1, 2, 4]),
+          vocals: VOCALS('X..x..x.........  ........X..x..x.', C, [2, 3, 1], 1, 'ea'), horns: HORNS('X..X..x.....X...', C, 2, 1), flute: FLUTE([{ 2: [79, 3], 6: [82, 7] }, { 2: [77, 3], 6: [84, 7] }, { 2: [82, 3], 6: [79, 7] }, { 0: [84, 5], 6: [80, 4], 12: [77, 4] }]), wind: WIND(.7),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 185, low: 48, len: .3, duck: .28 })), claps: both(pat('....X.......X...  ....X.......X..x', I.clap), pat('............o.oo', (t, v) => I.snare(t, v * .5))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .5, { pan: -.2 }))),
+          perc: both(pat('X..X..X...X.X...', I.rim), pat('o.x.oxXxo.x.oxXX', (t, v, s) => I.conga(t, v * .9, { f: s % 8 > 5 ? 220 : s % 2 ? 330 : 277, pan: s % 2 ? .3 : -.3 })), pat('oxoxoxoxoxoxoxox', (t, v) => I.shaker(t, v * .7))),
+          bass: pat('X..x..X....x..X.  X..x..X.x..x..X.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 3 ? 7 : s === 6 ? 12 : 0); I.organBass(t, m, st * 1.5, v * .95); I.sub(t, m, st * 1.4, v * .6); }),
+          chords: pat('X.xx.xx.X.xx.xx.', (t, v, s, b) => { const c = C[b % 4], k = [0, 0, 1, 2, 0, 1, 2, 0][s % 8]; I.piano(t, k === 0 ? [c[0], c[0] + 12] : k === 1 ? [c[1], c[2], c[1] + 12] : [c[2], c[3]], v, { len: .22, echo: .05 }); }),
+          lead: (s, b, t, st) => { const M = [{ 0: [79, 2], 3: [77, 1.3], 6: [79, 2], 10: [74, 3] }, { 0: [77, 2], 4: [82, 2], 8: [85, 3] }, { 0: [82, 2], 3: [79, 1.3], 6: [77, 2], 10: [82, 3] }, { 0: [77, 2], 4: [82, 2], 8: [84, 3] }]; const n = M[b % 4][s]; if (n) I.horn(t, [n[0]], st * n[1] * .8, 1.1); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4], st * 16, .5); } }; })() },
+
+    { name: 'Twilight Zone', prog: [[56,60,63,68],[54,57,61,66],[52,56,61,64],[54,58,61,66]], low: [44,42,40,42], about: 'Dark progressive house with eerie tension', bpm: 123, swing: .08, hue: 280, root: 80, order: ['kick', 'bass', 'chords', 'hats', 'perc', 'lead', 'claps', 'pad'],
+      loops: (() => { const C = [[56, 60, 63, 68], [54, 57, 61, 66], [52, 56, 61, 64], [54, 58, 61, 66]], R = [32, 30, 28, 30];
+        return { toms: TOMS('..........x.x.x.  ......x.........', [131, 110, 87]), tamb: pat('..x...x...x...x.', I.tamb), strings: STRINGS([[72, 80], [73, 78], [73, 76], [73, 78]], 1), sparkle: SPARKLE('x..x..x..x..x..x  ..x..x..x..x..x.', C, [4, 2, 3, 5, 3, 1, 2]),
+          vocals: VOCALS('......X...x.....  ..x...........x.', C, [3, 1, 2], .95), horns: HORNS('............x...  ......X...x.....', C, 3.2, .7), flute: FLUTE([{ 0: [80, 7], 8: [76, 6] }, { 0: [78, 12] }, { 0: [76, 5], 6: [80, 8] }, { 2: [78, 5], 8: [73, 7] }], .85), wind: WIND(1),
+          kick: pat('X...X...X...X...', (t, v) => I.kick(t, v, { top: 195, len: .33, duck: .22 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.15, { open: 1 })), pat('xoooxoooxoooxooo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x....x..x.  ...x..x..x.x....', (t, v) => I.rim(t, v * .8))),
+          bass: (s, b, t, st) => { const A = [32, 32, 44, 32, 35, 32, 42, 44, 32, 32, 47, 32, 30, 32, 44, 39]; const ON = P('X.xXx.XxX.X.xxXx'); if (!ON[s]) return; I.acid(t, A[s] + (b % 4 === 3 && s > 11 ? 2 : 0), st * .9, 1, { acc: s === 0 || s === 6 || s === 14, from: s === 3 || s === 7 ? A[(s + 15) % 16] : 0, open: .6 + .5 * Math.sin((b * 16 + s) / 128 * Math.PI * 2) }); },
+          chords: pat('X.....X...x.....  X.....X..x..x...', (t, v, s, b) => I.stab(t, C[b % 4], v * .95, { cut: 2200, len: .2, echo: .4 })),
+          lead: pat('x...x..x...x..x.', (t, v, s, b) => I.glass(t, [80, 76, 73, 68, 80, 85][(s + b * 2) % 6], v * 1.3, { len: .4, pan: s % 2 ? .25 : -.25 })),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .65); } }; })() },
+
+    { name: 'Candy Rain', prog: [[60,64,67,72],[58,62,67,70],[55,60,64,67],[57,62,65,69]], low: [36,34,43,45], about: 'Sweet melodic house with candy-coloured chords', bpm: 122, swing: .12, hue: 352, root: 84, order: ['kick', 'chords', 'claps', 'hats', 'bass', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[60, 64, 67, 72], [58, 62, 67, 70], [55, 60, 64, 67], [57, 62, 65, 69]], R = [36, 34, 31, 33];
+        return { toms: TOMS('..x..x.....x.xxx', [165, 131, 98]), tamb: pat('o.X.o.X.o.X.o.Xo', I.tamb), strings: STRINGS([[76, 84], [74, 82], [72, 79], [74, 81]], .9), sparkle: SPARKLE('XoxoXoxoXoxoXoxo', C, [0, 1, 2, 3, 4, 3, 2, 1]),
+          vocals: VOCALS('..x..X......x...  ..x..x..X.......', C, [2, 3, 1], 1, 'ea'), horns: HORNS('X.....x.........  X.....x...x.X...', C, 2.6), flute: FLUTE([{ 2: [84, 5], 8: [79, 3], 12: [76, 4] }, { 0: [84, 5], 6: [82, 2], 8: [79, 7] }, { 2: [79, 5], 8: [84, 3], 12: [88, 4] }, { 0: [86, 7], 8: [82, 4], 12: [79, 4] }]), wind: WIND(.8),
+          kick: pat(FOUR, I.kick), claps: pat('....X.......X...', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.1, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('..o.o..o..o.o.oo', I.shaker), pat('x..x..x...x..x..', (t, v, s) => I.conga(t, v * .75, { f: s % 2 ? 285 : 220 }))),
+          bass: pat('..X...X...X..xX.', (t, v, s, b, st) => I.organBass(t, R[b % 4] + (s === 13 ? 7 : 12), st * 1.4, v)),
+          chords: pat('X..X..X.X..X..X.', (t, v, s, b) => I.piano(t, [C[b % 4][0] - 12, ...C[b % 4], C[b % 4][1] + 12], v * .85, {})),
+          lead: pat('x...x...x..x....  x..x..x...x.....', (t, v, s, b) => I.pluck(t, (b % 4 === 3 ? [81, 86, 81, 77, 81, 86, 77, 81] : [84, 79, 76, 84, 79, 72, 76, 79])[(b * 3 + Math.floor(s / 3)) % 8], v * 1.1)),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .55); } }; })() },
+
+    { name: 'Iron Gate', prog: [[55,59,62,65],[53,57,62,65],[55,60,62,67],[53,56,60,65]], low: [43,41,36,41], about: 'Tough tech house with locked-in grooves', bpm: 126, swing: .08, hue: 314, root: 77, order: ['kick', 'hats', 'bass', 'claps', 'perc', 'chords', 'lead', 'pad'],
+      loops: (() => { const C = [[55, 59, 62, 65], [53, 57, 62, 65], [55, 60, 62, 67], [53, 56, 60, 65]], R = [31, 29, 36, 29];
+        return { toms: TOMS('..........x.x...  ..x..x......x...', [139, 110, 87]), tamb: pat('x.x.x.x.x.x.x.x.', I.tamb), strings: STRINGS([[74, 77], [74, 77], [72, 79], [72, 77]]), sparkle: SPARKLE('x.xo.xo.x.xo.x.', C, [0, 2, 1, 3, 4]),
+          vocals: VOCALS('......X.........  ......X...x.....', C, [2, 1, 3], .9, 'eo'), horns: HORNS('X..x............', C, 2.2), flute: FLUTE([{ 0: [77, 6], 8: [74, 7] }, { 0: [77, 12] }, { 0: [79, 6], 8: [74, 7] }, { 0: [77, 6], 8: [72, 7] }]), wind: WIND(.8),
+          kick: pat('X...X...X...X...  X...X...X...X.o.', (t, v) => I.kick(t, v, { top: 210, low: 47, len: .3, duck: .18 })), claps: both(pat('....X.......X...', I.clap), pat('..............x.', I.snare)),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.25, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5, { pan: -.15 }))),
+          perc: both(pat('x..x..x...x..x..', I.rim), pat('oxoxoxoxoxoxoxox', I.shaker)),
+          bass: pat('X..x..xX..X.x...', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0); I.sub(t, m, st * 1.3, v * .88); I.organBass(t, m, st * .9, v * .38); }),
+          chords: pat('..X..X....X..X..  ..X..X..X.....x.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.1, { cut: 3600, len: .11, echo: .3 })),
+          lead: pat('....x..x..x.....  ..x..x......x...', (t, v, s, b) => I.pluck(t, [77, 82, 74, 79, 86][(s + b) % 5], v * 1.15)),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Pearl White', prog: [[58,62,65,70],[56,60,65,68],[53,58,62,65],[55,60,63,67]], low: [34,44,41,43], about: 'Pristine smooth deep house with silky pads', bpm: 120, swing: .16, hue: 300, root: 82, order: ['kick', 'pad', 'chords', 'hats', 'bass', 'claps', 'lead', 'perc'],
+      loops: (() => { const C = [[58, 62, 65, 70], [56, 60, 65, 68], [53, 58, 62, 65], [55, 60, 63, 67]], R = [34, 32, 29, 31];
+        return { toms: TOMS('......x..x......', [131, 110, 92], .75), tamb: pat('o.ooX.ooo.ooX.oo', I.tamb), strings: STRINGS([[74, 82], [72, 80], [74, 77], [72, 79]], .85), sparkle: SPARKLE('..x..x....x..x..', C, [0, 2, 3, 1, 4, 2]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [70, 68, 65, 67][b % 4], st * 11, .95); }, horns: HORNS('........X.......', C, 4, .55), flute: FLUTE([{ 0: [82, 8], 10: [78, 5] }, { 0: [80, 13] }, { 0: [77, 7], 8: [82, 7] }, { 0: [79, 7], 8: [75, 7] }]), wind: WIND(.85),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 145, len: .35, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('x.o.x.o.x.o.x.oo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x....x....', I.rim)),
+          bass: pat('X..x..x...X.x...', (t, v, s, b, st) => { I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0), st * 1.9, v * .85); }),
+          chords: pat('X.....x...x.....  X.....x..x......', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * .95, { len: st * 5.5, roll: .012, echo: .12 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 4, 2, 3, 5]; const i = A[(s + b * 3) % 8]; I.bell(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * .8, { len: .7, pan: (s % 4 - 1.5) * .22 }); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4].map(n => n + 12), st * 16, .8); I.pad(t, C[b % 4].slice(1).map(n => n + 24), st * 16, .3); } } }; })() },
+
+    { name: 'Volt Rush', prog: [[57,61,64,69],[55,59,64,67],[52,57,61,64],[55,60,64,67]], low: [45,43,40,43], about: 'Maximum voltage peak-time house', bpm: 129, swing: .02, hue: 324, root: 81, order: ['kick', 'bass', 'hats', 'claps', 'chords', 'perc', 'lead', 'pad'],
+      loops: (() => { const C = [[57, 61, 64, 69], [55, 59, 64, 67], [52, 57, 61, 64], [55, 60, 64, 67]], R = [33, 31, 28, 31];
+        return { toms: TOMS('........x..x.x..  x..x..x...x.xxxx', [156, 117, 87]), tamb: pat('X.x.X.x.X.x.X.xo', I.tamb), strings: STRINGS([[73, 81], [71, 79], [73, 76], [72, 79]], 1.1), sparkle: SPARKLE('XoxXoxXoXoxXoxXo', C, [0, 2, 4, 1, 3, 5]),
+          vocals: VOCALS('..x..x.X........  ..x..x.X..x.x.xx', C, [2, 1, 3], 1.15, 'ea'), horns: HORNS('X..X..X.........  X..X..X..X..X.X.', C, 1.6, 1.1), flute: FLUTE([{ 0: [81, 7], 8: [78, 7] }, { 0: [79, 10] }, { 0: [76, 7], 8: [81, 7] }, { 0: [79, 7], 8: [74, 7] }]), wind: WIND(1.2),
+          kick: pat('X...X...X...X...  X...X...X...X.o.', (t, v) => I.kick(t, v, { top: 230, low: 48, len: .28, duck: .15 })), claps: both(pat('....X.......X...  ....X.......X..x', I.clap), pat('....x.......x.ox', (t, v) => I.snare(t, v * .65))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.4, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('x..x..x..x..x.x.', I.rim), pat('oxXxoxXxoxXxoxXx', I.shaker)),
+          bass: pat('X..X..XX..X.X...  X..X..XX..X..xX.', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 10 : s === 12 ? 7 : 0); I.buzz(t, m, st * 1, v, { cut: 2200 }); I.sub(t, m - 12, st * 1.2, v * .5); }),
+          chords: pat('..X..X....X..X..  ..X..X..X..X..x.', (t, v, s, b) => { I.stab(t, C[b % 4], v * 1.25, { cut: 4600, len: .08, echo: .25 }); I.organ(t, C[b % 4], v * .4, { len: .07 }); }),
+          lead: (s, b, t) => { const M = [{ 2: 81, 5: 76, 10: 73 }, { 2: 79, 5: 76, 8: 81, 13: 79 }, { 2: 76, 5: 81, 10: 85 }, { 2: 79, 5: 76, 8: 73, 14: 76 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.4); I.glass(t, m + 12, .75); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .45); } }; })() },
+
+    { name: 'Sage Bloom', prog: [[58,62,65,69],[56,60,65,68],[54,58,62,65],[56,60,63,67]], low: [34,44,42,44], about: 'Earthy organic house with natural textures', bpm: 119, swing: .2, hue: 290, root: 77, order: ['kick', 'perc', 'chords', 'bass', 'hats', 'lead', 'claps', 'pad'],
+      loops: (() => { const C = [[58, 62, 65, 69], [56, 60, 65, 68], [54, 58, 62, 65], [56, 60, 63, 67]], R = [34, 32, 30, 32];
+        return { toms: TOMS('.......x..x.....  .......x..x..xx.', [147, 123, 98], .8), tamb: pat('....x.......x..o', (t, v) => I.tamb(t, v * .8)), strings: STRINGS([[74, 81], [72, 80], [74, 77], [72, 79]], .85), sparkle: SPARKLE('..x..x....x..x..', C, [0, 2, 3, 1, 4, 2], 1.1),
+          vocals: (s, b, t, st) => { const c = C[b % 4]; if (s === 0) I.ooh(t, [69, 68, 65, 67][b % 4], st * 8, .9); if (s === 10 && b % 2) I.vox(t, c[2] + 12, .75, { v: 'e', len: .13, g: .38 }); }, horns: HORNS('............x...  ......X...x.....', C, 3.2, .7), flute: FLUTE([{ 0: [77, 7], 8: [74, 6] }, { 0: [80, 12] }, { 0: [74, 5], 6: [77, 8] }, { 2: [75, 5], 8: [72, 7] }], .85), wind: WIND(.9),
+          kick: pat(FOUR, (t, v) => I.kick(t, v * .8, { top: 135, low: 45, len: .28, duck: .45 })), claps: both(pat('....x.......x...', (t, v) => { I.snap(t, v); I.clap(t, v * .65); }), pat('...o..x...o..x..', (t, v) => I.rim(t, v * .8))),
+          hats: both(pat('..x...x...x...x.', (t, v) => I.hat(t, v * 1.05, { open: 1 })), pat('o.o.o.o.o.o.o.oo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('XoxoXoxoXoxoXoxx', (t, v) => I.shaker(t, v * 1.1)), pat('...x..x...x.....', (t, v, s) => I.conga(t, v * .9, { f: s % 4 === 3 ? 280 : 200, pan: s % 4 ? .22 : -.22 }))),
+          bass: (s, b, t, st) => { const L = [{ 3: 0, 6: 12, 7: 0, 10: 0, 14: 7 }, { 2: 0, 6: 12, 10: 7, 14: 0 }, { 0: 0, 3: 0, 6: 12, 10: 7, 13: 0 }, { 2: 0, 5: 0, 9: 12, 13: 0, 15: 7 }]; const n = L[b % 4][s]; if (n !== undefined) I.logdrum(t, R[b % 4] + n, st * (n ? .85 : 1.6), n ? .8 : 1); },
+          chords: pat('X.....x...x.....  X.....x..x..x...', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * 1.1, { len: v > .9 ? st * 5 : st * 2, roll: .008, echo: .12 })),
+          lead: (s, b, t) => { const M = [{ 0: 77, 6: 74, 10: 72 }, { 2: 72, 8: 74 }, { 0: 77, 3: 80, 6: 82, 12: 80 }, { 4: 77, 10: 74 }]; const m = M[b % 4][s]; if (m) I.vibe(t, m, .9, { len: .9 }); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Cosmic Dust', prog: [[55,58,62,67],[53,58,61,66],[51,55,58,63],[53,57,60,65]], low: [43,41,39,41], about: 'Spacey house with floating textures and echoes', bpm: 122, swing: .1, hue: 278, root: 79, order: ['kick', 'pad', 'lead', 'hats', 'bass', 'chords', 'claps', 'perc'],
+      loops: (() => { const C = [[55, 58, 62, 67], [53, 58, 61, 66], [51, 55, 58, 63], [53, 57, 60, 65]], R = [31, 29, 27, 29];
+        return { toms: TOMS('......x..x......  ......x..x..x...', [139, 110, 92], .7), tamb: pat('....x.......x...', I.tamb), strings: STRINGS([[74, 79], [73, 78], [75, 79], [72, 77]], .9), sparkle: SPARKLE('X.xoX.xoX.xoX.x.', C, [0, 1, 3, 2, 4, 1, 3]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [67, 66, 63, 65][b % 4], st * 13, .85); }, horns: HORNS('........x.......  ................', C, 5, .5), flute: FLUTE([{ 0: [79, 14] }, { 0: [78, 7], 8: [74, 7] }, { 0: [75, 14] }, { 0: [77, 7], 8: [72, 7] }], .75), wind: WIND(1.1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 140, len: .35, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('.......x.....x..', I.rim)),
+          bass: pat('X.....x.X..x....', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 11 ? 7 : 0), st * 2.6, v * .88)),
+          chords: pat('..X..x....x..X..  ..X..x..x....x..', (t, v, s, b) => I.stab(t, C[b % 4], v * .85, { cut: 1800, len: .22, echo: .55 })),
+          lead: pat('x...x..x...x..x.', (t, v, s, b) => { const c = C[b % 4], A = [3, 1, 4, 2, 5, 0]; const i = A[(s + b * 2) % 6]; I.bell(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * .8, { len: 1.1, pan: (s % 4 - 1.5) * .3 }); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .75); I.pad(t, C[b % 4].slice(2).map(n => n + 12), st * 16, .4); } } }; })() },
+
+    { name: 'Bronze Age', prog: [[53,57,60,64],[55,58,62,67],[53,58,62,65],[52,55,60,65]], low: [41,43,38,40], about: 'Percussive afro house with marimbas and chants', bpm: 124, swing: .08, hue: 346, root: 77, order: ['kick', 'perc', 'lead', 'bass', 'hats', 'chords', 'claps', 'pad'],
+      loops: (() => { const C = [[53, 57, 60, 64], [55, 58, 62, 67], [53, 58, 62, 65], [52, 55, 60, 65]], R = [29, 31, 26, 28], W = [0, 2, 1, 3, 4, 2, 3, 1, 5, 3, 2];
+        return { toms: TOMS('X..x......x..x..  X..x......x.x.xx', [110, 147, 98, 131], .9), tamb: pat('....o..x....o..x', (t, v) => I.tamb(t, v * .85)), strings: STRINGS([[72, 76], [74, 79], [74, 78], [72, 77]], .9), sparkle: SPARKLE('x..x..x..x..x..x', C, [4, 2, 3, 5, 3, 1, 2]),
+          vocals: (s, b, t, st) => { const c = C[b % 4], q = b % 2; if (!q && (s === 0 || s === 3 || s === 6)) I.choir(t, [c[1] + 12, c[2] + 12], st * (s === 6 ? 3.5 : 1.2), .9, s === 6 ? 'o' : 'e'); if (q && (s === 4 || s === 7)) I.choir(t, [c[0] + 12, c[2] + 12], st * (s === 7 ? 4.5 : 1.2), .75, s === 7 ? 'a' : 'o'); }, horns: HORNS('X.....x.........', C, 3, .8), flute: FLUTE([{ 0: [77, 4], 4: [80, 3], 8: [77, 7] }, { 0: [79, 6], 8: [74, 6] }, { 0: [78, 4], 4: [82, 3], 8: [85, 7] }, { 0: [84, 6], 8: [80, 6] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v * .95, { top: 165, low: 46, len: .32, duck: .28 })), claps: both(pat('............x...', I.clap), pat('...x..x....x..x.', (t, v) => I.rim(t, v * .85))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * .95, { open: 1 })), pat('x.oxx.oxx.oxx.ox', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('X..xo.X..oX.xoxo', (t, v, s) => I.conga(t, v * .9, { f: [175, 233, 294][(s * 2 + (s >> 2)) % 3], pan: s % 3 ? .3 : -.3 })), pat('XoxXoxXoxXoxXoxo', I.shaker), pat('......o.....o...', (t, v) => I.cowbell(t, v * .5))),
+          bass: pat('X.....x..x......  X.....x..x..x...', (t, v, s, b, st) => { const m = R[b % 4] + (s === 9 ? 7 : s === 12 ? 12 : 0); I.sub(t, m, st * 3.2, v); I.organBass(t, m + 12, st * 1.4, v * .28); }),
+          chords: pat('......X.........  ......X...x.....', (t, v, s, b) => { I.stab(t, C[b % 4], v, { cut: 2400, len: .22, echo: .5 }); I.organ(t, C[b % 4], v * .45, { len: .18 }); }),
+          lead: (s, b, t) => { const n = b % 2 * 16 + s; if (n % 3 && n !== 31) return; const c = C[b % 4], i = W[Math.floor(n / 3) % 11]; I.marimba(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), n % 6 ? .8 : 1, { pan: n % 2 ? .25 : -.25, echo: .18 }); if (b % 8 > 3 && n % 6 === 0) I.marimba(t, c[(i + 2) % 4] + 12, .55, { pan: .1 }); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .6); } }; })() },
+
+    { name: 'Liquid Gold', prog: [[58,62,65,70],[56,60,65,68],[54,58,61,66],[56,60,63,68]], low: [34,44,42,44], about: 'Luxurious melodic house with golden melodies', bpm: 121, swing: .14, hue: 336, root: 82, order: ['kick', 'chords', 'pad', 'hats', 'bass', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[58, 62, 65, 70], [56, 60, 65, 68], [54, 58, 61, 66], [56, 60, 63, 68]], R = [34, 32, 30, 32];
+        return { toms: TOMS('............x.x.', [147, 117, 92]), tamb: pat('o.X.o.X.o.X.o.Xo', I.tamb), strings: STRINGS([[74, 82], [72, 80], [73, 78], [72, 80]], .95), sparkle: SPARKLE('XoxoXoxoXoxoXoxo', C, [0, 1, 2, 3, 4, 3, 2, 1]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [70, 68, 66, 68][b % 4], st * 11, 1); if (s === 12) I.ooh(t, [74, 72, 69, 72][b % 4], st * 3.5, .7); }, horns: HORNS('X.......x.......', C, 3.5, .7), flute: FLUTE([{ 0: [82, 6], 8: [78, 7] }, { 0: [80, 10], 12: [78, 4] }, { 0: [78, 6], 8: [82, 7] }, { 0: [80, 6], 8: [75, 7] }]), wind: WIND(.9),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 150, len: .35, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('x..x..x...x..x..', (t, v, s) => I.conga(t, v * .7, { f: s % 2 ? 280 : 220 }))),
+          bass: pat('..Xx..Xx..Xx..Xx', (t, v, s, b, st) => { const m = R[b % 4] + (s % 4 === 3 ? 12 : 0); I.sub(t, m, st * 1, v * .9); I.organBass(t, m, st * .85, v * .3); }),
+          chords: pat('X..x..X...x.X...  X..x..X..x..x...', (t, v, s, b, st) => I.piano(t, [C[b % 4][0] - 12, ...C[b % 4], C[b % 4][1] + 12], v * .85, { len: .55 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 2, 4, 3, 5]; const i = A[(s + b) % 8]; I.pluck(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.15); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .7); I.pad(t, C[b % 4].slice(1).map(n => n + 12), st * 16, .35); } } }; })() },
+
+    { name: 'Desert Storm', prog: [[57,60,64,67],[55,60,62,67],[53,57,62,65],[55,58,62,67]], low: [45,43,41,43], about: 'Relentless driving minimal with hypnotic loops', bpm: 127, swing: .04, hue: 312, root: 79, order: ['kick', 'hats', 'bass', 'perc', 'claps', 'chords', 'lead', 'pad'],
+      loops: (() => { const C = [[57, 60, 64, 67], [55, 60, 62, 67], [53, 57, 62, 65], [55, 58, 62, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('..........x.x...', [131, 98, 82]), tamb: pat('x.x.x.x.x.x.x.x.', I.tamb), strings: STRINGS([[72, 79], [72, 79], [74, 77], [74, 79]], .8), sparkle: SPARKLE('x.xo.xo.x.xo.x.', C, [0, 2, 1, 3]),
+          vocals: VOCALS('......X.........', C, [2, 1, 3], .8, 'eo'), horns: HORNS('X..x............', C, 2), flute: FLUTE([{ 0: [79, 6], 8: [74, 7] }, { 0: [79, 12] }, { 0: [77, 6], 8: [74, 7] }, { 0: [79, 6], 8: [74, 7] }]), wind: WIND(.7),
+          kick: pat('X...X...X...X...', (t, v) => I.kick(t, v, { top: 210, low: 47, len: .28, duck: .18 })), claps: pat('....X.......X...', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.3, { open: 1 })), pat('xoooxoooxoooxooo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('..x..x....x..x..', I.rim), pat('oxoxoxoxoxoxoxox', I.shaker)),
+          bass: pat('X..x..xX..X.x...', (t, v, s, b, st) => { const m = R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0); I.sub(t, m, st * 1.2, v * .9); }),
+          chords: pat('...X.......X....', (t, v, s, b) => I.stab(t, C[b % 4], v * .95, { cut: 3200, len: .1, echo: .4 })),
+          lead: pat('....x..x..x.....', (t, v, s, b) => I.pluck(t, [79, 74, 72, 67, 79][(s + b) % 5], v)),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .4); } }; })() },
+
+    { name: 'Petal Drop', prog: [[60,64,67,72],[58,62,67,70],[56,60,64,67],[58,61,65,70]], low: [36,34,44,34], about: 'Delicate house with gentle piano and soft breath', bpm: 118, swing: .22, hue: 332, root: 84, soft: true, order: ['chords', 'pad', 'lead', 'hats', 'bass', 'kick', 'claps', 'perc'],
+      loops: (() => { const C = [[60, 64, 67, 72], [58, 62, 67, 70], [56, 60, 64, 67], [58, 61, 65, 70]], R = [36, 34, 32, 34];
+        return { toms: TOMS('..............x.', [110, 92, 82], .45), tamb: pat('....x.......x..o', (t, v) => I.tamb(t, v * .65)), strings: STRINGS([[76, 84], [74, 82], [72, 79], [73, 82]], .7), sparkle: SPARKLE('..x...o...x..o..', C, [2, 0, 3, 1, 4], 1.3),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [72, 70, 67, 70][b % 4], st * 13, .75); }, horns: HORNS('................  ........x.......', C, 7, .35), flute: FLUTE([{ 0: [84, 14] }, { 0: [82, 14] }, { 0: [79, 7], 8: [76, 7] }, { 0: [82, 14] }, { 0: [76, 14] }, { 0: [74, 14] }, { 0: [76, 7], 8: [72, 7] }, { 0: [74, 7], 8: [79, 7] }], .65), wind: WIND(.6),
+          kick: pat('X.....x..oX.....  X..o..x...X....o', (t, v) => I.kick(t, v * .65, { top: 115, low: 46, len: .24, duck: .72 })),
+          claps: both(pat('....X.......X...', both(I.brush, I.snap)), pat('.......o.o.....o', (t, v) => I.brush(t, v * .3))),
+          hats: both(pat('X...X..xX...X..x', (t, v) => I.ride(t, v * .8)), pat('..o...o...o...o.', (t, v) => I.hat(t, v * .6))),
+          perc: both(pat('oooooooooooooooo', (t, v, s) => I.shaker(t, v * (s % 4 === 2 ? 1.4 : .75))), pat('.............o..', (t, v) => I.conga(t, v * .5, { f: 200 }))),
+          bass: (s, b, t, st) => { const B = [{ 0: 36, 6: 43, 14: 41 }, { 0: 34, 6: 41, 14: 39 }, { 0: 44, 6: 48, 14: 44 }, { 0: 34, 6: 41, 14: 39 }]; const m = B[b % 4][s]; if (m) I.upright(t, m, st * (s === 0 ? 4.8 : 2.2), s === 0 ? .95 : .78); },
+          chords: pat('X......x..o.....  ..X....x.....o..', (t, v, s, b, st) => I.rhodes(t, C[b % 4], v * .85, { len: v === 1 ? st * 10 : st * 3, roll: .02, echo: .06 })),
+          lead: (s, b, t) => { const M = [{ 2: 84, 8: 79 }, { 4: 82, 10: 76 }, { 2: 79, 5: 84, 14: 79 }, { 3: 82, 8: 76 }, { 2: 84, 8: 88 }, { 4: 86, 13: 82 }, { 0: 88, 6: 86, 12: 84 }, { 4: 79, 10: 84 }]; const m = M[b % 8][s]; if (m) I.vibe(t, m, .75, { len: 1.4 }); },
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .55); I.rain(t, st * 16, .8); } } }; })() },
+
+    { name: 'Nite Rider', prog: [[55,58,62,67],[53,57,62,65],[52,55,58,63],[53,57,60,65]], low: [43,41,40,41], about: 'Dark prowling tech with a menacing bassline', bpm: 128, swing: .04, hue: 292, root: 79, order: ['kick', 'bass', 'hats', 'claps', 'perc', 'chords', 'lead', 'pad'],
+      loops: (() => { const C = [[55, 58, 62, 67], [53, 57, 62, 65], [52, 55, 58, 63], [53, 57, 60, 65]], R = [31, 29, 28, 29];
+        return { toms: TOMS('x..x..x.........  ..........x.xxxx', [124, 98, 82]), tamb: pat('xoxoxoxoxoxoxoxo', I.tamb), strings: STRINGS([[74, 79], [74, 77], [75, 79], [72, 77]], .95), sparkle: SPARKLE('XoxXoxXoXoxXoxXo', C, [0, 2, 4, 1, 3]),
+          vocals: VOCALS('........X.......  ........x..x.X..', C, [0, 2, 1], 1, 'eo'), horns: HORNS('X..x..x.........', C, 2, 1.05), flute: FLUTE([{ 0: [79, 7], 10: [75, 5] }, { 0: [77, 12] }, { 0: [75, 7], 10: [72, 5] }, { 0: [77, 8], 8: [72, 7] }]), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 225, low: 48, len: .28, duck: .15 })), claps: both(pat('....X.......X...', I.clap), pat('....x.......x.ox', (t, v) => I.snare(t, v * .6))),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.35, { open: 1 })), pat('xoxxxoxxxoxxxoxx', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('x..x..x..x..x.x.', I.rim), pat('oooxoooxoooxooox', I.shaker)),
+          bass: pat('..xX..xX..xX..xX  ..xX..xX..xXx.xX', (t, v, s, b, st) => I.buzz(t, R[b % 4] + (s % 4 === 2 ? 12 : 0), st * .85, v, { cut: 1600 + 1200 * Math.sin((b * 16 + s) / 128 * Math.PI * 2) })),
+          chords: pat('...X.......X....  ...X......X..x..', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.15, { cut: 4000, len: .1, echo: .35 })),
+          lead: pat('....x..x..x.....  ..x..x......x...', (t, v, s, b) => I.pluck(t, [79, 75, 72, 67, 82][(s + b) % 5], v * 1.2)),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Butter Smooth', prog: [[55,59,62,67],[57,60,64,69],[55,60,62,67],[53,57,60,65]], low: [43,45,36,41], about: 'Silky smooth funky house that just flows', bpm: 123, swing: .14, hue: 344, root: 79, order: ['kick', 'chords', 'bass', 'hats', 'claps', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[55, 59, 62, 67], [57, 60, 64, 69], [55, 60, 62, 67], [53, 57, 60, 65]], R = [31, 33, 36, 29];
+        return { toms: TOMS('......x..x......  ......x..x..x...', [165, 131, 98], .8), tamb: pat('..X...X...X...Xo', I.tamb), strings: STRINGS([[74, 79], [76, 81], [74, 79], [72, 77]], .85), sparkle: SPARKLE('x.xox.xox.xox.xo', C, [0, 2, 1, 3, 4, 2]),
+          vocals: VOCALS('..X..x....x.....  ..X..x..X...x...', C, [2, 3, 1], .95, 'ao'), horns: HORNS('X.....X..X......', C, 2.2, .75), flute: FLUTE([{ 0: [79, 6], 8: [82, 7] }, { 0: [81, 6], 8: [78, 7] }, { 0: [79, 5], 6: [82, 5], 12: [85, 4] }, { 0: [77, 8], 10: [74, 5] }]), wind: WIND(.8),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 170, len: .34, duck: .25 })), claps: pat('....X.......X...  ....X.......X.x.', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.1, { open: 1 })), pat('xoxoxoxoxoxoxoxo', (t, v) => I.hat(t, v * .55))),
+          perc: both(pat('oxXxoxXxoxXxoxXx', (t, v) => I.shaker(t, v * .8)), pat('......o..x....x.', (t, v, s) => I.conga(t, v, { f: s === 9 ? 275 : 215 }))),
+          bass: pat('X..xX.x.X..xX.x.', (t, v, s, b, st) => { const m = R[b % 4] + (s % 4 === 0 ? 0 : 12); I.organBass(t, m, st * 1.3, v * .95); if (s % 4 === 0) I.sub(t, m, st * 1.6, v * .75); }),
+          chords: pat('X.xX..xX..xX..x.', (t, v, s, b) => I.stab(t, C[b % 4], v * 1.2, { cut: 1200 + 2400 * (.5 + .5 * Math.sin((b % 8 * 16 + s) / 128 * Math.PI * 2)), len: .15, echo: .18 })),
+          lead: (s, b, t) => { const M = [{ 0: 79, 3: 77, 6: 74, 14: 72 }, { 0: 72, 3: 76, 6: 81, 12: 84 }, { 0: 79, 4: 76, 8: 74, 14: 79 }, { 0: 77, 6: 72, 10: 69 }]; const m = M[b % 4][s]; if (m) { I.pluck(t, m, 1.1); if (b % 8 > 3) I.bell(t, m + 12, .4, { len: .5 }); } },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .5); } }; })() },
+
+    { name: 'Echo Chamber', prog: [[56,60,63,67],[54,58,63,66],[52,56,60,63],[54,58,61,66]], low: [44,42,40,42], about: 'Spacious house drenched in echo and reverb', bpm: 120, swing: .14, hue: 272, root: 79, order: ['kick', 'chords', 'pad', 'hats', 'bass', 'lead', 'claps', 'perc'],
+      loops: (() => { const C = [[56, 60, 63, 67], [54, 58, 63, 66], [52, 56, 60, 63], [54, 58, 61, 66]], R = [32, 30, 28, 30];
+        return { toms: TOMS('......x..x......', [131, 110, 92], .75), tamb: pat('....x.......x...', I.tamb), strings: STRINGS([[72, 79], [70, 78], [72, 75], [70, 78]], .9), sparkle: SPARKLE('x...x..x...x..x.', C, [2, 3, 1, 4, 0], 1.2),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [67, 66, 63, 66][b % 4], st * 12, .9); }, horns: HORNS('........x.......', C, 5, .5), flute: FLUTE([{ 0: [79, 8], 10: [75, 5] }, { 0: [78, 13] }, { 0: [75, 7], 8: [79, 7] }, { 0: [78, 6], 8: [73, 7] }], .8), wind: WIND(1),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 140, len: .35, duck: .22 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('x.o.x.o.x.o.x.oo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('.......x.....x..', I.rim)),
+          bass: pat('X.....x.X..x....', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 11 ? 7 : 0), st * 2.5, v * .85)),
+          chords: pat('..X..x....x..X..  ..X..x..x....x..', (t, v, s, b) => I.stab(t, C[b % 4], v * .85, { cut: 1600, len: .24, echo: .6 })),
+          lead: pat('x...x..x...x..x.', (t, v, s, b) => { const c = C[b % 4], A = [3, 1, 4, 2, 5, 0]; const i = A[(s + b * 2) % 6]; I.bell(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * .75, { len: 1, pan: (s % 4 - 1.5) * .3 }); }),
+          pad: (s, b, t, st) => { if (s === 0) { I.pad(t, C[b % 4], st * 16, .8); I.pad(t, C[b % 4].slice(1).map(n => n + 12), st * 16, .4); } } }; })() },
+
+    { name: 'Firefly', prog: [[57,60,64,69],[55,60,64,67],[53,57,61,64],[55,60,62,67]], low: [45,43,41,43], about: 'Nocturnal house with twinkling, flickering leads', bpm: 122, swing: .12, hue: 328, root: 81, order: ['kick', 'lead', 'pad', 'hats', 'bass', 'chords', 'claps', 'perc'],
+      loops: (() => { const C = [[57, 60, 64, 69], [55, 60, 64, 67], [53, 57, 61, 64], [55, 60, 62, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('......x..x......  ......x..x..x...', [139, 110, 92], .8), tamb: pat('o.ooX.ooo.ooX.oo', I.tamb), strings: STRINGS([[72, 81], [72, 79], [73, 76], [72, 79]], .9), sparkle: SPARKLE('X.oxo.xoX.oxo.xo', C, [0, 2, 1, 3, 2, 4, 3]),
+          vocals: (s, b, t, st) => { if (s === 0) I.ooh(t, [69, 67, 64, 67][b % 4], st * 11, .9); if (s === 10) I.ooh(t, [72, 70, 69, 70][b % 4], st * 5, .7); }, horns: HORNS('........X.......', C, 3.5, .6), flute: FLUTE([{ 0: [81, 6], 8: [76, 7] }, { 0: [79, 10] }, { 0: [76, 6], 8: [81, 7] }, { 0: [79, 6], 8: [74, 7] }]), wind: WIND(.9),
+          kick: pat(FOUR, (t, v) => I.kick(t, v, { top: 150, len: .35, duck: .2 })), claps: pat('....X.......X...  ....X.......X..o', I.clap),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v, { open: 1 })), pat('o.xoo.xoo.xoo.xo', (t, v) => I.hat(t, v * .5))),
+          perc: both(pat('oxoxoxoxoxoxoxox', I.shaker), pat('...x..x....x....', I.rim)),
+          bass: pat('X..x..x...X.x...  X..x..x...X.x.x.', (t, v, s, b, st) => I.sub(t, R[b % 4] + (s === 6 ? 12 : s === 10 ? 7 : 0), st * 1.6, v * .88)),
+          chords: pat('X.....x...x.....  X.....x..x......', (t, v, s, b, st) => I.stab(t, C[b % 4], v * .85, { cut: 2200, len: .2, echo: .35 })),
+          lead: pat('x.xox.xox.xoxox.', (t, v, s, b) => { const c = C[b % 4], A = [0, 2, 1, 3, 4, 2, 3, 5]; const i = A[(s + b * 3) % 8]; I.glass(t, c[i % 4] + 12 + (i > 3 ? 12 : 0), v * 1.4, { len: .28, pan: (s % 4 - 1.5) * .35 }); }),
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .65); } }; })() },
+
+    { name: 'Marble Hall', prog: [[57,60,64,69],[55,60,62,67],[53,57,60,64],[55,60,64,67]], low: [45,43,41,43], about: 'Grand house with towering chords and power', bpm: 125, swing: .1, hue: 338, root: 81, order: ['kick', 'chords', 'claps', 'bass', 'hats', 'lead', 'perc', 'pad'],
+      loops: (() => { const C = [[57, 60, 64, 69], [55, 60, 62, 67], [53, 57, 60, 64], [55, 60, 64, 67]], R = [33, 31, 29, 31];
+        return { toms: TOMS('............x.xx  ......x..x..x.xx', [175, 131, 110]), tamb: pat('o.ooX.ooo.ooX.oo  o.ooX.ooo.ooX.xx', I.tamb), strings: STRINGS([[72, 81], [72, 79], [72, 76], [72, 79]], 1.05), sparkle: SPARKLE('X..xX..xX..xX.x.', C, [0, 1, 2, 3, 4, 5, 3, 2]),
+          vocals: pat('X...x...........  X...x..x..x.....', (t, v, s, b, st) => I.choir(t, C[b % 4].slice(1).map(n => n + 12), st * (v > .9 ? 2.4 : 1.1), v, s % 8 ? 'o' : 'a')), horns: HORNS('..........X.x...  X..x......x.X...', C, 2.4, 1), flute: FLUTE([{ 0: [81, 6], 8: [84, 6] }, { 0: [79, 6], 8: [76, 6] }, { 0: [76, 11] }, { 0: [79, 6], 8: [84, 6] }]), wind: WIND(.8),
+          kick: pat('X...X...X...X...  X...X...X...X..o', (t, v) => I.kick(t, v, { top: 190, low: 47, len: .34, duck: .24 })), claps: both(pat('....X.......X...  ....X.......X.x.', I.clap), pat('....x.......x...', (t, v) => { I.snap(t + .01, v * .6); I.clap(t + .015, v * .35); })),
+          hats: both(pat('..X...X...X...X.', (t, v) => I.hat(t, v * 1.15, { open: 1 })), pat('xo.oxo.oxo.oxo.o', (t, v) => I.hat(t, v * .6))),
+          perc: both(pat('oxXxoxXxoxXxoxXx', (t, v) => I.shaker(t, v * .85)), pat('...x.....x....x.', (t, v, s) => I.conga(t, v * .85, { f: s % 2 ? 262 : 196 }))),
+          bass: (s, b, t, st) => { const n = { 0: [0, 2.2], 3: [0, 1], 6: [12, 1.2], 8: [7, 1.4], 11: [12, 1] }[s]; const m = s === 14 ? [33, 34, 36, 36][b % 4] : n && R[b % 4] + n[0]; if (m === undefined) return; const l = st * (n ? n[1] : 1.4), v = s ? .85 : 1; I.organBass(t, m, l, v); if (s === 0 || s === 8) I.sub(t, m, l, .6); },
+          chords: pat('X..x..X...x.X...  X..x..X..x..x.x.', (t, v, s, b) => { const c = C[b % 4]; I.organ(t, [...c, c[1] + 12], v * .5, { len: v > .9 ? .2 : .11 }); if (v > .9) I.piano(t, [c[0] - 12, ...c], v * .45, { len: .4 }); }),
+          lead: (s, b, t) => { const M = [{ 2: 81, 4: 84, 6: 86, 10: 88 }, { 2: 88, 5: 86, 8: 84, 12: 79 }, { 2: 76, 4: 81, 6: 84, 11: 86 }, { 0: 88, 4: 86, 7: 84, 10: 81, 13: 79 }]; const m = M[b % 4][s]; if (m) I.organ(t, b % 8 > 3 ? [m, m + 12] : [m], b % 8 > 3 ? .55 : .8, { len: .13 }); },
+          pad: (s, b, t, st) => { if (s === 0) I.pad(t, C[b % 4].map(n => n + 12), st * 16, .55); } }; })() },
   ];
 
   // ---------- transport ----------
@@ -806,21 +1294,25 @@ const WORDS=[   // the first list that fits wins when two start at the same word
  {id:'back',name:'Go back',re:/\b(go|move|step|get) back\b|\bback (off|up)\b/,does:'',voice:'yes',says:'Mew moved back'},
  {id:'laugh',name:'Laugh',re:/\b(laugh\w*|giggl\w*|(ha ?){2,}|lol|funny|joke)\b/,voice:'laugh',says:'Mew is laughing'},
  {id:'cry',name:'Cry',re:/\b(cry|crying|be sad|sad|weep)\b/,voice:'cry',says:'Poor Mew'},
- {id:'angry',name:'Angry',re:/\b((get|be) )?(angry|mad|grumpy|furious)\b/,voice:'angry',says:'Mew is angry!'},
- {id:'scared',name:'Scared',re:/\b((get|be) )?(scared|scare|afraid|frightened|spooky|boo)\b/,voice:'scared',says:'Eek!'},
+ {id:'sneeze',name:'Sneeze',re:/\b(sneez\w*|achoo|atishoo|bless you|gesundheit)\b/,voice:'sneeze',says:'Achoo!'},
+ {id:'moonwalk',name:'Moonwalk',re:/\b(moon ?walk\w*|slide back|glide|smooth move)\b/,voice:'whee',says:'Smooth moves!'},
  {id:'dizzy',name:'Dizzy',re:/\b((get|be) )?(dizzy|dizzie|woozy)\b/,voice:'dizzy',says:'Mew is seeing stars'},
- {id:'kiss',name:'Blow kiss',re:/\b((blow|give)( me| us)?( a)? )?(kiss|kisses|smooch)\b/,voice:'kiss',says:'Mwah!'},
+ {id:'purr',name:'Purr',re:/\b(purr\w*|cozy|cosy|snuggle|cuddle|comfort\w*|warm)\b/,voice:'purr',says:'Mew is purring',stay:1},
  {id:'sing',name:'Sing',re:/\b(sing|singing|song)\b/,voice:'sing',says:'Mew is singing'},
  {id:'dance',name:'Dance',re:/\b(dance|dancing|party)\b|\b(play|start)( the| some)? (music|set|song)\b|\bmusic\b/},
  {id:'bye',name:'Close app',re:/\b(close|quit|exit|good ?bye|bye( bye)?|turn off|shut ?down|go home|see you)\b/,voice:'bye',says:'Bye bye!'},
  {id:'happy',name:'Good Mew',re:/\b(good|well done|i love you|love|cute|thank\w*|happy|smile|clever)\b/,voice:'happy',says:'Mew is happy'},
- {id:'sorry',re:/\b(bad|naughty|stop it)\b/,does:'no',voice:'sad',says:'Mew is sorry'},
- {id:'no',name:'Say no',re:/\b(say )?(no|nope)\b|\bshake your head\b/,voice:'no',says:'Mew says no'},
+ {id:'yawn',name:'Yawn',re:/\b(yawn\w*|tired|sleepy|drowsy|exhausted)\b/,voice:'yawn',says:'Mew is yawning'},
+ {id:'stretch',name:'Stretch',re:/\b(stretch\w*|limber|warm up|loosen up)\b/,voice:'stretch',says:'Mew is stretching'},
+ {id:'pounce',name:'Pounce',re:/\b(pounc\w*|lunge|leap at|spring|ambush)\b/,voice:'pounce',says:'Pounce!'},
+ {id:'wink',name:'Wink',re:/\b(wink\w*|blink|flirt|cheeky)\b/,voice:'wink',says:'Mew winked at you'},
+ {id:'sorry',re:/\b(bad|naughty|stop it)\b/,does:'cry',voice:'sad',says:'Mew is sorry'},
+ {id:'hiccup',name:'Hiccup',re:/\b(hiccup\w*|hic|hiccough)\b/,voice:'hiccup',says:'Mew has the hiccups!'},
  {id:'hello',name:'Hello',re:/\b(hello|hi|hey|hiya|howdy|wave)\b/,voice:'hello',says:'Mew says hello'},
  {id:'yes',name:'Say yes',re:/\b(say )?(yes|yeah|yep)\b|\bnod( your head)?\b/,voice:'yes',says:'Mew says yes'},
  {id:'here',re:/^\s*(mew|mu|mews|muse|new|mewtwo)\s*$/,does:'yes',voice:'yes',says:'Mew is listening'} ];
 // one word for each pad, on the same keys as the pads. Where it can, the letter is the word's own: S for sleep, J for jump
-const WORDKEYS=['psychic','wind','beam','stream','bubble','punch','flip','sing', 'bye','wake','laugh','spin','tumble','yes','upside','cry', 'angry','sleep','dead','fly','happy','hello','jump','kiss', 'dizzy','scared','come','vanish','back','no','dance','look'];
+const WORDKEYS=['psychic','wind','beam','stream','bubble','punch','flip','sing', 'bye','wake','laugh','spin','tumble','yes','upside','cry', 'sneeze','sleep','dead','fly','happy','hello','jump','purr', 'dizzy','yawn','stretch','vanish','pounce','wink','dance','look'];
 // the last thing said counts, so "hey Mew, play dead" and "sleep, no, wake up" both work
 function heard(text){ const s=' '+String(text).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')+' ', all=[]; WORDS.forEach((w,k)=>{ for(const m of s.matchAll(new RegExp(w.re.source,'g'))) if(m[0].trim()) all.push({w,k,a:m.index,z:m.index+m[0].length}); });
   let best=null, end=-1; for(const m of all.sort((x,y)=>x.a-y.a||x.k-y.k)) if(m.a>=end){ best=m.w; end=m.z; } return best; }
@@ -832,7 +1324,7 @@ const Talk=(E,chan,opt)=>{ let now=null, snore=0, turn=0; const T={open:false,st
   T.run=id=>{ const w=WORDS.find(x=>x.id===id); if(!w) return false; if(E.S.playing){ opt.say('Stop the music first, then Mew can hear you'); return false; } hush();
     if(id==='dance'){ now=null; opt.show(false); E.show(); return true; }
     now=w; chan.postMessage({k:'do',n:w.does??id}); opt.say(w.says,w.stay);
-    sound(t=>{ const I=E.I; const low=E.SETS[E.S.set].low[0]; if(id==='bubble') I.bubble(t+.3,1,E.SETS[E.S.set].root); if(id==='vanish'){ [98,95,91,86,83].forEach((m,i)=>I.glass(t+i*.07,m,.7,{pan:(i%3-1)*.5,len:.4})); [83,86,91,95,98,103].forEach((m,i)=>I.glass(t+2.3+i*.07,m,.7,{pan:(i%3-1)*.5,len:.5})); } if(id==='jump') [0,1,2].forEach(i=>I.plop(t+.12+i*.8,mtofT(62+i*3),.9)); if(id==='kiss') [0,1,2,3,4].forEach(i=>I.plop(t+.95+i*.13,mtofT(79+[0,4,7,12,16][i]),.55,(i%2-.5)*.6)); if(id==='dizzy') [0,1,2,3,4,5,6,7].forEach(i=>I.glass(t+.2+i*.32,[91,95,98,95][i%4],.32,{pan:Math.sin(i*1.6)*.7,len:.3})); if(id==='psychic') I.ice(t+.35,.9,E.SETS[E.S.set].root); if(id==='wind'){ I.wind(t+.7,2.9,1.7); [86,91,93,98,91,95,103,98].forEach((m,i)=>I.glass(t+1+i*.27,m,.75,{pan:(i%4-1.5)*.4,len:.5})); } if(id==='dead') I.tom(t+.84,.7,{f:82}); if(id==='beam'||id==='stream'){ I[id==='beam'?'charge':'simmer'](t,1.85,1.2,low); I[id](t+1.88,2.4,1,low); I.mew(t+1.2,'attack'); } else I.mew(t,w.voice); });
+    sound(t=>{ const I=E.I; const low=E.SETS[E.S.set].low[0]; if(id==='bubble') I.bubble(t+.3,1,E.SETS[E.S.set].root); if(id==='vanish'){ [98,95,91,86,83].forEach((m,i)=>I.glass(t+i*.07,m,.7,{pan:(i%3-1)*.5,len:.4})); [83,86,91,95,98,103].forEach((m,i)=>I.glass(t+2.3+i*.07,m,.7,{pan:(i%3-1)*.5,len:.5})); } if(id==='jump') [0,1,2].forEach(i=>I.plop(t+.12+i*.8,mtofT(62+i*3),.9)); if(id==='sneeze') I.hat(t+1.22,.85,{open:.6}); if(id==='hiccup') [0,1,2,3,4].forEach(i=>I.plop(t+.6*i+.05,mtofT(74+i*2),.4)); if(id==='dizzy') [0,1,2,3,4,5,6,7].forEach(i=>I.glass(t+.2+i*.32,[91,95,98,95][i%4],.32,{pan:Math.sin(i*1.6)*.7,len:.3})); if(id==='psychic') I.ice(t+.35,.9,E.SETS[E.S.set].root); if(id==='wind'){ I.wind(t+.7,2.9,1.7); [86,91,93,98,91,95,103,98].forEach((m,i)=>I.glass(t+1+i*.27,m,.75,{pan:(i%4-1.5)*.4,len:.5})); } if(id==='dead') I.tom(t+.84,.7,{f:82}); if(id==='pounce') I.plop(t+.56,mtofT(72),.8); if(id==='stretch') [0,1,2].forEach(i=>I.glass(t+.3+i*.35,[74,77,81][i],.45,{pan:(i-1)*.4,len:.6})); if(id==='beam'||id==='stream'){ I[id==='beam'?'charge':'simmer'](t,1.85,1.2,low); I[id](t+1.88,2.4,1,low); I.mew(t+1.2,'attack'); } else I.mew(t,w.voice); });
     if(id==='sleep') snore=setInterval(()=>{ if(E.S.playing||document.hidden) return; sound(t=>E.I.mew(t,'snore')); },4200);
     if(id==='bye') setTimeout(()=>{ if(now===w) opt.gone(); },2900); return true; };
   T.hear=text=>{ const w=heard(text); if(w) return T.run(w.id)&&w; return null; };
@@ -1041,7 +1533,7 @@ function dance(dt){ const b=beatAt(T), live=st.playing; ga+=((live?1:0)-ga)*Math
 
 // ---------- commands: what Mew does when it is told to (only while no music plays) ----------
 let act={n:'',at:-1e9,face:0}, aw=0, ap=null, sb=0, gust=0, gone=false, thud=0;
-const LAST={wind:4800,hello:2700,yes:1900,happy:3000,no:1700,what:1800,fly:5400,sing:4700,psychic:3300,beam:6900,wake:1500,bye:2500,bubble:3200,laugh:2700,cry:3700,angry:2600,scared:3000,dizzy:3600,kiss:2700,jump:2500,upside:4400,look:3500,vanish:3600}, CLOSED=[0,.75], SMILE=[.5,0], WORRY=[.5,.25];
+const LAST={wind:4800,hello:2700,yes:1900,happy:3000,wink:1200,what:1800,fly:5400,sing:4700,psychic:3300,beam:6900,wake:1500,bye:2500,bubble:3200,laugh:2700,cry:3700,yawn:2500,stretch:2200,dizzy:3600,pounce:1800,jump:2500,upside:4400,look:3500,vanish:3600}, CLOSED=[0,.75], SMILE=[.5,0], WORRY=[.5,.25];
 const AIM=1.12, facing=()=>Math.atan2(last.p[0]-(me.p[0]-HOME[0]),last.p[2]-(me.p[2]-HOME[2])), yaw=a=>qa(0,1,0,a), pitch=a=>qa(1,0,0,a), roll=a=>qa(0,0,1,a), turned=(...q)=>q.reduce(qm);
 function obey(n){ const b=beatAt(T); cues=[]; riser=null; idleAt=T+15000; if(gone){ gone=false; bubble=-1e9; } thud=0;
   if(n==='stream'){ act={n:'beam',wet:1,at:T,face:facing(),fire:1900,hold:4300}; return; }
@@ -1061,16 +1553,20 @@ function posed(){ const e=T-act.at, t=T/1000, s=e/1000, f=facing(), P={p:[0,7.6+
     case 'bubble': { const u=clamp(e/2600), h=Math.sin(Math.PI*u); P.p[1]+=.9*h; P.q=turned(yaw(f+TAU*ease(u)),roll(.12*Math.sin(s*5))); P.hd=[-.22*h,.12*Math.sin(s*5),0]; P.arm=[1.1*h+.2*Math.sin(s*7),1.1*h-.2*Math.sin(s*7),-.4*h,-.4*h]; P.leg=[.3*Math.sin(s*6),-.3*Math.sin(s*6),.2*h,-.2*h]; P.tl=[.8,s*7,0]; P.eye=SMILE; P.rate=9; break; }
     case 'laugh': { const k=ease(e/200)*(1-ease((e-2300)/400)), h=Math.abs(Math.sin(s*Math.PI/.19)); P.p[1]+=(.28*h-.2)*k; P.q=turned(yaw(f),pitch((-.2-.05*h)*k),roll(.09*Math.sin(s*5.5)*k)); P.hd=[(-.3+.12*h)*k,.1*Math.sin(s*5.5)*k,0]; P.arm=[-.3*k,-.3*k,(-1+.18*h)*k,(-1+.18*h)*k]; P.leg=[(-.5+.6*Math.sin(s*15))*k,(-.5-.6*Math.sin(s*15))*k,0,0]; P.tl=[.7,s*9,0]; P.eye=SMILE; P.rate=16; break; }
     case 'cry': { const k=ease(e/450)*(1-ease((e-3200)/450)), h=Math.sin(s*9); P.p[1]-=(.9+.06*h)*k; P.q=turned(yaw(f),pitch(.16*k),roll(.03*Math.sin(s*19)*k)); P.hd=[(.26+.07*h)*k,.05*Math.sin(s*4)*k,0]; P.arm=[(.1+.12*h)*k,(.1-.12*h)*k,-1.9*k,-1.9*k]; P.leg=[-.5*k,-.5*k,-.1*k,.1*k]; P.tl=[.2,s*2,-.45*k]; P.eye=k>.4?CLOSED:WORRY; P.rate=10; break; }
-    case 'angry': { const k=ease(e/220)*(1-ease((e-2200)/400)), q=Math.sin(s*46)*k; P.p[1]+=.25*k+.05*q; P.p[0]=.07*q*Math.cos(f); P.p[2]=-.07*q*Math.sin(f); P.q=turned(yaw(f),pitch(.24*k),roll(.02*q)); P.hd=[.12*k,.03*q,0]; P.arm=[(-.45+.25*Math.sin(s*21))*k,(-.45-.25*Math.sin(s*21))*k,(-.35+.4*Math.sin(s*21))*k,(-.35-.4*Math.sin(s*21))*k]; P.leg=[-.5*Math.max(0,Math.sin(s*21))*k,-.5*Math.max(0,-Math.sin(s*21))*k,.2*k,-.2*k]; P.tl=[1.1*k+.2,s*17,.35*k]; P.eye=WORRY; P.rate=20; break; }
-    case 'scared': { const j=ease(e/160), k=j*(1-ease((e-2500)/450)), hop=Math.sin(Math.PI*clamp(e/420)), q=Math.sin(s*52)*k, bk=3.2*k; P.p=[-Math.sin(f)*bk+.06*q*Math.cos(f),7.6+1.5*hop-.5*k,-Math.cos(f)*bk-.06*q*Math.sin(f)]; P.q=turned(yaw(f+.3*k),pitch(-.12*k),roll(.02*q)); P.hd=[.1*k,.03*q,-.3*k]; P.arm=[(.1+.03*q)*k,(.1-.03*q)*k,-1.65*k,-1.65*k]; P.leg=[-1*k,-1*k,-.12*k,.12*k]; P.tl=[.15,s*31,.7*k]; P.eye=e<520?[0,0]:e<2500?WORRY:null; P.rate=22; break; }
+    case 'sneeze': { const w=ease(e/900)*(1-ease((e-1150)/80)), g=ease((e-1150)/70)*(1-ease((e-1300)/600)), bk=1.3*g; P.p=[-Math.sin(f)*bk,7.6-.6*w-.7*g,-Math.cos(f)*bk]; P.q=turned(yaw(f),pitch(.3*w-.6*g),roll(.03*Math.sin(s*42)*g)); P.hd=[(.28+.06*Math.sin(s*3))*w-.5*g,0,0]; P.arm=[(.12+.06*Math.sin(s*4))*w-1.1*g,(.12-.06*Math.sin(s*4))*w-1.1*g,-1.2*w+.3*g,-1.2*w+.3*g]; P.leg=[-.4*w+.4*g,-.4*w+.4*g,0,0]; P.tl=[.3+.7*g,s*5,.25*w-.4*g]; P.eye=e<1150?CLOSED:e<1450?[0,.3]:null; P.rate=w>.1?6:18; break; }
+    case 'moonwalk': { const k=ease(e/300)*(1-ease((e-3800)/500)), d=k*Math.sin(s*5.5), bk=5.5*ease(e/3800)*k; P.p=[-Math.sin(f)*bk,7.6+.3*Math.abs(d),-Math.cos(f)*bk]; P.q=turned(yaw(f+.08*d),roll(.06*d)); P.hd=[0,.2*d,0]; P.arm=[-.45+.6*Math.abs(d),-.45-.6*Math.abs(d),-.3*k,-.3*k]; P.leg=[.6*d,-.6*d,.2*k,-.2*k]; P.tl=[.6,s*4,-.1*d]; P.eye=SMILE; P.rate=11; break; }
     case 'dizzy': { const k=ease(e/350)*(1-ease((e-3000)/550)); P.p=[.8*Math.sin(s*4.2)*k,7.3+.25*Math.sin(s*8.4)*k,.8*Math.cos(s*4.2)*k-.8*k]; P.q=turned(yaw(f+.25*Math.sin(s*2.1)*k),roll(.3*Math.sin(s*4.2)*k),pitch(.24*Math.cos(s*4.2)*k)); P.hd=[.2*Math.cos(s*4.2+1)*k,.3*Math.sin(s*4.2+1)*k,0]; P.arm=[(.5+.3*Math.sin(s*4.2))*k,(.5-.3*Math.sin(s*4.2))*k,0,0]; P.leg=[.2*Math.sin(s*4.2)*k,-.2*Math.sin(s*4.2)*k,0,0]; P.tl=[.7,s*4.2,-.1*k]; P.eye=[0,.5]; P.rate=10; break; }
-    case 'kiss': { const a=ease(e/350)*(1-ease((e-620)/180)), b=ease((e-640)/220)*(1-ease((e-2300)/350)); P.p[0]+=Math.sin(f)*.9*b; P.p[2]+=Math.cos(f)*.9*b; P.q=turned(yaw(f),pitch(.12*b-.06*a),roll(.1*b)); P.hd=[.08*a-.06*b,.16*b,0]; P.arm=[.1*a+.75*b,.2,-1.95*a-1.15*b,-.2*a]; P.leg=[0,-.7*b,0,0]; P.tl=[.7,s*6,.1*b]; P.eye=e>420&&e<2400?SMILE:null; P.rate=14; break; }
+    case 'purr': { const k=ease(e/700), br=Math.sin(s*22)*.02*k, v=Math.sin(s*2.5); P.p=[br*Math.cos(f),7.3-1.4*k+br*2,br*Math.sin(f)]; P.q=turned(yaw(f+.08*v*k),pitch((.28+.03*v)*k),roll(.03*v*k)); P.hd=[(.2+.03*v)*k,.05*v*k,0]; P.arm=[-.4*k,-.4*k,(-1.1+.05*v)*k,(-1.1-.05*v)*k]; P.leg=[-1.1*k,-1.1*k,-.2*k,.2*k]; P.tl=[1.3*k,Math.PI/2+.8,-.8*k]; P.eye=e>400?CLOSED:SMILE; P.rate=4; break; }
     case 'jump': { const n=Math.floor(e/800), u=n<3?(e%800)/800:0, c=n<3?Math.sin(Math.PI*clamp(u/.16))*(u<.16?1:0):0, h=n<3?Math.sin(Math.PI*clamp((u-.12)/.88)):0, H=2.4+n*.9; P.p=[0,7.2-.9*c+H*h,0]; P.q=turned(yaw(f),pitch(.1*c-.08*h)); P.hd=[.25*c-.2*h,0,0]; P.arm=[1.5*h-.4*c+.1,1.5*h-.4*c+.1,0,0]; P.leg=[-.9*c+.35*h,-.9*c+.35*h,.15*h,-.15*h]; P.tl=[.5,s*8,.3*c-.35*h]; P.eye=h>.3?SMILE:null; P.rate=24; break; }
     case 'upside': { const k=ease(e/750)*(1-ease((e-3500)/750)); P.p[1]+=.5*Math.sin(Math.PI*k)+.25*k; P.q=turned(yaw(f),roll(Math.PI*k+.14*Math.sin(s*2.6)*k)); P.hd=[-.12*k,.18*Math.sin(s*2.6-.6)*k,0]; P.arm=[(1.35+.18*Math.sin(s*5))*k,(1.35-.18*Math.sin(s*5))*k,0,0]; P.leg=[(-.35+.2*Math.sin(s*5))*k,(-.35-.2*Math.sin(s*5))*k,0,0]; P.tl=[.55,s*4,0]; P.eye=e>800&&e<3400?SMILE:null; P.rate=11; break; }
     case 'look': { const k=ease(e/300)*(1-ease((e-3100)/350)), w=track([[0,0],[.35,1],[1.25,1],[1.7,-1],[2.6,-1],[3.1,0],[9,0]],s), v=Math.sign(w)*ease(Math.abs(w)); P.p[1]+=.35*Math.sin(s*2)*k; P.q=turned(yaw(f+.5*v*k),roll(-.1*v*k),pitch(.08*k)); P.hd=[-.08*k,.06*v*k,.62*v*k]; P.arm=v>=0?[.45*k,.2,-1.75*k*Math.abs(v),0]:[.2,.45*k,0,-1.75*k*Math.abs(v)]; P.tl=[.45,s*4,.05]; P.eye=[0,0]; P.rate=11; break; }
     case 'vanish': { const o=1-ease(e/420), i=ease((e-2250)/200)*(1+.22*Math.sin(Math.PI*clamp((e-2250)/520))), a=f+(e<2250?0:0); P.sc=e<1300?o:i; P.p[1]+=e<1300?.8*(1-o):.9*(1-ease((e-2250)/900)); P.q=turned(yaw(a+(e<1300?TAU*1.2*(1-o):-TAU*(1-ease((e-2250)/650))))); P.arm=e<1300?[1.2*(1-o),1.2*(1-o),0,0]:[1.5*(1-ease((e-2700)/600)),1.5*(1-ease((e-2700)/600)),0,0]; P.tl=[.7,s*7,0]; P.eye=e>2250&&e<3400?SMILE:null; P.rate=40; break; }
-    case 'no': P.hd=[.15,0,.62*Math.sin(s*9)]; P.arm=[-.2,-.2,-.5,-.5]; P.tl=[.2,s*3,-.3]; P.eye=WORRY; P.p[1]-=.6; P.rate=10; break;
+    case 'hiccup': { const n=Math.floor(e/600), u=(e%600)/600, hic=n<5?Math.sin(Math.PI*clamp(u/.1))*(u<.1?1:0):0, k=clamp(e/200); P.p=[0,7.6+.6*hic,0]; P.q=turned(yaw(f),pitch(-.22*hic),roll(.03*Math.sin(s*44)*hic)); P.hd=[.3*hic,0,0]; P.arm=[(.12+.5*hic)*k,(.12+.5*hic)*k,(-1.2+.3*hic)*k,(-1.2+.3*hic)*k]; P.leg=[-.3*hic,-.3*hic,0,0]; P.tl=[.5+.3*hic,s*8,.2*hic]; P.eye=hic>.3?CLOSED:e<2800?WORRY:null; P.rate=hic>.3?25:10; break; }
     case 'what': P.q=turned(yaw(f),roll(.14*Math.sin(s*2.4))); P.hd=[-.05,.52*Math.sin(Math.min(Math.PI/2,s*5)),.12]; P.arm=[.1,.75,0,-.7]; P.tl=[.4,s*5,.1]; P.rate=9; break;
+    case 'yawn': { const k=ease(e/600)*(1-ease((e-1800)/600)), br=Math.sin(s*1.2); P.p[1]-=.5*k; P.q=turned(yaw(f),pitch(.2*k),roll(.04*br*k)); P.hd=[(.35+.08*br)*k,0,.06*k]; P.arm=[(.1+.06*br)*k,(.1-.06*br)*k,(-.8-.05*br)*k,(-.8+.05*br)*k]; P.leg=[-.3*k,-.3*k,0,0]; P.tl=[.3,s*2,-.2*k]; P.eye=e>400&&e<2000?CLOSED:null; P.rate=5; break; }
+    case 'stretch': { const k=ease(e/500)*(1-ease((e-1700)/400)), u=e/1000; P.p[1]+=.9*k; P.q=turned(yaw(f),pitch(-.25*k),roll(.06*Math.sin(u*4)*k)); P.hd=[-.3*k,0,0]; P.arm=[1.6*k+.1*Math.sin(u*5)*k,1.6*k-.1*Math.sin(u*5)*k,0,0]; P.leg=[.3*k,.3*k,.15*k,-.15*k]; P.tl=[.9,u*6,.2*k]; P.eye=e>300&&e<1600?CLOSED:SMILE; P.rate=8; break; }
+    case 'pounce': { const c=ease(e/200), j=e>200?Math.sin(Math.PI*clamp((e-200)/400)):0, l=e>600?ease((e-600)/300)*(1-ease((e-1400)/350)):0; P.p=[Math.sin(f)*4*l,7.6-2*c+3.5*j+1.5*l,Math.cos(f)*4*l]; P.q=turned(yaw(f),pitch(-.6*c+.3*j+.1*l)); P.hd=[-.3*c+.2*l,0,0]; P.arm=[-.3*c+1.3*j+.5*l,-.3*c+1.3*j+.5*l,-.4*c,-.4*c]; P.leg=[-.8*c+.5*j+.2*l,-.8*c+.5*j+.2*l,.2*l,-.2*l]; P.tl=[.6+.3*j,s*9,-.3*c+.2*l]; P.eye=j>.3?[0,0]:c>.3?CLOSED:null; P.rate=22; break; }
+    case 'wink': { const k=ease(e/200)*(1-ease((e-800)/350)); P.q=turned(yaw(f),roll(.12*k)); P.hd=[.1*k,.35*k,.08]; P.arm=[.3*k,.8*k,0,-.5*k]; P.leg=[-.1*k,-.1*k,0,0]; P.tl=[.5,s*5,.05]; P.eye=k>.3?[.5,.2]:null; P.rate=10; break; }
     case 'fly': { const u=ease(e/5200), a=TAU*2*u, R0=8.5*Math.sin(Math.PI*clamp(u))+.01; P.p=[Math.sin(a+f)*R0,7.6+2.4*Math.sin(a*1.5)*Math.sin(Math.PI*u),Math.cos(a+f)*R0]; P.q=turned(yaw(a+f+Math.PI/2),roll(-.45*Math.sin(Math.PI*u)),pitch(.5*Math.sin(Math.PI*u))); P.hd=[-.3,0,.2]; P.arm=[1,1,0,0]; P.leg=[.5,.5,0,0]; P.tl=[.5,s*9,-.2]; P.eye=SMILE; P.rate=12; break; }
     case 'sing': { const h=Math.sin(s*Math.PI*2/1.1); P.q=turned(yaw(f+.18*h),roll(.2*h)); P.p[0]=Math.cos(f)*.9*h; P.p[2]=-Math.sin(f)*.9*h; P.hd=[-.22,.2*h,0]; P.arm=[.7+.4*h,.7-.4*h,-.3,-.3]; P.tl=[.7,s*5,0]; P.eye=CLOSED; P.rate=9; break; }
     case 'come': { P.p=[Math.sin(f)*0,0,0]; const a=Math.atan2(last.p[0],last.p[2]); P.p=[Math.sin(a)*8.2,7+.25*Math.sin(t*1.9),Math.cos(a)*8.2]; P.q=turned(yaw(a),pitch(.1)); P.hd=[.05,.16*Math.sin(t*.9),0]; P.arm=[.5+.15*Math.sin(t*3),.5+.15*Math.cos(t*2.7),-.3,-.3]; P.tl=[.5,t*3.4,0]; P.eye=e>900&&e<3400?SMILE:null; P.rate=4; break; }
@@ -1134,12 +1630,13 @@ function mewU(P,m){ gl.useProgram(P.p); tex(0,PTX); tex(1,NTX); gl.uniform1i(P.u
 let fx={at:0,n:0,k:0}; const love=[], stars=[], tears=[];
 function extras(dt,m){ const e=T-act.at, n=act.n, H=p=>add(m.p,qv(m.q,p)), D=p=>qv(m.q,p); if(fx.at!==act.at){ fx={at:act.at,n:0,k:0}; } stars.length=0;
   if(n==='cry'&&e>450&&e<3300){ fx.k+=dt*13; while(fx.k>1){ fx.k--; const q=fx.n++%2?-1:1; tears.push({at:T,p:H([q*.8,1.7,1.2]),v:add(D([q*(1.5+Math.random()*1.5),0,.8+Math.random()]),[0,2.4+Math.random()*1.6,0]),r:.2+Math.random()*.13}); } }
-  if(n==='angry'&&e>150&&e<2300){ fx.k+=dt*26; while(fx.k>1){ fx.k--; const q=Math.random()<.5?-1:1; bit(H([q*(.7+Math.random()*.3),2.7,-.1]),[R(1.2)+q*1.2,4.5+Math.random()*3,R(1.2)],520,.62,4+R(14),{d:1.6,l:.68}); } if(!fx.n){ fx.n=1; rings.push({at:T,v:.7,h:6,s:.7}); } }
-  if(n==='scared'&&e<1700){ fx.k+=dt*9; while(fx.k>1){ fx.k--; const a=Math.random()*TAU; bit(H([Math.cos(a)*1.5,2.6,Math.sin(a)*.8]),[Math.cos(a)*3.2,2.6,Math.sin(a)*3.2],560,.5,200,{g:-6,l:.88}); } }
+  if(n==='yawn'&&e>200&&e<2200){ if(!fx.n){ fx.n=1; for(let i=0;i<6;i++) bit(H([R(.8),2.3+Math.random(),.5+Math.random()*.5]),[R(.3),.4+Math.random()*.5,1+Math.random()],2200,.35,hue+R(30),{d:3,l:.86,sw:.5}); } }
+  if(n==='stretch'&&e>100&&e<2000){ fx.k+=dt*5; while(fx.k>1){ fx.k--; const a=Math.random()*TAU; bit(H([Math.cos(a)*.8,1.5+Math.random()*2,Math.sin(a)*.8]),[Math.cos(a)*1.5,2+Math.random()*2,Math.sin(a)*1.5],1200,.4,hue+45+R(25),{d:2.5,l:.88,sw:.4}); } }
   if(n==='jump'){ const k=Math.floor(e/800); if(k<3&&e%800>110&&fx.n<=k){ fx.n=k+1; rings.push({at:T,v:.55+.15*k,h:hue+k*24,s:.55}); for(let i=0;i<12;i++){ const a=i/12*TAU; bit(add(m.p,[Math.cos(a),-1.6,Math.sin(a)]),[Math.cos(a)*5,-1.2,Math.sin(a)*5],560,.5,hue+k*24,{d:2.4,l:.84}); } } }
   if(n==='vanish'){ const go=e>300&&fx.n<1, b=e>2230&&fx.n<2; if(go||b){ fx.n=b?2:1; for(let i=0;i<70;i++){ const d=unit([R(),R(),R()]); bit(add(m.p,mul(d,.6+Math.random()*1.2)),mul(d,4+Math.random()*9),700+Math.random()*700,.4+Math.random()*.5,hue+R(50),{d:2.6,l:.85}); } } if(e>700&&e<2100&&Math.random()<dt*16) bit(add(m.p,[R(3),R(3),R(3)]),[0,.6,0],600,.45,hue+R(60),{l:.88}); }
   if(n==='laugh'&&e<2300&&Math.random()<dt*10) bit(H([R(1.6),2.8,.4]),[R(2),3,R(2)],650,.5,48+R(14),{l:.84});
-  if(n==='kiss'&&e>760&&fx.n<7&&e>760+fx.n*150){ const i=fx.n++, a=act.face+(i%2?1:-1)*(.35+.17*i); love.push({at:T,p:H([0,1.55,1.9]),v:[Math.sin(a)*2.7,1.1+.28*((i*3)%5),Math.cos(a)*2.7],r:.34+.09*(i%3),w:R(.3),ph:i*2.1}); }
+  if(n==='pounce'&&e>400&&fx.n<1){ fx.n=1; rings.push({at:T,v:.8,h:hue,s:.9}); for(let i=0;i<18;i++){ const a=i/18*TAU; bit(add(m.p,[Math.cos(a)*1.5,-.5,Math.sin(a)*1.5]),[Math.cos(a)*6,2+Math.random()*3,Math.sin(a)*6],650,.55,hue+R(40),{d:2,l:.84}); } }
+  if(n==='wink'&&e>50&&fx.n<3&&e>50+fx.n*280){ const i=fx.n++; bit(H([.6,2.1,.9+i*.3]),[2+i,1.5+Math.random(),.5],800,.55,48+R(12),{l:.86,sw:.3}); }
   if(n==='dizzy'){ const k=ease((e-150)/300)*(1-ease((e-3000)/350)); if(k>.01) for(let i=0;i<5;i++){ const a=s2(i)+T/330; stars.push({p:H([Math.cos(a)*2.05,3.15+.22*Math.sin(a*2),.2+Math.sin(a)*2.05]),r:.36*k,a:k*(.8+.2*Math.sin(a)),w:T/500+i}); } } }
 const s2=i=>i/5*TAU;
 function point(m,i){ const g=(r,j)=>{ const a=(r[0]*NV+i)*3+j, b=(r[1]*NV+i)*3+j; return lerp(POSD[a],POSD[b],r[2])*SCENE.mew.pscale; }; return add(m.p,qv(m.q,[0,1,2].map(j=>lerp(g(m.A,j),g(m.B,j),m.w)))); }
@@ -1172,7 +1669,7 @@ function draw(dt){
   { const nap=act.n==='sleep'&&T-act.at>1500; if(nap&&T>zzAt){ const i=zzN++%3; zz.push({at:T,i,p:add(m.p,qv(m.q,[0,2.1,.3]))}); zzAt=T+(i===2?1700:900); } if(!nap){ zzN=0; for(const z of zz) z.out=z.out||T; } while(zz.length&&(T-zz[0].at>3600||zz[0].out&&T-zz[0].out>260)) zz.shift();
     if(zz.length){ gl.useProgram(zzP.p); const u=zzP.u; gl.bindVertexArray(QUAD); gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); tex(0,zzT); gl.uniform1i(u.t,0); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.X,c.x); gl.uniform3fv(u.Y,c.y);
       for(const z of zz){ const k=(T-z.at)/3600, pop=1-Math.pow(1-Math.min(1,k*7),3), a=pop*(1-ease((k-.68)/.32))*(z.out?1-clamp((T-z.out)/260):1); gl.uniform3fv(u.o,add(z.p,add(mul(c.x,.4+2.7*k+.16*Math.sin(k*8+z.i)),[0,.45+3.3*k,0]))); gl.uniform2f(u.s,(.4+.15*z.i)*(.75+.5*k)*pop,-.12+.2*Math.sin(k*6+z.i*2)); gl.uniform1f(u.a,Math.max(0,a)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); } gl.blendFunc(gl.ONE,gl.ONE); gl.enable(gl.DEPTH_TEST); } }
-  // hearts from a kiss, stars when dizzy
+  // pounce burst, stars when dizzy
   { while(love.length&&T-love[0].at>2300) love.shift(); while(tears.length&&T-tears[0].at>1300) tears.shift(); if(love.length||stars.length||tears.length){ gl.useProgram(zzP.p); const u=zzP.u; gl.bindVertexArray(QUAD); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(u.t,0); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.X,c.x); gl.uniform3fv(u.Y,c.y); const put=(p,r,w,a)=>{ gl.uniform3fv(u.o,p); gl.uniform2f(u.s,r,w); gl.uniform1f(u.a,Math.max(0,a)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
     tex(0,dropT); for(const q of tears){ const s=(T-q.at)/1000, k=s/1.3, p=add(q.p,mul(q.v,s)); p[1]=Math.max(.3,p[1]-5.2*s*s); put(p,q.r*Math.min(1,.3+k*6),-.5*dot(q.v,c.x)/3*(1-k),1-ease((k-.75)/.25)); } tex(0,starT); for(const q of stars) put(q.p,q.r,.35*Math.sin(q.w),q.a); tex(0,heartT); for(const q of love){ const k=(T-q.at)/2300, s=(T-q.at)/1000, pop=1-Math.pow(1-Math.min(1,k*8),3); put(add(q.p,add(mul(q.v,s),mul(c.x,.22*Math.sin(s*5+q.ph)))),q.r*pop*(1+.5*k)*(1+.07*Math.sin(s*13)),q.w+.18*Math.sin(s*5+q.ph),1-ease((k-.7)/.3)); } gl.blendFunc(gl.ONE,gl.ONE); } }
   // sparkles
