@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mew'd board</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mew'd board"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a0a16">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjZmZkOWU4Ii8+PHBhdGggZD0iTTY0IDUyYzE0IDIgMjYgOSAzNCAxOCAxOS02IDQxLTYgNjAgMCA4LTkgMjAtMTYgMzQtMTggNiAxOCA1IDM2LTIgNTEgNyAxMSAxMCAyMyAxMCAzNSAwIDQxLTMzIDY2LTcyIDY2cy03Mi0yNS03Mi02NmMwLTEyIDMtMjQgMTAtMzUtNy0xNS04LTMzLTItNTF6IiBmaWxsPSIjZWM2ZmE1Ii8+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTM2IiByeD0iMTMiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMzYiIHJ4PSIxMyIgcnk9IjIwIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9Ijk4IiBjeT0iMTM5IiByeD0iOCIgcnk9IjE0IiBmaWxsPSIjMmI3ZmM0Ii8+PGVsbGlwc2UgY3g9IjE1OCIgY3k9IjEzOSIgcng9IjgiIHJ5PSIxNCIgZmlsbD0iIzJiN2ZjNCIvPjwvc3ZnPg=="><!--TOUCHICON-->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjZmZkOWU4Ii8+PHBhdGggZD0iTTY0IDUyYzE0IDIgMjYgOSAzNCAxOCAxOS02IDQxLTYgNjAgMCA4LTkgMjAtMTYgMzQtMTggNiAxOCA1IDM2LTIgNTEgNyAxMSAxMCAyMyAxMCAzNSAwIDQxLTMzIDY2LTcyIDY2cy03Mi0yNS03Mi02NmMwLTEyIDMtMjQgMTAtMzUtNy0xNS04LTMzLTItNTF6IiBmaWxsPSIjZWM2ZmE1Ii8+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTM2IiByeD0iMTMiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMzYiIHJ4PSIxMyIgcnk9IjIwIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9Ijk4IiBjeT0iMTM5IiByeD0iOCIgcnk9IjE0IiBmaWxsPSIjMmI3ZmM0Ii8+PGVsbGlwc2UgY3g9IjE1OCIgY3k9IjEzOSIgcng9IjgiIHJ5PSIxNCIgZmlsbD0iIzJiN2ZjNCIvPjwvc3ZnPg=="><link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.className=matchMedia('(hover:none) and (pointer:coarse)').matches?'wide':'wide desk keys';   // desk: a computer, with a mouse and keys</script>
 <style>
 :root{--h:338;--ink:#4b1231;--dim:#85445f;--lit:hsl(var(--h) 92% 74%);--glacier:hsl(calc(var(--h) - 6) 62% 42%);--edge:hsl(var(--h) 58% 84%);color-scheme:light;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
@@ -58,16 +58,9 @@ input[type=range]{width:100%;margin:0;accent-color:var(--glacier);height:24px;to
 .chk{display:flex;gap:9px;align-items:center;font-size:clamp(14px,1.6cqw,17px)}
 .chk input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--glacier)}
 /* talking to Mew: the pads make room for words */
-/* Listen mode */
-#listenbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
-#listenbtn[aria-pressed=true]{background:var(--glacier);color:#fff}
-.listen{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:clamp(8px,1.6cqh,18px)}
-.listening .listen{display:flex}.listening .pads{display:none}.listening .sets{display:none}
-.listen-vis{flex:1 1 0;min-height:0;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:clamp(7px,1.4cqw,16px)}
-.mic-pad{--glow:0;border-radius:14px;background:hsl(var(--h) calc(60% + 32%*var(--glow)) calc(90% - 40%*var(--glow)));box-shadow:0 0 calc(20px*var(--glow)) hsl(var(--h) 90% 70%/.5);transition:background .08s;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(10px,1.6cqw,16px);color:hsl(var(--h) 60% calc(70% - 40%*var(--glow)));overflow:hidden;position:relative}
-.mic-pad::before{content:"";position:absolute;inset:0;background:#fff;opacity:calc(.42 - .3*var(--glow));clip-path:polygon(0 0,100% 0,62% 34%,28% 26%);pointer-events:none}
-.listen-status{text-align:center;font-weight:650;font-size:clamp(14px,1.8cqw,18px);padding:6px 0;color:var(--glacier)}
-#talkbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
+/* the two other screens */
+.modes{display:flex;gap:8px}.listen{display:none}
+#talkbtn,#listenbtn{font-weight:700;font-size:clamp(14px,1.8cqw,19px);padding:clamp(9px,1.7cqh,14px) 18px;border-radius:12px;background:#ffffffb8;box-shadow:inset 0 0 0 2px var(--edge);white-space:nowrap}
 #talkbtn[aria-pressed=true]{background:var(--glacier);color:#fff}
 .talk{display:none;flex:5 1 0;min-height:0;flex-direction:column;gap:clamp(8px,1.6cqh,18px)}
 .talking .talk{display:flex}.talking .pads{display:none}
@@ -139,17 +132,9 @@ i{font-style:normal}.short{display:none}
 .wide #bpm{flex:1 1 0;min-width:0;pointer-events:none;accent-color:hsl(var(--h) 95% 74%)}
 .wide .chk{top:calc(58px + var(--U));gap:10px}.wide .chk input{accent-color:hsl(var(--h) 85% 62%)}
 /* talking to Mew: Mew alone in the middle, words where the pads were */
-.wide #talkbtn{position:absolute;left:calc(12px + var(--L));top:calc(62px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
-/* listen mode: Mew dances behind transparent mic pads */
-.wide #listenbtn{position:absolute;left:calc(12px + var(--L));top:calc(112px + var(--U));height:44px;padding:0 16px;font-size:15px;pointer-events:auto;z-index:4;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
-.wide #play[aria-pressed=true]~#listenbtn{display:none}
-.wide.listening #play,.wide.listening #now,.wide.listening #speed,.wide.listening .chk{display:none}
-.wide.listening .listen{display:contents}.wide.listening .pads{display:none}
-.wide.listening .listen-vis{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(62cqh,264px);grid-template:repeat(4,minmax(0,1fr))/repeat(4,clamp(57px,7.3cqw,76px)) minmax(0,1fr) repeat(4,clamp(57px,7.3cqw,76px));gap:5px}
-.wide.listening .mic-pad{pointer-events:auto;padding:5px 2px 5px 5px;text-align:left;font-size:12px;color:#fff;text-shadow:0 1px 3px #1a0714,0 0 1px #1a0714;background:linear-gradient(hsl(var(--h) 95% calc(50% + 28%*var(--glow))/.12),hsl(var(--h) 95% calc(42% + 28%*var(--glow))/.2)),#1b0a1852;box-shadow:inset 0 0 0 1.5px hsl(var(--h) 100% calc(70% + 20%*var(--glow))/.5),0 0 calc(12px*var(--glow)) hsl(var(--h) 90% 70%/.4)}
-.wide.listening .listen-status{position:absolute;left:50%;top:calc(8px + var(--U));transform:translateX(-50%);color:#fff1f7;font-size:15px;text-shadow:0 1px 3px #1a0714;pointer-events:none;white-space:nowrap}
-.wide.listening #cap{max-width:calc(50% - 142px - var(--L))}
-.wide #play[aria-pressed=true]~#talkbtn{display:none}
+.wide .modes{position:absolute;left:calc(12px + var(--L));top:calc(62px + var(--U))}
+.wide #talkbtn,.wide #listenbtn{height:44px;padding:0 16px;font-size:15px;pointer-events:auto;color:#fff1f7;background:#22101c9e;box-shadow:inset 0 0 0 1.5px #ffffff5c}
+.wide #play[aria-pressed=true]~.modes{display:none}
 .wide.talking #play,.wide.talking #now,.wide.talking #speed,.wide.talking .chk{display:none}
 .wide.talking .talk{display:contents}.wide.talking .pads{display:none}.wide.talking #cap{max-width:calc(50% - 142px - var(--L))}
 .wide #askbox{position:absolute;left:50%;top:calc(8px + var(--U));width:244px;height:44px;margin-left:-122px;pointer-events:auto}
@@ -166,7 +151,7 @@ i{font-style:normal}.short{display:none}
  .wide:not(.desk) body{inset:auto;left:0;top:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 }
 /* while typing or dictating with the phone upright, the box lines up with the phone's own keyboard, near the top */
-@media (orientation:portrait){.wide:not(.desk) .asking #askbox{left:calc(var(--L) + 10px);top:calc(100% - 12px);width:calc(100vw - 24px);margin:0;transform-origin:0 0;transform:rotate(-90deg)}.wide:not(.desk) .asking .word,.wide:not(.desk) .asking #talkbtn,.wide:not(.desk) .asking #cap{visibility:hidden}}
+@media (orientation:portrait){.wide:not(.desk) .asking #askbox{left:calc(var(--L) + 10px);top:calc(100% - 12px);width:calc(100vw - 24px);margin:0;transform-origin:0 0;transform:rotate(-90deg)}.wide:not(.desk) .asking .word,.wide:not(.desk) .asking .modes,.wide:not(.desk) .asking #cap{visibility:hidden}}
 @media (orientation:portrait) and (display-mode:standalone){.wide:not(.desk) body{width:100vh;height:100vw}}
 /* ---------- a computer: the same view, with everything grown to suit the window (--u is one phone dot) ---------- */
 .desk{--u:clamp(1px,min(100vw/1150,100vh/640),2px);--m:calc(12*var(--u))}
@@ -184,7 +169,7 @@ i{font-style:normal}.short{display:none}
 .desk #now{top:var(--m);height:calc(40*var(--u));border-radius:calc(12*var(--u))}
 .desk #setname{width:calc(130*var(--u));font-size:calc(15*var(--u))}.desk #now button{width:calc(40*var(--u));height:calc(40*var(--u));font-size:calc(24*var(--u))}
 .desk #cap{left:var(--m);top:var(--m);max-width:calc(50% - 130*var(--u));padding:calc(6*var(--u)) calc(12*var(--u));border-radius:calc(9*var(--u));font-size:calc(14*var(--u))}
-.desk #talkbtn{left:var(--m);top:calc(60*var(--u));height:calc(40*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));font-size:calc(14.5*var(--u))}
+.desk .modes{left:var(--m);top:calc(60*var(--u));gap:calc(8*var(--u))}.desk #talkbtn,.desk #listenbtn{height:calc(40*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));font-size:calc(14.5*var(--u))}
 .desk #speed,.desk #volbox,.desk .chk{right:var(--m);width:min(232*var(--u),50% - 124*var(--u));height:calc(38*var(--u));padding:0 calc(12*var(--u));border-radius:calc(12*var(--u));font-size:calc(13.5*var(--u))}
 .wide.desk #volbox{position:absolute;display:flex;align-items:center;gap:calc(10*var(--u));top:calc(56*var(--u));pointer-events:auto;background:#22101c9e;color:#fff1f7;font-weight:650;box-shadow:inset 0 0 0 1.5px #ffffff5c}
 .desk #speed{top:var(--m);gap:calc(10*var(--u));touch-action:auto}.desk .chk{top:calc(100*var(--u));gap:calc(9*var(--u));cursor:pointer}
@@ -192,14 +177,36 @@ i{font-style:normal}.short{display:none}
 .desk #bpm,.desk #vol{flex:1 1 0;min-width:0;height:calc(24*var(--u));pointer-events:auto;cursor:pointer;accent-color:hsl(var(--h) 95% 74%)}
 .desk .chk input{width:calc(18*var(--u));height:calc(18*var(--u))}
 .wide.desk.talking #volbox{display:none}.wide.desk.talking #cap{max-width:calc(50% - 200*var(--u))}
-.desk #listenbtn{left:var(--m);top:calc(108*var(--u));height:calc(40*var(--u));padding:0 calc(16*var(--u));border-radius:calc(12*var(--u));font-size:calc(14.5*var(--u))}
-.wide.desk.listening #volbox{display:none}.wide.desk.listening #cap{max-width:calc(50% - 200*var(--u))}
-.wide.desk.listening .listen-vis{left:var(--m);right:var(--m);bottom:var(--m);height:min(56cqh,264*var(--u));gap:calc(6*var(--u));grid-template-columns:repeat(4,calc(74*var(--u))) minmax(0,1fr) repeat(4,calc(74*var(--u)))}
-.wide.desk.listening .mic-pad{padding:calc(6*var(--u)) calc(4*var(--u)) calc(6*var(--u)) calc(7*var(--u));border-radius:calc(11*var(--u));font-size:calc(13*var(--u))}
-.desk .mic-pad:hover{box-shadow:inset 0 0 0 calc(1.5*var(--u)) #ffffffd9}
 .desk #askbox{top:var(--m);width:calc(364*var(--u));margin-left:calc(-182*var(--u));height:calc(42*var(--u))}
 .desk #ask{height:100%;padding:0 calc(14*var(--u));font-size:calc(14*var(--u));border-radius:calc(12*var(--u))}
 .desk #gone{font-size:calc(14*var(--u))}.desk #gone b{font-size:calc(20*var(--u))}
+/* ---------- listening: the music player from the bottom left, the four lights bottom right, Mew in between ---------- */
+.wide{--k:1px}.desk{--k:var(--u)}
+.wide.listening .listen{display:block;position:absolute;inset:0;--go:#1fd662;--glass:#22101ca8;--rim:inset 0 0 0 1.5px #ffffff4d;color:#fff1f7;font-size:calc(14*var(--k))}
+.wide.listening .pads,.wide.listening #play,.wide.listening .modes,.wide.listening #speed,.wide.listening .chk,.wide.listening #volbox,.wide.listening #now,.wide.listening #cap{display:none}
+.listen svg{display:block;width:calc(20*var(--k));height:calc(20*var(--k));flex:none}
+.listen .title{position:absolute;left:0;right:0;top:calc(14px + var(--U));text-align:center;font-weight:600;font-size:calc(15*var(--k));text-shadow:0 1px 4px #1a0714}
+.player,.side{position:absolute;bottom:calc(12px + var(--D)*.7);width:min(calc(292*var(--k)),41cqw)}.player{left:calc(12px + var(--L))}.side{right:calc(12px + var(--R))}
+.bars{display:flex;justify-content:center;align-items:flex-end;gap:calc(5*var(--k));height:calc(40*var(--k));margin-bottom:calc(9*var(--k))}
+.bars i{width:calc(6*var(--k));height:100%;border-radius:calc(3*var(--k));background:var(--go);transform:scaleY(.1);transform-origin:50% 100%}.bars i:nth-child(even){background:hsl(var(--h) 95% 78%)}
+.card{padding:calc(11*var(--k)) calc(12*var(--k)) calc(6*var(--k));border-radius:calc(15*var(--k));background:var(--glass);box-shadow:var(--rim);pointer-events:auto}
+.track{display:flex;align-items:center;gap:calc(11*var(--k))}
+.art{flex:none;width:calc(46*var(--k));height:calc(46*var(--k));border-radius:calc(9*var(--k));background:#6a2a63 center/cover;transform:scale(calc(1 + .09*var(--thump,0)))}
+.what{flex:1 1 0;min-width:0;line-height:1.25}.what b{display:block;font-size:calc(15.5*var(--k));font-weight:650}.what span{color:#efc6d8;font-size:calc(13.5*var(--k));font-variant-numeric:tabular-nums}.what a{color:#fff}
+.ear{flex:none;display:grid;place-items:center;width:calc(28*var(--k));height:calc(28*var(--k));border-radius:50%;background:var(--go);color:#12241a}.ear svg{width:calc(17*var(--k));height:calc(17*var(--k))}
+.level{height:calc(4*var(--k));margin-top:calc(11*var(--k));border-radius:9px;background:#ffffff33;overflow:hidden}.level i{display:block;height:100%;border-radius:9px;background:var(--go);transform:translateX(-100%)}
+.ends{display:flex;justify-content:space-between;margin-top:calc(3*var(--k));font-size:calc(12*var(--k));color:#efc6d8}
+.knobs{display:flex;align-items:center;justify-content:center;gap:calc(20*var(--k));margin-top:calc(-7*var(--k))}
+.knobs button{display:grid;justify-items:center;align-content:center;gap:calc(1*var(--k));min-width:calc(58*var(--k));height:calc(46*var(--k));border-radius:calc(10*var(--k));font-size:calc(12*var(--k));font-weight:600}
+.knobs button[aria-pressed=true]{color:var(--go)}
+.knobs #hear{min-width:0;width:calc(46*var(--k));border-radius:50%;background:#fff;color:#22101c}#hear svg{width:calc(26*var(--k));height:calc(26*var(--k));fill:currentColor}
+.pills{display:flex;gap:calc(6*var(--k));margin-bottom:calc(9*var(--k))}
+.pills button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:calc(5*var(--k));height:calc(44*var(--k));padding:0 calc(6*var(--k));border-radius:99px;font-size:calc(14*var(--k));font-weight:600;white-space:nowrap;background:var(--glass);box-shadow:var(--rim);pointer-events:auto}
+.pills .on{background:#0f4a28c7;box-shadow:inset 0 0 0 1.5px var(--go)}.pills .on svg{color:var(--go)}.pills svg{width:calc(17*var(--k));height:calc(17*var(--k))}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(6*var(--k))}
+.lamp{--hit:0;--c:var(--h);display:grid;place-content:center;justify-items:center;gap:calc(3*var(--k));height:calc(72*var(--k));border-radius:calc(12*var(--k));pointer-events:auto;touch-action:none;color:#fff;text-shadow:0 1px 3px #1a0714;background:linear-gradient(hsl(var(--c) 85% 62%/calc(.16 + .66*var(--hit))),hsl(var(--c) 85% 50%/calc(.2 + .62*var(--hit)))),#1b0a1880;box-shadow:inset 0 0 0 1.5px hsl(var(--c) 95% 84%/calc(.5 + .5*var(--hit))),0 0 calc(22*var(--k)*var(--hit)) hsl(var(--c) 95% 66%/.75)}
+.lamp:nth-child(1),.lamp:nth-child(4){--c:141}.lamp kbd{font:700 calc(16*var(--k))/1 system-ui,sans-serif}.lamp b{font-size:calc(13*var(--k));font-weight:650}
+.desk .player,.desk .side{bottom:var(--m)}.desk .player{left:var(--m)}.desk .side{right:var(--m)}.desk .listen button:hover{filter:brightness(1.18)}
 #old{position:fixed;inset:0;overflow:auto;background:#fff0f6;color:#4b1231;font:19px/1.5 -apple-system,system-ui,sans-serif;padding:9vh 24px;z-index:9;-webkit-user-select:text;user-select:text}
 #old div{max-width:620px;margin:0 auto}#old h1{font-size:30px;line-height:1.2;margin:0 0 16px}#old ol{padding-left:26px}#old li{margin:12px 0}#old a{color:#a3195f;font-weight:600}
 /* Build: one button, two endings that take turns. The second line says which is next, gold for Hyper Beam */
@@ -219,13 +226,23 @@ i{font-style:normal}.short{display:none}
  <div class="words" id="words" role="group" aria-label="Things Mew can do"></div>
 </div>
 <div class="listen" id="listen">
- <div class="listen-vis" id="micpads"></div>
- <div class="listen-status" id="micstatus">Tap Listen to start</div>
+ <b class="title">Mew'd board</b>
+ <div class="player">
+  <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="card">
+   <div class="track"><div class="art" id="art"></div><div class="what" role="status"><b id="song">Listening</b><span id="info"></span></div><div class="ear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div></div>
+   <div class="level" aria-hidden="true"><i id="level"></i></div><div class="ends" aria-hidden="true"><span>Quiet</span><span>Loud</span></div>
+   <div class="knobs"><button id="slower" aria-pressed="false" aria-label="Dance at half speed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg><span>Slower</span></button><button id="hear" aria-label="Stop listening"></button><button id="faster" aria-pressed="false" aria-label="Dance at double speed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6l7 6-7 6zM4 6l7 6-7 6z"/></svg><span>Faster</span></button></div>
+  </div>
+ </div>
+ <div class="side">
+  <div class="pills"><button id="pillear" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Listen</button><button id="pillpad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="18" r="2.6"/><circle cx="17.4" cy="16" r="2.6"/><path d="M9.6 18V6.4L20 4.4V16"/></svg>Beat pad</button><button id="pilltalk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12.4h5"/></svg>Talk</button></div>
+  <div class="four" id="four"></div>
+ </div>
 </div>
 <div class="bar">
  <button id="play" aria-pressed="false">Play set</button>
- <button id="talkbtn" aria-pressed="false">Talk to Mew</button>
- <button id="listenbtn" aria-pressed="false">Listen</button>
+ <div class="modes"><button id="talkbtn" aria-pressed="false">Talk to Mew</button><button id="listenbtn">Listen</button></div>
 <label class="ctl" id="speed"><span>Speed <output id="bpmo"></output></span><input id="bpm" type="range" min="80" max="140"></label>
  <label class="ctl" id="volbox"><span>Volume <output id="volo"></output></span><input id="vol" type="range" min="0" max="100" value="80"></label>
  <label class="chk"><input id="snap" type="checkbox" checked><span class="long">Keep my hits on the beat</span><span class="short">Hits on beat</span></label>
@@ -1287,6 +1304,57 @@ const Talk=(E,chan,opt)=>{ let now=null, snore=0, turn=0; const T={open:false,st
   T.puzzled=()=>{ if(E.S.playing) return; hush(); now=null; chan.postMessage({k:'do',n:'what'}); opt.say('Mew doesn\'t know that one yet'); sound(t=>E.I.mew(t,'what')); };
   return T; };
 </script>
+<script>// Mew's hearing: finds the beat in whatever the microphone picks up, and tells which drums just sounded.
+// feed(db,loud,now) takes the strength of every pitch in decibels, many times a second. Nothing is recorded or kept beyond the last 8 seconds of beat strength.
+const Ear=(rate,size)=>{
+  const CELL=10, N=800, hz=rate/size, EDGE=[], last=size/2-1;
+  for(let f=45;f<13500;f*=1.28){ const a=Math.max(1,Math.round(f/hz)), b=Math.min(last,Math.max(a,Math.round(f*1.28/hz)-1)); if(!EDGE.length||a>EDGE[EDGE.length-1][1]) EDGE.push([a,b,f*1.13]); }
+  const B=EDGE.length, was=new Float32Array(B).fill(-200), lv=new Float32Array(B), pick=(a,b)=>EDGE.map((e,i)=>e[2]>=a&&e[2]<b?i:-1).filter(i=>i>=0);
+  const CLAP=pick(1100,10000), PART={low:pick(0,150),bass:pick(90,280),mid:pick(1400,5200),high:pick(7000,14000)}, ENV={all:new Float32Array(N),low:new Float32Array(N),LO:new Float32Array(N),MI:new Float32Array(N),HI:new Float32Array(N)}, RANGE={LO:pick(0,230),MI:pick(1400,5200),HI:pick(7000,14000)}, amp={LO:0,MI:0,HI:0};
+  const D={kick:{amp:'LO',gap:230,min:.55},clap:{amp:'CL',gap:230,min:.4},hat:{of:'high',gap:95,min:.13},bass:{of:'bass',gap:170,min:.15}}; for(const k in D) Object.assign(D[k],{mean:.1,at:-1e9,log:[]});
+  let cell=-1, seen=0, t0=0, prev=0, ref=-200, soft=-200, tried=0, P=0, next=0, n=0, rival=0, rivals=0, doubt=0, firm=0, most=0, sure=0, trust=0, quietAt=0, music=false, speed=1;
+  const S={bpm:0,sure:0,music:false,heard:false,loud:0,bars:new Float32Array(9)};
+  const at=(a,i)=>a[((i%N)+N)%N];
+  const mean=(a,from,to)=>{ let s=0; for(let i=from;i<=to;i++) s+=at(a,i); return s/Math.max(1,to-from+1); };
+
+  function tempo(now){ const len=Math.min(N,seen), a0=cell-len+1; if(len<260) return; const mA=mean(ENV.all,a0,cell)||1, mL=mean(ENV.low,a0,cell)||1, W3=[['LO',1],['MI',.45],['HI',.2]].map(([k,w])=>[ENV[k],w,mean(ENV[k],a0,cell)||1]);
+    const raw=new Float32Array(len), x=new Float32Array(len), y=new Float32Array(len); for(let i=0;i<len;i++){ const A=at(ENV.all,a0+i)/mA, L=at(ENV.low,a0+i)/mL*Math.min(1,mL/.04); raw[i]=A+.8*L; for(const [e,w,m] of W3) y[i]+=w*Math.min(6,at(e,a0+i)/m); }
+    let run=0; const W=40; for(let i=0;i<len;i++){ let s=0,c=0; for(let j=Math.max(0,i-W);j<=Math.min(len-1,i+W);j+=4){ s+=raw[j]; c++; } x[i]=Math.max(0,raw[i]-s/c); }
+    const sm=new Float32Array(len); for(let i=0;i<len;i++) sm[i]=(x[i]*2+(x[i-1]||0)+(x[i+1]||0))/4; let m=0; for(const v of sm) m+=v/len; for(let i=0;i<len;i++) sm[i]-=m;
+    let r0=1e-9; for(const v of sm) r0+=v*v/len; const top=Math.min(355,Math.floor(len*.72)), r=new Float32Array(top+2); for(let l=20;l<=top+1;l++){ let s=0; for(let i=l;i<len;i++) s+=sm[i]*sm[i-l]; r[l]=s/(len-l)/r0; }
+    const R=l=>{ const i=Math.floor(l); return i+1>top?0:r[i]+(r[i+1]-r[i])*(l-i); }; let best=0, bp=0, bc=0;
+    for(let b=68;b<=178;b+=.4){ const p=6000/b, four=4*p<=top, s=(R(p)+.8*R(2*p)+(four?.8*R(4*p):0)+.3*R(3*p))/(four?2.9:2.1), k=s*Math.exp(-.5*(Math.log2(b/122)/.62)**2); if(k>best){ best=k; bp=p; bc=s; } }
+    if(6000/bp>131&&2*bp<=top&&R(2*bp)>R(bp)*1.3) bp*=2;   // a slow song counted twice as fast
+    sure+=(bc-sure)*.45; S.sure=sure; if(!bp) return;
+    if(!P){ P=bp; next=0; } else if(Math.abs(bp/P-1)<.045){ P+=(bp-P)*.3; rivals=0; } else { if(Math.abs(bp/rival-1)<.04) rivals++; else { rival=bp; rivals=1; } if(rivals>=4&&bc>.12){ P=bp; next=0; rivals=0; } }
+    // where the beat falls: the spot that lines up with the most kicks and claps lately
+    const q=P, back=len-4, F=Math.ceil(q); let hi=-1, ph=0; const fold=new Float32Array(F); for(let f=0;f<F;f++){ let s=0,w=0; for(let k=0;f+k*q<back;k++){ const i=len-1-f-k*q, j=Math.floor(i), u=i-j, v=(y[j]||0)*(1-u)+(y[j+1]||0)*u+.6*((y[j-1]||0)+(y[j+2]||0)), g=Math.pow(.95,k); s+=v*g; w+=g; } fold[f]=s/w; if(fold[f]>hi){ hi=fold[f]; ph=f; } }
+    const a=fold[(ph-1+F)%F], c=fold[(ph+1)%F], bend=a-2*hi+c, fine=bend<0?.5*(a-c)/bend:0, hit=t0+(cell-ph-fine)*CELL, ms=P*CELL; let aim=hit; while(aim<now) aim+=ms;
+    if(!next){ next=aim; doubt=firm=0; return; } let e=aim-next; e-=ms*Math.round(e/ms); if(Math.abs(e)<ms*.17){ next+=e*.4; doubt*=.5; firm=Math.min(60,firm+1); return; }
+    // it lines up better somewhere else: move only when that keeps being true, or Mew would hop between the beat and the gap after it
+    let f0=Math.round((now-next)/CELL)%F; if(f0<0) f0+=F; let here=0; for(let d=-3;d<=3;d++) here=Math.max(here,fold[(f0+d+F)%F]); const thump=mean(ENV.LO,cell-250,cell); most=Math.max(most*.99,thump); if(thump<most*.55) return;   // the kick dropped out for a moment: keep counting
+    doubt+=Math.min(.5,hi/Math.max(1e-6,here)-1); if(doubt>.35+firm*.12){ next+=e; doubt=0; firm=0; } }
+
+  return { S, set speed(v){ speed=v; }, get speed(){ return speed; },
+    feed(db,loud,now){ if(cell<0){ t0=now; cell=0; prev=now-16; } let top=-200; const hits=[];
+      for(let i=0;i<B;i++){ const [a,b]=EDGE[i]; let e=0; for(let k=a;k<=b;k++) e+=Math.pow(10,Math.max(-160,db[k])/10); lv[i]=10*Math.log10(e+1e-16); if(lv[i]>top) top=lv[i]; }
+      const dt=Math.max(4,Math.min(120,now-prev)); prev=now; ref=Math.max(top,ref-dt*.006); soft+=(loud-soft)*(1-Math.exp(-dt/(loud>soft?120:380))); const floor=ref-46, up=new Float32Array(B); let all=0;
+      for(let i=0;i<B;i++){ const v=Math.max(floor,lv[i]); up[i]=was[i]<-190?0:Math.min(20,Math.max(0,v-was[i])); was[i]=v; all+=up[i]; } const per=16/dt/10, of={}, jump={}; for(const k in RANGE){ let e=0; for(const i of RANGE[k]) e+=Math.pow(10,lv[i]/10); e=Math.sqrt(e); jump[k]=Math.max(0,e-amp[k])*per; amp[k]=e; }
+      { const c=CLAP.map(i=>up[i]).sort((a,b)=>a-b); jump.CL=c[Math.floor(c.length*.1)]*per; }   // a clap is noise: every pitch in its range jumps together, a chord's do not
+      all=all/B*per; for(const k in PART) of[k]=PART[k].reduce((s,i)=>s+up[i],0)/Math.max(1,PART[k].length)*per;
+      const to=Math.floor((now-t0)/CELL); for(let i=Math.max(cell+1,to-N+1);i<=to;i++){ const j=i%N; ENV.all[j]=all; ENV.low[j]=of.low; for(const k in RANGE) ENV[k][j]=jump[k]; seen++; } cell=Math.max(cell,to);
+      const big={}; for(const k in D){ const d=D[k]; if(!d.amp) continue; const v=jump[d.amp]+(d.last||0); d.last=jump[d.amp]; d.top=Math.max((d.top||1e-9)*Math.exp(-dt/9000),v); big[k]=v/d.top; }   // a real thump is close to the strongest one lately
+      const heard=soft>-68; if(heard) quietAt=now; S.heard=heard; S.loud=Math.max(0,Math.min(1,(soft+68)/50));
+      for(const k in D){ const d=D[k], v=d.amp?big[k]:of[d.of]; if(heard&&v>d.min&&(d.amp||v>d.mean*2.1)&&now-d.at>d.gap){ d.at=now; d.log.push(now); hits.push({kind:k,v:Math.min(1,.6+v*.3)}); } d.mean+=(v-d.mean)*(1-Math.exp(-dt/900)); while(d.log.length&&now-d.log[0]>4000) d.log.shift(); }
+      for(let i=0;i<9;i++){ let m=-200; for(let k=Math.floor(i*B/9);k<Math.floor((i+1)*B/9);k++) m=Math.max(m,lv[k]); const v=heard?Math.max(0,Math.min(1,(m-ref+36)/36)):0, b=S.bars[i]; S.bars[i]=v>b?b+(v-b)*.7:b+(v-b)*.18; }
+      if(now-tried>400){ tried=now; if(heard) tempo(now); else sure*=.7; trust=Math.max(0,Math.min(1,trust+(heard&&sure>.2?.34:heard&&sure>.13?0:-.12))); if(!music&&trust>=.66&&P) music=true; else if(music&&(trust<=0||now-quietAt>1600)){ music=false; trust=0; } if(now-quietAt>6000){ P=0; next=0; seen=0; sure=0; most=0; } }
+      S.music=music; S.bpm=P?6000/P*speed:0; return hits; },
+    // the beats due before a given moment, a little ahead of time so Mew lands on them
+    beats(until){ const out=[]; if(!P||!next) return out; const ms=P*CELL; while(next<until){ if(speed===2){ out.push({at:next-ms/2,n:n*2-1,ms:ms/2},{at:next,n:n*2,ms:ms/2}); } else if(speed===.5){ if(n%2===0) out.push({at:next,n:n/2,ms:ms*2}); } else out.push({at:next,n,ms}); next+=ms; n++; } return out; },
+    // how busy the music is, in the pads' own words, so Mew sways to a quiet song and goes all out to a big one
+    busy(){ const c=k=>D[k].log.length, on=['chords']; if(c('kick')>=4) on.push('kick','bass'); if(c('clap')>=3) on.push('claps'); if(c('hat')>=6) on.push('hats','perc'); return on; } }; };
+if(typeof module!=='undefined') module.exports=Ear;
+</script>
 <script>
 const BUS=(()=>{ const a={onmessage:null}, b={onmessage:null}, wire=(from,to)=>{ from.postMessage=m=>Promise.resolve().then(()=>to.onmessage&&to.onmessage({data:m})); }; wire(a,b); wire(b,a); return {a,b}; })();   // how the pads and Mew talk
 </script>
@@ -1427,7 +1495,7 @@ function blow(p,v,life,r,o={}){ const b=BB[bbi=(bbi+1)%BB.length]; b.p=p; b.v=v;
 let me={p:add(HOME,[0,6.6,0]),tip:[0,0,0],hand:[[0,0,0],[0,0,0]]};
 function hit(m){ env[m.kind]={at:m.at,v:m.v}; lastHit=m.at; const c=me.p;
   switch(m.kind){
-    case 'beat': beat.at=m.at; beat.n=m.x; beat.ms=60000/st.bpm; break;
+    case 'beat': beat.at=m.at; beat.n=m.x; beat.ms=m.ms||60000/st.bpm; break;
     case 'kick': rings.push({at:m.at,v:m.v,h:hue,s:1}); break;
     case 'clap': me.hand.forEach((h,j)=>{ const o=unit(sub(h,add(c,[0,.8,0]))); for(let i=0;i<4;i++) bit(add(h,mul(o,.9)),add(mul(o,6),[R(4),R(4)+2,R(4)]),480,.42,hue+R(30),{d:3}); }); break;
     case 'snare': for(let i=0;i<8;i++) bit(near(9,.4),[R(2),9+Math.random()*7,R(2)],700,.5,hue+30,{g:-9}); break;
@@ -1654,7 +1722,7 @@ let listening=false;
 let stageSeen=0, sayTimer, played=false, ending=0, rising=false, wet=false;   // Build ends in Psychic (0) or Bubble Beam (2), taking turns. Hyper Beam (1) is only in Talk to Mew; the Psychic pad takes turns with Bubble
 const ENDS=['Psychic','Hyper Beam','Bubble Beam'], SHORT=['Psychic','<i class="hy">Hyper </i>Beam','Bubble<i class="by"> Beam</i>'];
 const say=(m,keep)=>{ tell(m); clearTimeout(sayTimer); if(!keep) sayTimer=setTimeout(()=>tell(line()),2600); };
-const line=()=>E.S.playing?(E.S.auto?'Playing the full '+E.SETS[E.S.set].name+' set':E.S.dropBar>=0?'Building up… '+ENDS[E.S.ending]+' is coming':'You\'re in control'):talking?M.status():listening?'Mew is listening to your music':document.documentElement.classList.contains('keys')?'Press Space to play, or any letter':'Press Play set, or tap the pads';
+const line=()=>E.S.playing?(E.S.auto?'Playing the full '+E.SETS[E.S.set].name+' set':E.S.dropBar>=0?'Building up… '+ENDS[E.S.ending]+' is coming':'You\'re in control'):talking?M.status():listening?'Mew is listening':document.documentElement.classList.contains('keys')?'Press Space to play, or any letter':'Press Play set, or tap the pads';
 
 // ---------- talking to Mew ----------
 let talking=false, askTimer=0, ranAt=0; const page0=document.documentElement;
@@ -1675,7 +1743,7 @@ const said=text=>{ if(!text||text.length>200) return; if(E.S.playing){ if(heard(
 addEventListener('paste',e=>{ if(e.target===$('#ask')) return; e.preventDefault(); said(e.clipboardData.getData('text')); });
 $('#gone').onclick=()=>{ page0.classList.remove('gone'); M.run('wake'); mark(null); };
 addEventListener('keydown',e=>{ if(e.ctrlKey||e.altKey||e.metaKey||page0.classList.contains('gone')) return; const a=$('#ask'), free=e.target===document.body||e.target===page0;
-  if(!talking){ if(e.code==='Enter'&&!e.repeat&&free&&!E.S.playing){ setTalk(true); e.preventDefault(); } return; }
+  if(!talking){ if(!listening&&e.code==='Enter'&&!e.repeat&&free&&!E.S.playing){ setTalk(true); e.preventDefault(); } return; }
   if(e.target===a){ if(e.code==='Escape'){ a.value=''; clearTimeout(askTimer); a.blur(); } return; }   // typing: letters are letters
   if(e.code==='Escape') return setTalk(false); if(e.code==='Enter'&&free){ if(!e.repeat) a.focus(); e.preventDefault(); return; }
   if(wordKey(e.code,e.repeat)){ e.preventDefault(); e.stopImmediatePropagation(); } });
@@ -1704,8 +1772,8 @@ addEventListener('keydown',e=>{ if(e.ctrlKey||e.altKey||e.metaKey) return; if(e.
 addEventListener('keyup',e=>{ if(key(e.code,false)) e.preventDefault(); });
 addEventListener('blur',()=>PADS.forEach(release));
 
-const state=()=>({k:'state',playing:E.S.playing,auto:E.S.auto,set:E.S.set,name:E.SETS[E.S.set].name,hue:E.SETS[E.S.set].hue,bpm:E.S.bpm,soft:!!E.SETS[E.S.set].soft,on:E.LOOPS.filter(k=>E.S.on[k])});
-function refresh(){ if(E.S.playing&&!played){ M.still(); setTalk(false); } played=E.S.playing; const S=E.S, s=E.SETS[S.set]; document.documentElement.style.setProperty('--h',ICE[S.set]); document.documentElement.style.setProperty('--lift',s.soft?'5%':'0%'); [...$('#sets').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.set));
+const state=()=>listening?{k:'state',playing:!!heard1,auto:false,set:E.S.set,name:'Listen',hue:E.SETS[E.S.set].hue,bpm:heard1?heard1.bpm:E.S.bpm,soft:false,on:heard1?heard1.on:[]}:({k:'state',playing:E.S.playing,auto:E.S.auto,set:E.S.set,name:E.SETS[E.S.set].name,hue:E.SETS[E.S.set].hue,bpm:E.S.bpm,soft:!!E.SETS[E.S.set].soft,on:E.LOOPS.filter(k=>E.S.on[k])});
+function refresh(){ if(E.S.playing&&!played){ M.still(); setTalk(false); setListen(false); } played=E.S.playing; const S=E.S, s=E.SETS[S.set]; document.documentElement.style.setProperty('--h',ICE[S.set]); document.documentElement.style.setProperty('--lift',s.soft?'5%':'0%'); [...$('#sets').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.set));
   PADS.forEach(p=>{ if(p.loop){ p.el.style.setProperty('--on',S.on[p.id]?1:0); p.el.setAttribute('aria-pressed',S.on[p.id]); } if(p.build){ p.el.style.setProperty('--on',S.dropBar>=0?1:0); if(S.dropBar>=0) rising=true; else if(rising){ rising=false; if(S.playing){ ending=ending?0:2; kind(p); } } } });
   $('#play').textContent=S.playing?'Stop':'Play set'; $('#play').setAttribute('aria-pressed',S.playing); $('#bpm').value=S.bpm; $('#bpmo').textContent=S.bpm; $('#big').textContent=S.bpm+' BPM'; tell(line()); chan.postMessage(state()); }
 E.onChange(refresh);
@@ -1716,7 +1784,7 @@ E.onHit((kind,t,v,x,src)=>{ const at=E.epoch(t); chan.postMessage({k:'hit',kind,
 chan.onmessage=({data:m})=>{ if(m.k==='hello'){ stageSeen=Date.now(); chan.postMessage(state()); } if(m.k==='here') stageSeen=Date.now(); if(m.k==='said') said(m.text); if(m.k==='key'&&talking){ if(m.down) wordKey(m.code); return; } if(m.k==='key'){ if(m.down&&(!E.ac||E.ac.state!=='running')){ say('Click here once to turn the sound on',1); return; } key(m.code,m.down); } };
 setInterval(()=>chan.postMessage({k:'ping'}),1000);
 const unlock=()=>{ if(E.ac&&E.ac.state!=='running') E.ac.resume().catch(()=>{}); }; ['touchend','pointerup','click','keydown'].forEach(n=>addEventListener(n,unlock,{capture:true,passive:true})); document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&E.S.playing) unlock(); });
-let lock=null; const awake=async()=>{ try{ if(E.S.playing&&!lock&&!document.hidden){ lock=await navigator.wakeLock.request('screen'); lock.onrelease=()=>lock=null; } else if(!E.S.playing&&lock){ await lock.release(); lock=null; } }catch{} }; if(navigator.wakeLock){ E.onChange(awake); document.addEventListener('visibilitychange',awake); }
+let lock=null; const awake=async()=>{ try{ const busy=E.S.playing||listening; if(busy&&!lock&&!document.hidden){ lock=await navigator.wakeLock.request('screen'); lock.onrelease=()=>lock=null; } else if(!busy&&lock){ await lock.release(); lock=null; } }catch{} }; if(navigator.wakeLock){ E.onChange(awake); document.addEventListener('visibilitychange',awake); }
 
 const cv=$('#scope'), c=cv.getContext('2d'), bins=new Uint8Array(256); let step=-1;
 function draw(){ requestAnimationFrame(draw); const now=performance.timeOrigin+performance.now();
@@ -1729,33 +1797,42 @@ function draw(){ requestAnimationFrame(draw); const now=performance.timeOrigin+p
 E.setSet(0); vol(); draw(); chan.postMessage({k:'ping'});
 const _i=E.init; addEventListener('pointerdown',()=>{ E.init(); vol(); },{once:true}); addEventListener('keydown',()=>{ E.init(); vol(); },{once:true});
 
-// ---------- Listen mode: mic-reactive pads ----------
-let micStream=null, micAnalyser=null, micData=null, micPads=[], micRaf=0;
-const MIC_BANDS=['Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top'];
-const MIC_RANGES=[[2,6],[6,10],[10,18],[18,30],[30,50],[50,80],[80,120],[120,170]];
-function buildMicPads(){ const g=$('#micpads'); g.innerHTML=''; micPads=[];
-  for(let i=0;i<32;i++){ const d=document.createElement('div'); d.className='mic-pad'; d.textContent=MIC_BANDS[i]; g.append(d); micPads.push(d); } }
-buildMicPads();
-async function startMic(){
-  try{ micStream=await navigator.mediaDevices.getUserMedia({audio:true}); const ac=new AudioContext(), src=ac.createMediaStreamSource(micStream);
-    micAnalyser=ac.createAnalyser(); micAnalyser.fftSize=512; micAnalyser.smoothingTimeConstant=.7; src.connect(micAnalyser);
-    micData=new Uint8Array(micAnalyser.frequencyBinCount); $('#micstatus').textContent='Listening to your music…'; micLoop();
-  } catch(e){ $('#micstatus').textContent='Mic access denied'; setListen(false); } }
-function stopMic(){ if(micStream){ micStream.getTracks().forEach(t=>t.stop()); micStream=null; } cancelAnimationFrame(micRaf); $('#micstatus').textContent='Tap Listen to start'; micPads.forEach(p=>p.style.setProperty('--glow','0')); }
-let micBeatCd=0;
-function micLoop(){ micRaf=requestAnimationFrame(micLoop); if(!micAnalyser||!micData) return; micAnalyser.getByteFrequencyData(micData);
-  let energy=0, kickE=0;
-  for(let i=0;i<32;i++){ const r=MIC_RANGES[i%8]; let sum=0,cnt=0; for(let b=r[0];b<r[1]&&b<micData.length;b++){ sum+=micData[b]; cnt++; } const v=cnt?sum/cnt/255:0;
-    micPads[i].style.setProperty('--glow',v.toFixed(3)); energy+=v; if(i%8===0) kickE+=v; }
-  const now=performance.now();
-  if(kickE>.6&&now-micBeatCd>200){ micBeatCd=now; chan.postMessage({k:'hit',kind:'beat',at:performance.timeOrigin+now,v:Math.min(kickE,1),x:0});
-    chan.postMessage({k:'hit',kind:'kick',at:performance.timeOrigin+now,v:Math.min(kickE,1)}); }
-  if(energy>4&&now-micBeatCd>100){ chan.postMessage({k:'hit',kind:'chord',at:performance.timeOrigin+now,v:Math.min(energy/16,1)}); } }
-function setListen(v){ if(listening===v) return; listening=v; if(v&&talking) setTalk(false); if(v&&E.S.playing) E.stop();
-  page0.classList.toggle('listening',v); $('#listenbtn').textContent=v?'Back to pads':'Listen'; $('#listenbtn').setAttribute('aria-pressed',v);
-  if(v){ startMic(); chan.postMessage(state()); } else { stopMic(); } say(v?'Mew is listening to your music':line()); }
-$('#listenbtn').onclick=()=>{ setListen(!listening); $('#listenbtn').blur(); };
-
+// ---------- Listen: Mew hears the music in the room and dances to it ----------
+// Everything happens on this device: the sound is measured as it arrives and never saved or sent.
+const LAG=40, ICON={stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>',go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>'};
+const FOUR=[['hKick','Kick','Q','KeyQ'],['hHat','Hats','W','KeyW'],['hBass','Bass','E','KeyE'],['hClap','Claps','R','KeyR']].map(([id,name,letter,code])=>{ const b=document.createElement('button'); b.className='lamp'; b.innerHTML=`<kbd>${letter}</kbd><b>${name}</b>`; $('#four').append(b); return {b,code,glow:0,p:PADS.find(p=>p.id===id)}; });
+const LAMP={kick:0,hat:1,bass:2,clap:3}, barEls=[...$('#bars').children]; let mic=null, micRun=0, heard1=null, told1='', wanted=false;
+const card=(song,info)=>{ if(told1===song+info) return; told1=song+info; $('#song').textContent=song; $('#info').innerHTML=info; };
+{ const l=document.querySelector('link[rel=icon]'); if(l) $('#art').style.backgroundImage=`url("${l.href}")`; }
+async function tap4(f){ f.glow=1; E.init(); if(E.ac.state!=='running') await (E.wake?E.wake():E.ac.resume()); f.p.play(E.when(false)); }
+FOUR.forEach(f=>f.b.addEventListener('pointerdown',e=>{ if(!e.button) tap4(f); }));
+function micButton(){ const on=!!wanted; $('#hear').innerHTML=on?ICON.stop:ICON.go; $('#hear').setAttribute('aria-label',on?'Stop listening':'Start listening'); }
+async function micOn(){ if(mic||micRun) return; const run=micRun=Date.now()+Math.random(); wanted=true; micButton();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ micRun=0; wanted=false; micButton(); return card('No microphone here','Open <a href="https://wolfwolfgramm.github.io/mewd-board/">the web version</a>'); }
+  card('Asking for the microphone','Tap Allow when it asks'); const ac=new AudioContext(); ac.resume().catch(()=>{});
+  try{ if(navigator.audioSession) navigator.audioSession.type='play-and-record';   // an iPhone refuses the microphone while the page is set to play only
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});   // those three would scrub the music out
+    if(run!==micRun){ stream.getTracks().forEach(t=>t.stop()); ac.close(); return; } if(ac.state!=='running') await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,800))]);
+    const an=ac.createAnalyser(); an.fftSize=2048; an.smoothingTimeConstant=0; const src=ac.createMediaStreamSource(stream); src.connect(an);
+    mic={stream,ac,an,src,db:new Float32Array(an.frequencyBinCount),wave:new Float32Array(an.fftSize),ear:Ear(ac.sampleRate,an.fftSize),said:''}; mic.ear.speed=pace; stream.getTracks()[0].onended=()=>{ if(mic&&mic.stream===stream){ micOff(); wanted=false; micButton(); card('The microphone stopped','Tap the button to listen again'); } }; micRun=0; E.tell(); hearing();
+  } catch(e){ ac.close(); if(run!==micRun) return; micRun=0; wanted=false; micButton(); if(navigator.audioSession) navigator.audioSession.type='playback'; const n=e&&e.name; card(n==='NotFoundError'?'No microphone found':n==='NotAllowedError'?'The microphone is blocked':'The microphone did not start',n==='NotFoundError'?'Plug one in, then tap the button':n==='NotAllowedError'?'Allow it for this page, then tap the button':'Tap the button to try again'); } }
+function micOff(){ micRun=0; if(mic){ mic.stream.getTracks().forEach(t=>{ t.onended=null; t.stop(); }); mic.ac.close(); mic=null; if(navigator.audioSession) navigator.audioSession.type='playback'; } heard1=null; barEls.forEach(b=>b.style.transform=''); $('#level').style.transform=''; FOUR.forEach(f=>{ f.glow=0; f.b.style.setProperty('--hit',0); }); E.tell(); }
+let pace=1; const setPace=v=>{ pace=v; if(mic) mic.ear.speed=v; $('#slower').setAttribute('aria-pressed',v===.5); $('#faster').setAttribute('aria-pressed',v===2); };
+function hearing(){ if(!mic) return; requestAnimationFrame(hearing); const m=mic, now=performance.now(), abs=performance.timeOrigin; m.an.getFloatFrequencyData(m.db); m.an.getFloatTimeDomainData(m.wave); let e=0; for(const v of m.wave) e+=v*v; const loud=10*Math.log10(e/m.wave.length+1e-12);
+  const hits=m.ear.feed(m.db,loud,now), S=m.ear.S, beats=m.ear.beats(now+LAG+50);
+  const on=S.music?m.ear.busy():[], key=S.music+'|'+Math.round(S.bpm)+'|'+on; if(key!==m.said){ m.said=key; heard1=S.music?{bpm:S.bpm,on}:null; chan.postMessage(state()); }
+  if(S.music) for(const b of beats) chan.postMessage({k:'hit',kind:'beat',at:abs+b.at-LAG,v:b.n%4?.7:1,x:b.n,ms:b.ms});
+  for(const h of hits){ FOUR[LAMP[h.kind]].glow=h.v; if(S.music) chan.postMessage({k:'hit',kind:h.kind,at:abs+now,v:h.v}); }
+  FOUR.forEach(f=>{ f.b.style.setProperty('--hit',f.glow.toFixed(3)); f.glow=f.glow<.02?0:f.glow*.88; }); barEls.forEach((b,i)=>b.style.transform=`scaleY(${(.1+.9*S.bars[i]).toFixed(3)})`); $('#level').style.transform=`translateX(${(S.loud*100-100).toFixed(1)}%)`; page0.style.setProperty('--thump',FOUR[0].glow.toFixed(3));
+  if(S.music) card('Mew hears your music',`Dancing at ${Math.round(S.bpm)} BPM`); else if(S.heard) card('Listening','Finding the beat'); else card('Listening','Play some music near Mew'); }
+function setListen(v){ if(listening===v) return; if(v){ if(talking) setTalk(false); if(E.S.playing) E.stop(); M.still(); PADS.forEach(release); } listening=v; page0.classList.toggle('listening',v); if(v) micOn(); else { wanted=false; micOff(); } say(line()); }
+$('#listenbtn').onclick=()=>{ setListen(true); $('#listenbtn').blur(); }; $('#pillpad').onclick=()=>setListen(false); $('#pilltalk').onclick=()=>setTalk(true);
+$('#hear').onclick=()=>{ if(wanted){ wanted=false; micOff(); micButton(); card('Not listening','Tap the button to start again'); } else micOn(); $('#hear').blur(); };
+$('#slower').onclick=()=>{ setPace(pace===.5?1:.5); $('#slower').blur(); }; $('#faster').onclick=()=>{ setPace(pace===2?1:2); $('#faster').blur(); };
+addEventListener('keydown',e=>{ if(!listening||e.repeat||e.ctrlKey||e.altKey||e.metaKey) return; const f=FOUR.find(f=>f.code===e.code); if(f) tap4(f); else if(e.code==='Space'&&e.target.tagName!=='BUTTON') $('#hear').click(); else if(e.code==='Escape') setListen(false); else return; e.preventDefault(); });
+// nobody listens in the background: the microphone goes off when the page is hidden, and back on when you return
+document.addEventListener('visibilitychange',()=>{ if(!listening||!wanted) return; if(document.hidden) micOff(); else micOn(); });
+micButton();
 
 // the box you talk through: the page must not stay pushed up after the phone's keyboard closes
 ['focus','blur'].forEach(n=>$('#ask').addEventListener(n,()=>{ document.body.classList.toggle('asking',n==='focus'); if(n==='blur') setTimeout(()=>scrollTo(0,0),60); }));
