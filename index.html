@@ -1650,6 +1650,7 @@ const LOOP=(id,name,sub)=>({id,name,sub,loop:true}), turn={tom:0,conga:0}, HIT=(
  {id:'sweep',name:'Thin out',sub:'hold down',show:1,hold:1},{id:'build',name:'Build & drop',short:'Build',sub:'<i class="next">Psychic</i>',show:1,build:1}, LOOP('flute','Flute','loop'),LOOP('wind','Wind','loop'), HIT('hHorn','Horns',t=>E.I.horn(t,chord().slice(1),.24,1.1)),HIT('hZap','Zap',t=>E.I.zap(t,1))];
 const KEYS=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma'];
 const ICE=[332,312,352,298,340,278,336,320,346,290,328,354,288,306,272,344,310,282,338,348,296,276,342,302,316,268,334,286,326,304,294,274,322,266,350,330,318,270,356,340,280,352,314,300,324,290,278,346,336,312,332,292,344,272,328,338];
+let listening=false;
 let stageSeen=0, sayTimer, played=false, ending=0, rising=false, wet=false;   // Build ends in Psychic (0) or Bubble Beam (2), taking turns. Hyper Beam (1) is only in Talk to Mew; the Psychic pad takes turns with Bubble
 const ENDS=['Psychic','Hyper Beam','Bubble Beam'], SHORT=['Psychic','<i class="hy">Hyper </i>Beam','Bubble<i class="by"> Beam</i>'];
 const say=(m,keep)=>{ tell(m); clearTimeout(sayTimer); if(!keep) sayTimer=setTimeout(()=>tell(line()),2600); };
@@ -1729,7 +1730,7 @@ E.setSet(0); vol(); draw(); chan.postMessage({k:'ping'});
 const _i=E.init; addEventListener('pointerdown',()=>{ E.init(); vol(); },{once:true}); addEventListener('keydown',()=>{ E.init(); vol(); },{once:true});
 
 // ---------- Listen mode: mic-reactive pads ----------
-let listening=false, micStream=null, micAnalyser=null, micData=null, micPads=[], micRaf=0;
+let micStream=null, micAnalyser=null, micData=null, micPads=[], micRaf=0;
 const MIC_BANDS=['Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top','Kick','Sub','Bass','Low','Mid','High','Air','Top'];
 const MIC_RANGES=[[2,6],[6,10],[10,18],[18,30],[30,50],[50,80],[80,120],[120,170]];
 function buildMicPads(){ const g=$('#micpads'); g.innerHTML=''; micPads=[];
