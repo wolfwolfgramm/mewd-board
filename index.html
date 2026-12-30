@@ -1312,7 +1312,7 @@ const WORDS=[   // the first list that fits wins when two start at the same word
  {id:'yes',name:'Say yes',re:/\b(say )?(yes|yeah|yep)\b|\bnod( your head)?\b/,voice:'yes',says:'Mew says yes'},
  {id:'here',re:/^\s*(mew|mu|mews|muse|new|mewtwo)\s*$/,does:'yes',voice:'yes',says:'Mew is listening'} ];
 // one word for each pad, on the same keys as the pads. Where it can, the letter is the word's own: S for sleep, J for jump
-const WORDKEYS=['psychic','wind','beam','stream','bubble','punch','flip','sing', 'bye','wake','laugh','spin','tumble','yes','upside','cry', 'sneeze','sleep','dead','fly','happy','hello','jump','purr', 'dizzy','yawn','stretch','vanish','pounce','wink','dance','look'];
+const WORDKEYS=['psychic','wind','beam','stream','bubble','punch','flip','sing', 'bye','wake','laugh','spin','tumble','yes','upside','cry', 'sneeze','sleep','dead','fly','happy','hello','jump','purr', 'dizzy','come','back','vanish','hiccup','moonwalk','dance','look'];
 // the last thing said counts, so "hey Mew, play dead" and "sleep, no, wake up" both work
 function heard(text){ const s=' '+String(text).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ')+' ', all=[]; WORDS.forEach((w,k)=>{ for(const m of s.matchAll(new RegExp(w.re.source,'g'))) if(m[0].trim()) all.push({w,k,a:m.index,z:m.index+m[0].length}); });
   let best=null, end=-1; for(const m of all.sort((x,y)=>x.a-y.a||x.k-y.k)) if(m.a>=end){ best=m.w; end=m.z; } return best; }
