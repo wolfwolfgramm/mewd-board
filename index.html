@@ -102,7 +102,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--glacier);height:24px;to
 .wide .seq-head button:active{transform:none;box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-head button[aria-pressed=true]{background:#22101ce4;box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-label{display:none}
-.wide .seq-grid{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(55cqh,220px);gap:2px;overflow:visible;padding:0}
+.wide .seq-grid{position:absolute;left:calc(12px + var(--L));right:calc(12px + var(--R));bottom:calc(10px + var(--D)*.7);height:min(55cqh,220px);gap:2px;overflow:auto;padding:0}
 .wide .seq-name{background:linear-gradient(hsl(var(--h) 95% 78%/.15),hsl(var(--h) 95% 70%/.22)),#1b0a1850;color:#fff;font-size:10px;border-radius:6px;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 90%/.4);pointer-events:auto;padding:0 3px}
 .wide .seq-name.active{background:hsl(calc(var(--h) - 6) 85% 52%/.72);box-shadow:inset 0 0 0 2px #fff}
 .wide .seq-cell{background:linear-gradient(hsl(var(--h) 95% 78%/.08),hsl(var(--h) 95% 70%/.12)),#1b0a1830;border-radius:3px;box-shadow:inset 0 0 0 1px hsl(var(--h) 100% 90%/.15);pointer-events:auto}
@@ -261,7 +261,7 @@ i{font-style:normal}.short{display:none}
  </div>
  <div class="seq-grid" id="seqgrid"></div>
  <div class="seq-foot">
-  <label class="seq-bars">Pattern: <select id="seqlen"><option value="1">1 bar</option><option value="2" selected>2 bars</option><option value="4">4 bars</option></select></label>
+  <label class="seq-bars">Pattern: <select id="seqlen"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option></select></label>
   <label class="seq-bars">Swing: <select id="seqswing"><option value="0">Off</option><option value="0.12" selected>Light</option><option value="0.24">Heavy</option></select></label>
  </div>
 </div>
@@ -1289,7 +1289,7 @@ const SEQ = (() => {
   ];
   const maxSteps = 64;
   let grid = TRACKS.map(() => new Uint8Array(maxSteps));
-  let bars = 2, steps = bars * 16;
+  let bars = document.documentElement.classList.contains('wide') ? 1 : 2, steps = bars * 16;
   let playing = false, step = 0, next = 0, swing = .12;
   let activeTrack = 0, curStep = -1;
 
@@ -1310,7 +1310,8 @@ const SEQ = (() => {
         g.appendChild(cell);
       }
     });
-    g.style.gridTemplateColumns = `clamp(70px,8vw,110px) repeat(${steps},minmax(0,1fr))`;
+    const wide = document.documentElement.classList.contains('wide');
+    g.style.gridTemplateColumns = `${wide?'48px':'clamp(70px,8vw,110px)'} repeat(${steps},minmax(0,1fr))`;
   }
 
   function highlight(s) {
@@ -1340,7 +1341,7 @@ const SEQ = (() => {
       });
       const epoch = E.epoch(t);
       setTimeout(() => highlight(step % steps), Math.max(0, epoch - performance.timeOrigin - performance.now()));
-      chan.postMessage({k:'hit',kind:'beat',at:epoch,v:step%4===0?1:.7,x:step});
+      if (step % 4 === 0) chan.postMessage({k:'hit',kind:'beat',at:epoch,v:step%16===0?.6:.35,x:step});
       next += st;
       step++;
       if (step >= steps) step = 0;
@@ -1372,6 +1373,7 @@ const SEQ = (() => {
   $('#seqlen').onchange = e => { bars = +e.target.value; steps = bars * 16; if (playing) { stop(); } buildUI(); };
   $('#seqswing').onchange = e => { swing = +e.target.value; };
 
+  $('#seqlen').value = bars;
   buildUI();
   return { stop, get playing() { return playing; }, buildUI };
 })();
