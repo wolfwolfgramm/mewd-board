@@ -2,7 +2,10 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mew'd board</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mew'd board"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0a0a16">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSIjZmZkOWU4Ii8+PHBhdGggZD0iTTY0IDUyYzE0IDIgMjYgOSAzNCAxOCAxOS02IDQxLTYgNjAgMCA4LTkgMjAtMTYgMzQtMTggNiAxOCA1IDM2LTIgNTEgNyAxMSAxMCAyMyAxMCAzNSAwIDQxLTMzIDY2LTcyIDY2cy03Mi0yNS03Mi02NmMwLTEyIDMtMjQgMTAtMzUtNy0xNS04LTMzLTItNTF6IiBmaWxsPSIjZWM2ZmE1Ii8+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTM2IiByeD0iMTMiIHJ5PSIyMCIgZmlsbD0iI2ZmZiIvPjxlbGxpcHNlIGN4PSIxNjAiIGN5PSIxMzYiIHJ4PSIxMyIgcnk9IjIwIiBmaWxsPSIjZmZmIi8+PGVsbGlwc2UgY3g9Ijk4IiBjeT0iMTM5IiByeD0iOCIgcnk9IjE0IiBmaWxsPSIjMmI3ZmM0Ii8+PGVsbGlwc2UgY3g9IjE1OCIgY3k9IjEzOSIgcng9IjgiIHJ5PSIxNCIgZmlsbD0iIzJiN2ZjNCIvPjwvc3ZnPg=="><link rel="apple-touch-icon" href="icon.png">
-<script>document.documentElement.className=matchMedia('(hover:none) and (pointer:coarse)').matches?'wide':'wide desk keys';   // desk: a computer, with a mouse and keys</script>
+<script>document.documentElement.className=matchMedia('(hover:none) and (pointer:coarse)').matches?'wide':'wide desk keys';   // desk: a computer, with a mouse and keys
+(()=>{ const h=document.documentElement, fit=()=>{ const gap=Math.max(screen.width,screen.height)-innerHeight;
+  if(navigator.standalone!==true||innerWidth>innerHeight) h.classList.remove('gap'); else if(gap<=100){ h.style.setProperty('--gap',gap+'px'); h.classList.toggle('gap',gap>0); } };   // more than 100 is the keyboard
+  fit(); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,400)); })();</script>
 <style>
 :root{--h:338;--ink:#4b1231;--dim:#85445f;--lit:hsl(var(--h) 92% 74%);--glacier:hsl(calc(var(--h) - 6) 62% 42%);--edge:hsl(var(--h) 58% 84%);color-scheme:light;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -153,6 +156,8 @@ i{font-style:normal}.short{display:none}
 /* while typing or dictating with the phone upright, the box lines up with the phone's own keyboard, near the top */
 @media (orientation:portrait){.wide:not(.desk) .asking #askbox{left:calc(var(--L) + 10px);top:calc(100% - 12px);width:calc(100vw - 24px);margin:0;transform-origin:0 0;transform:rotate(-90deg)}.wide:not(.desk) .asking .word,.wide:not(.desk) .asking .modes,.wide:not(.desk) .asking #cap{visibility:hidden}}
 @media (orientation:portrait) and (display-mode:standalone){.wide:not(.desk) body{width:100vh;height:100vw}}
+/* the strip an iPhone leaves at the end of a Home Screen app: the picture covers it, the controls stop before it (.gap and --gap come from make.py) */
+@media (orientation:portrait){html.gap{background:#2b242b;height:calc(100vh + var(--gap))}.wide.gap:not(.desk){--R:max(var(--gap),var(--b))}.wide.gap:not(.desk) body{width:calc(100vh + var(--gap))}}
 /* ---------- a computer: the same view, with everything grown to suit the window (--u is one phone dot) ---------- */
 .desk{--u:clamp(1px,min(100vw/1150,100vh/640),2px);--m:calc(12*var(--u))}
 .wide.desk .long{display:none}.wide.desk .short{display:inline}
@@ -1374,7 +1379,7 @@ const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=
 const keep={get:k=>{ try{ return localStorage.getItem('mew-'+k); }catch{ return null; } },set:(k,v)=>{ try{ localStorage.setItem('mew-'+k,v); }catch{} }};
 const SMALL=matchMedia('(hover:none) and (pointer:coarse)').matches; let level=+keep.get('level')||0; if(keep.get('busy')==='1'){ level=Math.min(3,level+1); keep.set('level',level); }      // last time it never finished: try with less
 keep.set('busy','1'); addEventListener('pagehide',()=>keep.set('busy','0'));
-const note=x=>{ if(window.REPORT) fetch('/say?'+encodeURIComponent('Mew: '+x+' level '+level+' screen '+[innerWidth,innerHeight,devicePixelRatio]+' '+Math.round(performance.now())+' ms')).catch(()=>{}); }; note('start');
+const note=x=>{ if(window.REPORT) fetch('/say?'+encodeURIComponent('Mew: '+x+' level '+level+' screen '+[innerWidth,innerHeight,devicePixelRatio]+' of '+[screen.width,screen.height]+(document.documentElement.classList.contains('gap')?' filled':'')+' '+(navigator.userAgent.match(/OS [0-9_]+|Version.[0-9.]+/g)||[]).join(' ')+' '+Math.round(performance.now())+' ms')).catch(()=>{}); }; note('start');
 let boxW=0, boxH=0; const LV=[1,.8,.62,.5], pace={i:level,wait:200,n:0,sum:0,was:0,done:false}; let Q=LV[level]; const TOP=SMALL?2.2:2;
 new ResizeObserver(()=>{ boxW=cv.clientWidth; boxH=cv.clientHeight; pace.wait=60; }).observe(cv);
 // draws fewer dots if the phone or computer is struggling, and goes back if that did not help
