@@ -5,7 +5,8 @@
 <script>document.documentElement.className=matchMedia('(hover:none) and (pointer:coarse)').matches?'wide':'wide desk keys';   // desk: a computer, with a mouse and keys
 (()=>{ const h=document.documentElement, fit=()=>{ const gap=Math.max(screen.width,screen.height)-innerHeight;
   if(navigator.standalone!==true||innerWidth>innerHeight) h.classList.remove('gap'); else if(gap<=100){ h.style.setProperty('--gap',gap+'px'); h.classList.toggle('gap',gap>0); } };   // more than 100 is the keyboard
-  fit(); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,400)); })();</script>
+  fit(); addEventListener('resize',fit); addEventListener('orientationchange',()=>setTimeout(fit,400));
+  if(!h.classList.contains('desk')&&innerHeight>innerWidth) h.classList.add('intro'); })();</script>
 <style>
 :root{--h:338;--ink:#4b1231;--dim:#85445f;--lit:hsl(var(--h) 92% 74%);--glacier:hsl(calc(var(--h) - 6) 62% 42%);--edge:hsl(var(--h) 58% 84%);color-scheme:light;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -150,14 +151,21 @@ i{font-style:normal}.short{display:none}
 .wide .word.hit{background:hsl(calc(var(--h) - 6) 85% 52%/.72);box-shadow:inset 0 0 0 2.5px #fff;transform:scale(.95)}
 /* a web page may not turn an iPhone's screen by itself, so when the phone reports upright the whole view is drawn sideways */
 @media (orientation:portrait){
- .wide:not(.desk){--L:var(--t);--R:var(--b);--U:0px;--D:0px}
- .wide:not(.desk) body{inset:auto;left:0;top:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+ .wide:not(.desk){--long:100dvh;--L:var(--t);--R:var(--b);--U:0px;--D:0px}
+ .wide:not(.desk) body{inset:auto;left:0;top:0;width:var(--long);height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 }
 /* while typing or dictating with the phone upright, the box lines up with the phone's own keyboard, near the top */
 @media (orientation:portrait){.wide:not(.desk) .asking #askbox{left:calc(var(--L) + 10px);top:calc(100% - 12px);width:calc(100vw - 24px);margin:0;transform-origin:0 0;transform:rotate(-90deg)}.wide:not(.desk) .asking .word,.wide:not(.desk) .asking .modes,.wide:not(.desk) .asking #cap{visibility:hidden}}
-@media (orientation:portrait) and (display-mode:standalone){.wide:not(.desk) body{width:100vh;height:100vw}}
+@media (orientation:portrait) and (display-mode:standalone){.wide:not(.desk){--long:100vh}}
 /* the strip an iPhone leaves at the end of a Home Screen app: the picture covers it, the controls stop before it (.gap and --gap come from make.py) */
-@media (orientation:portrait){html.gap{background:#2b242b;height:calc(100vh + var(--gap))}.wide.gap:not(.desk){--R:max(var(--gap),var(--b))}.wide.gap:not(.desk) body{width:calc(100vh + var(--gap))}}
+@media (orientation:portrait){html.gap{background:#2b242b;height:calc(100vh + var(--gap))}.wide.gap:not(.desk){--long:calc(100vh + var(--gap));--R:max(var(--gap),var(--b))}}
+/* the first screen on an upright phone: Mew round the moon, drawn upright, fading to black at the end so the strip does not show (first.js, and "the first screen" in stage.js) */
+#first{display:none}#veil{position:absolute;inset:0;z-index:31;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}#veil.on{opacity:1}
+@media (orientation:portrait){html.intro.intro,.intro body,.intro #stage{background:#000}.intro #padside,.intro #cap,.intro #now,.intro #hint{visibility:hidden}
+ .intro #c,.intro #first{inset:auto;left:0;top:100%;width:100vw;height:var(--long);transform-origin:0 0;transform:rotate(-90deg)}
+ .intro #first{display:block;position:absolute;z-index:30;color:#fff;text-align:center;pointer-events:auto;outline-offset:-6px;background:linear-gradient(#0000 64%,#0006 76%,#000b 86%,#000 calc(100% - var(--gap,0px)))}
+ #first b,#first span{position:absolute;left:0;right:0}#first b{top:69%;font-size:min(42px,10.6vw);font-weight:800;letter-spacing:-.02em;line-height:1;text-shadow:0 0 26px #ff7cc1,0 2px 10px #000}#first span{top:77.5%;font-size:18px;font-weight:650;color:#ffd9ec;text-shadow:0 1px 8px #000;animation:tapme 2.4s ease-in-out infinite}}
+@keyframes tapme{50%{opacity:.5}}@media (prefers-reduced-motion:reduce){#first span{animation:none}#veil{transition:none}}
 /* ---------- a computer: the same view, with everything grown to suit the window (--u is one phone dot) ---------- */
 .desk{--u:clamp(1px,min(100vw/1150,100vh/640),2px);--m:calc(12*var(--u))}
 .wide.desk .long{display:none}.wide.desk .short{display:inline}
@@ -222,6 +230,7 @@ i{font-style:normal}.short{display:none}
 .wide .pad.wet .next{color:#bfeaff;opacity:1}.wide .pad.wet:not(.down){box-shadow:inset 0 0 0 1.5px #8fd6ff}.desk .pad.wet:not(.down){box-shadow:inset 0 0 0 calc(1.5*var(--u)) #8fd6ff}
 @container pad (max-height:385px){.wide:not(.desk) .word{padding-top:4px;padding-bottom:3px}.wide:not(.desk) .word kbd{font-size:12px}}
 </style></head><body>
+<button id="first"><b>Mew'd board</b><span>Tap to play</span></button><div id="veil"></div>
 <div id="padside"><div id="pad">
 <div class="sets" id="sets" role="group" aria-label="Music sets"></div>
 <div class="screen"><canvas id="scope"></canvas><div class="say" id="say" role="status">Press Play set, or tap the pads</div><div class="bpmbig" id="big"></div></div>
@@ -1461,6 +1470,10 @@ async function load(){
     else if(k<5){ float r=1.-x*x; c=mix(vec3(1.,.25,.6),vec3(1.,.7,.9),r*r*.5)*r*r*.62; } else { float r=1.-x*x; c=vec3(1.,.5,.2)*r*r*r*.13; } o=vec4(max(c*e,vec3(0.))*smoothstep(.03,.6,w),0.); }`);
   orP=prog(`${FV} uniform mat4 VP; uniform vec3 o,X,Y; uniform float r; out vec2 q; void main(){ q=Q[gl_VertexID]; gl_Position=VP*vec4(o+(X*q.x+Y*q.y)*r,1.); }`,
    `in vec2 q; uniform float k,t; out vec4 o; void main(){ float d=length(q), a=atan(q.y,q.x), z=1.-smoothstep(.7,1.,d); float ray=pow(.5+.5*sin(a*5.+t*3.1),7.)+.8*pow(.5+.5*sin(a*8.-t*4.3+1.),9.); vec3 c=vec3(1.,.95,.8)*exp(-d*d*95.)*1.5+vec3(1.,.58,.16)*exp(-d*d*24.)*.55+vec3(1.,.3,.45)*exp(-d*3.6)*.2+vec3(1.,.66,.34)*ray*exp(-d*4.4)*.4; float g=d-.42-.05*sin(t*9.); c+=vec3(1.,.5,.75)*exp(-g*g*900.)*.35*(1.-k*.3); o=vec4(c*z*k,0.); }`);
+  moonP=prog(`${FV} uniform mat4 VP; uniform vec3 o,X,Y; uniform float r; out vec2 q; void main(){ q=Q[gl_VertexID]; gl_Position=VP*vec4(o+(X*q.x+Y*q.y)*r,1.); }`,'in vec2 q; out vec4 o; void main(){ if(dot(q,q)>1.) discard; o=vec4(0.); }');
+  { const star=(fill,edge,glow)=>{ const k=document.createElement('canvas'); k.width=k.height=256; const g=k.getContext('2d'); g.lineJoin='round'; g.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, r=i%2?31:62; g[i?'lineTo':'moveTo'](128+Math.cos(a)*r,131+Math.sin(a)*r); } g.closePath(); g.shadowColor=glow; g.shadowBlur=46; g.strokeStyle=edge; g.lineWidth=20; g.stroke(); g.stroke(); g.shadowBlur=0; g.lineWidth=18; g.stroke(); const f=g.createRadialGradient(116,112,6,128,131,70); f.addColorStop(0,'#fff'); f.addColorStop(1,fill); g.fillStyle=f; g.strokeStyle=f; g.lineWidth=10; g.stroke(); g.fill();
+      const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); return t; };
+    paleT=star('#c3cdf7','#8f9be0','#7f8cff'); goldT=star('#ffd24d','#ffb52e','#ffb000'); }
   // stickers, drawn once: a letter Z, a heart, a star
   { const sticker=(edge,fill,w,shape)=>{ const k=document.createElement('canvas'); k.width=k.height=256; const g=k.getContext('2d'); g.lineJoin=g.lineCap='round'; g.strokeStyle=edge; g.lineWidth=w; g.beginPath(); shape(g); g.stroke(); if(fill[1]){ g.fillStyle=fill[0]; g.fill(); } else { g.strokeStyle=fill[0]; g.lineWidth=36; g.stroke(); }
       const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE); return t; };
@@ -1488,7 +1501,7 @@ function size(){ const r=Math.min(TOP,devicePixelRatio)*Q, w=Math.max(2,boxW*r|0
 let st={playing:false,on:[],hue:330,bpm:124,set:0,name:''}, on=new Set(), padSeen=0, queue=[], hue=330, T=clock(), lastHit=-1e9, riser=null, dropAt=-1e9, bubble=-1e9, seed=7;
 const beat={at:T,n:0,ms:484}, env={}, E=(k,tau)=>{ const e=env[k]; return e&&T>=e.at?e.v*Math.exp(-(T-e.at)/tau):0; };
 chan.onmessage=({data:m})=>{ if(m.k==='ping'){ padSeen=Date.now(); chan.postMessage({k:'here'}); }
-  if(m.k==='state'){ padSeen=Date.now(); if(!m.playing&&st.playing) riser=null; if(m.playing&&!st.playing){ cues=[]; seed=Math.random()*1e6|0; plan.k=-1; } st=m; on=new Set(m.on); tellHint(); } if(m.k==='hit') queue.push(m); if(m.k==='do'&&!st.playing) obey(m.n); };
+  if(m.k==='state'){ padSeen=Date.now(); if(!m.playing&&st.playing) riser=null; if(m.playing&&!st.playing){ cues=[]; seed=Math.random()*1e6|0; plan.k=-1; } st=m; on=new Set(m.on); tellHint(); } if(m.k==='hit') queue.push(m); if(m.k==='do'&&!st.playing) obey(m.n); if(m.k==='intro') setIntro(m.on); };
 chan.postMessage({k:'hello'}); setInterval(tellHint,1500);
 let quiet=false; function tellHint(){ hint.classList.toggle('off',ready); }
 
@@ -1641,6 +1654,8 @@ function cut(n,b0,beats,swing){ const t0=beat.at+(b0-beat.n)*beat.ms; old=swing?
 let sm=null;
 function soft(m,dt){ const qc=q=>[-q[0],-q[1],-q[2],q[3]], qi=[0,0,0,1]; if(!sm) sm={p:m.p,q:m.q,cp:[0,0,0],cq:qi}; const k=Math.exp(-dt*(T-dropAt<500?15:9)); sm.cp=mul(sm.cp,k); sm.cq=slerp(qi,sm.cq,k);
   if(len(sub(m.p,sm.p))>Math.max(.45,dt*27)) sm.cp=add(sm.cp,sub(sm.p,m.p)); const dq=qm(sm.q,qc(m.q)), an=2*Math.acos(Math.min(1,Math.abs(dq[3]))); if(an>Math.max(.75,dt*45)) sm.cq=qm(qm(sm.cq,sm.q),qc(m.q)); sm.p=m.p; sm.q=m.q; const q=qm(sm.cq,m.q), l=Math.hypot(...q); return {...m,p:add(m.p,sm.cp),q:q.map(x=>x/l)}; }
+function aim(e,l,tv,r=0){ const asp=FB.w/FB.h, z=unit(sub(e,l)); let x=unit(cross([0,1,0],z)), y=cross(z,x); const cr=Math.cos(r), sr=Math.sin(r); [x,y]=[add(mul(x,cr),mul(y,sr)),sub(mul(y,cr),mul(x,sr))]; const n=.6, f=26000;
+  return {e,x,y,z,far:1,VR:[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]],VP:m4([1/(tv*asp),0,0,0,0,1/tv,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0],[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]),px:FB.h/(2*tv)}; }
 function camera(dt,m){ const live=st.playing&&!calm, b=m.b;
   if(T>=cam.t0+cam.dur||(live&&cam.idle)){ if(live){ const n=on.size, fly=plan.b==='fly', k=Math.round(b/4)*4, long=n<=2; let pool=fly?['far','swoop','top','circle']:n<=2?['half','circle','left','orbit','push','sway']:['orbit','whip','side','half','swoop','rush','hero','front','top','sway','push','circle']; pool=pool.filter(x=>!lastShots.includes(x)); const pick=pool[Math.floor(rnd(shotN*13+seed*7)*pool.length)]; const at=cam.idle?b:k, beats=long?16:fly?8:rnd(shotN*3+seed)<.3?4:8, sm=pick!=='whip'&&pick!=='swoop'&&pick!=='rush'&&rnd(shotN*11+seed)<.42; cut(pick,at,beats,cam.idle||sm?1.6:0); }
     else { cut('circle',b,1); cam.t0=T; cam.dur=calm?60000:30000; cam.a=Math.atan2(...(v=>[v[0],v[2]])(last.p)); cam.d=calm?.35:.8*(shotN%2?1:-1); cam.idle=true; old={c:last,at:T,dur:2600}; } }
@@ -1651,6 +1666,22 @@ function camera(dt,m){ const live=st.playing&&!calm, b=m.b;
   return {e,x,y,z,far,VR:[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]],VP:m4([1/(tv*asp),0,0,0,0,1/tv,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0],[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]),px:FB.h/(2*tv)}; }
 let last={p:[0,10,20],l:C0,f:36,r:0};
 
+// ---------- the first screen on an upright phone: Mew flies round the moon and lights the stars ----------
+const MOON=unit([.3737,.2462,-.8943]), MR=.158, EYE=[-20,46,18], MX=unit(cross(MOON,[0,1,0])), MY=cross(MX,MOON), MD=30, LAP=7.4;   // where the moon hangs, how big it looks, and how far out Mew's ring is
+let intro=null, moonP, paleT, goldT;
+const ring=a=>{ const x=5.5*Math.sin(a), y=-2.3*Math.cos(a)+1.1*Math.sin(a)-.2, z=10*Math.cos(a); return add(add(EYE,mul(MOON,MD-z)),add(mul(MX,x),mul(MY,y))); };
+function flight(a){ const v=unit(sub(ring(a+.02),ring(a-.02))), up=Math.asin(clamp(v[1],-1,1)), w=.5+.5*Math.cos(a), face=Math.atan2(v[0],v[2]), cam=Math.atan2(-MOON[0],-MOON[2]); let d=cam-face; d-=TAU*Math.round(d/TAU);
+  return turned(yaw(face+d*(.16+.26*w)),pitch(-up*.7),roll(-.34*Math.sign(d)*(.3+.7*w)),pitch(1.42)); }
+const STARS=[-1.5,-.9,-.2,.28,.84,1.46].map((a,i)=>({a,i,p:add(ring(a),qv(flight(a),[i%2?.5:-.5,2.35,1.35])),hit:-1e9}));
+function setIntro(v){ if(!!v===!!intro) return; intro=v?{at:T,lap:0,all:-1e9}:null; for(const q of STARS) q.hit=-1e9; if(!v){ sm=null; ap=null; act={n:'',at:T,face:0}; cam={n:'swoop',t0:T,dur:3200,a:0,d:1,own:true}; old=null; } }
+function introMew(m){ const t=(T-intro.at)/1000, turn=t/LAP*TAU-2.6, a=((turn+Math.PI)%TAU+TAU)%TAU-Math.PI; let reach=0, side=0; for(const q of STARS){ let d=q.a-a; const n=clamp(1-Math.abs(d-.05)/.34); if(n>reach){ reach=n; side=q.i%2?1:-1; }
+    if(d<0&&d>-.3&&T-q.hit>LAP*500&&T>intro.all+1500){ q.hit=T; q.n=(q.n||0)+1; for(let i=0;i<34;i++){ const u=unit([R(),R(),R()]); bit(add(q.p,mul(u,.3)),mul(u,2.5+Math.random()*7),650+Math.random()*900,.35+Math.random()*.55,i%3?46+R(10):hue+R(30),{d:1.7,l:.84,g:-1.2}); } } }
+  const r=ease(reach), f=.5+.5*Math.sin(t*5.2), q=flight(a); return {...m,p:add(ring(a),[0,.22*Math.sin(t*2.1),0]),q,w:0,hd:[-.95-.1*r,.1*side*r,.12*Math.sin(t*.8)],arm:[.75+.15*f+(side>0?.9*r:0),.75+.15*f+(side<0?.9*r:0),-.35-(side>0?.8*r:0),-.35-(side<0?.8*r:0)],leg:[.75+.22*Math.sin(t*4.4),.75-.22*Math.sin(t*4.4),.06,-.06],tl:[.42,t*4.2,-.15],eye:r>.25||T-intro.all<1500?[.5,0]:m.eye,name:'moon',charge:0,sc:1}; }
+function introCam(){ const t=(T-intro.at)/1000, asp=FB.w/FB.h, tv=.3/Math.min(asp,.62), drift=calm?0:1, e=add(EYE,add(mul(MX,.7*Math.sin(t*.27)*drift),mul(MY,.4*Math.sin(t*.21+1)*drift))), low=.27*tv; return aim(e,add(e,sub(MOON,mul(MY,low))),tv,.012*Math.sin(t*.23)*drift); }
+function introStars(c,dt){ const t=T/1000, lit=STARS.filter(q=>T-q.hit<LAP*1000).length; if(lit===STARS.length&&T-intro.all>LAP*900&&STARS.every(q=>T-q.hit>240)){ intro.all=T; for(const q of STARS) for(let i=0;i<12;i++){ const u=unit([R(),R()+.4,R()]); bit(q.p,mul(u,3+Math.random()*8),900+Math.random()*900,.4+Math.random()*.5,46+R(14),{d:1.4,l:.86}); } }
+  gl.useProgram(zzP.p); const u=zzP.u; gl.bindVertexArray(QUAD); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(u.t,0); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.X,c.x); gl.uniform3fv(u.Y,c.y); const born=clamp((T-intro.at)/900), done=T-intro.all;
+  for(const q of STARS){ const h=T-q.hit, on=h<LAP*1000&&!(done>900&&q.hit<intro.all), pop=on?1+.5*Math.exp(-h/190)*Math.cos(h/75)+.15*Math.exp(-h/900):1, tw=.88+.12*Math.sin(t*2.6+q.i*1.9), w=.14*Math.sin(t*1.1+q.i)+(on?2.6*Math.exp(-h/420):0), r=(on?.92:.8)*pop*tw*ease(born), p=add(q.p,mul(c.y,.12*Math.sin(t*1.4+q.i*2.2))); gl.uniform3fv(u.o,p); gl.uniform2f(u.s,Math.max(.01,r*1.75),w); tex(0,on?goldT:paleT); gl.uniform1f(u.a,on?1:.8*tw); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+  gl.blendFunc(gl.ONE,gl.ONE); if(Math.random()<dt*26) bit(add(me.tip,[R(.4),R(.4),R(.4)]),[R(.5),-.4+R(.4),R(.5)],1500,.5,Math.random()<.4?46:hue+R(40),{l:.84,sw:.4}); if(Math.random()<dt*5){ const x=R(1)*.3, y=.1+Math.random()*.45; bit(add(EYE,mul(add(MOON,add(mul(MX,x),mul(MY,y))),70)),[0,0,0],1600,.8,220+R(40),{s:.4,l:.9}); } }
 // ---------- draw ----------
 let prev=clock(), fps=60, stat={}, spinA=0; const bitData=new Float32Array(700*8);
 function mewU(P,m){ gl.useProgram(P.p); tex(0,PTX); tex(1,NTX); gl.uniform1i(P.u.PT,0); gl.uniform1i(P.u.NT,1); gl.uniform4f(P.u.fa,...m.A,0); gl.uniform4f(P.u.fb,...m.B,0); gl.uniform1f(P.u.wb,m.w); gl.uniformMatrix3fv(P.u.rm,false,q2m(m.q).map(x=>x*Math.max(.001,m.sc??1))); gl.uniform3fv(P.u.rt,m.p); gl.uniform4f(P.u.hd,...m.hd,0); gl.uniform4fv(P.u.arm,m.arm); gl.uniform4fv(P.u.leg,m.leg); gl.uniform4f(P.u.tl,...m.tl,sb>.02?4.15+8*(1-sb):0);   // asleep: the bubble keeps the tail in
@@ -1672,7 +1703,7 @@ function point(m,i){ const g=(r,j)=>{ const a=(r[0]*NV+i)*3+j, b=(r[1]*NV+i)*3+j
 function frame(){ requestAnimationFrame(frame); const now=clock(); T=now+6; const dt=clamp((now-prev)/1000,0,.05); fps=lerp(fps,1000/Math.max(1,now-prev),.05); if(ready&&!gone) pacing(now-prev); prev=now; if(!ready||gone||!boxW) return; size(); draw(dt); }
 function draw(dt){
   const due=queue.filter(q=>q.at<=T); if(due.length){ queue=queue.filter(q=>q.at>T); due.sort((a,b)=>a.at-b.at).forEach(hit); } hue+=((((st.hue-hue)%360)+540)%360-180)*Math.min(1,dt*3);
-  silver(dt); const m=soft(obeyed(dance(dt),dt),dt), c=camera(dt,m), K=E('kick',150), CLP=E('clap',170), CH=Math.max(E('chord',420),E('vox',420),E('horn',420)), BS=E('bass',240), pad=st.playing&&(on.has('pad')||on.has('strings'))?1:0, drop=T>=dropAt?Math.exp(-(T-dropAt)/900):0, H=hue2(hue,.95,.62), H2=hue2(hue+40,.9,.62), box=[m.p[0]-.276*m.p[1],m.p[2]+.774*m.p[1],10];
+  silver(dt); if(intro){ idleAt=T+9000; if(!intro.go){ intro.go=1; intro.at=T; } } const m=intro?introMew(dance(dt)):soft(obeyed(dance(dt),dt),dt), c=intro?introCam():camera(dt,m), K=E('kick',150), CLP=E('clap',170), CH=Math.max(E('chord',420),E('vox',420),E('horn',420)), BS=E('bass',240), pad=st.playing&&(on.has('pad')||on.has('strings'))?1:0, drop=T>=dropAt?Math.exp(-(T-dropAt)/900):0, H=hue2(hue,.95,.62), H2=hue2(hue+40,.9,.62), box=[m.p[0]-.276*m.p[1],m.p[2]+.774*m.p[1],10];
   me={p:m.p,tip:point(m,0),hand:[add(m.p,qv(m.q,[1.1,1.7,.4])),add(m.p,qv(m.q,[-1.1,1.7,.4]))]}; hy.o=add(m.p,qv(m.q,[0,1.75,2.7])); extras(dt,m); const speed=len(sub(me.tip,draw.o||me.tip))/Math.max(dt,.004); draw.o=me.tip;
   if((speed>7&&/twirl|loop|spin|flip|uppercut|burst|fly/.test(m.name)&&Math.random()<dt*Math.min(50,speed*2.2))||(ga>.5&&Math.random()<dt*7)) bit(me.tip,[R(.7),R(.7)+.4,R(.7)],900,.62,hue+R(45),{l:.8}); if(m.charge>0) for(let i=0;i<2;i++){ const d=unit([R(),R(),R()]); bit(add(m.p,mul(d,8+Math.random()*4)),mul(d,-13),620,.6,hue+R(50)); } if(Math.random()<dt*(ga>.5?5:2.2)) bit(near(26,Math.random()*3),[R(.3),.8+Math.random(),R(.3)],3800,.34,hue+R(35),{sw:.7});
   // Mew's shadow, seen from the moon
@@ -1682,7 +1713,8 @@ function draw(dt){
   const arena=blend=>{ gl.bindVertexArray(vaoA); for(const a of A.mats){ if(!!a.blend!==blend) continue; gl.useProgram(a.p); const u=a.u; gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniformMatrix3fv(u.VR,false,c.VR); gl.uniform3fv(u.eye,c.e); gl.uniform1i(u.bb,a.bb); gl.uniform1i(u.env,a.env); let m0=[1,1,0,0],m1=[1,1,0,0],sl=[0,0]; if(a.anim===1||a.anim===2){ const f=q=>[q[0][0],q[1][1],q[0][2]+q[0][3],q[1][2]+q[1][3]]; if(a.tm[0]) m0=f(a.tm[0]); if(a.tm[1]) m1=f(a.tm[1]); sl=a.anim===1?[-sec*.0137%1,0]:[0,sec*.0027%1]; } if(a.anim===3) sl=[Math.floor(sec*9)/4,0]; gl.uniform4fv(u.m0,m0); gl.uniform4fv(u.m1,m1); gl.uniform2fv(u.slide,sl); gl.uniform1f(u.at,a.at/255); gl.uniform3f(u.tint,dim,dim,dim); gl.uniform3fv(u.wash,wash); gl.uniform4f(u.pool,HOME[0],HOME[2],42,0);
       a.ts.forEach(([s,t,sm])=>{ tex(s,t); gl.bindSampler(s,sm); gl.uniform1i(u['t'+s],s); }); if(a.blend){ const Z=[gl.ZERO,gl.ONE,gl.SRC_COLOR,gl.ONE_MINUS_SRC_COLOR,gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.DST_ALPHA,gl.ONE_MINUS_DST_ALPHA]; gl.enable(gl.BLEND); gl.blendFunc(Z[a.blend[1]],Z[a.blend[0]]); } else gl.disable(gl.BLEND); gl.depthMask(!!a.zw); gl.drawElements(gl.TRIANGLES,a.cnt,gl.UNSIGNED_INT,a.off*4); pass++; } for(let i=0;i<4;i++) gl.bindSampler(i,null); };
   arena(false); gl.disable(gl.BLEND); gl.depthMask(true);
-  mewU(mewP,m); { const u=mewP.u; gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniformMatrix3fv(u.VR,false,c.VR); gl.uniform3fv(u.eye,c.e); gl.uniform2fv(u.eyeo,m.eye); [['body',2],['eyes',3],['rim',4]].forEach(([k,i])=>{ tex(i,T3[k]); gl.uniform1i(u[k],i); }); gl.uniform3fv(u.aura,mul(H,.10+.22*CH+.07*K*ga+.6*m.charge+.6*drop+.06*pad).map((x,i)=>x+gust*[.55,.6,.75][i]+(hy.f*.5+hy.c*.3)*(hy.wet?[.3,.66,1]:[1,.62,.3])[i])); gl.uniform3fv(u.spot,mul(mix3([1,.86,.93],H,.45),.05*ga+.05*CLP+.03*K*ga+.12*drop)); gl.uniform1f(u.flash,CLP+drop); gl.drawElements(gl.TRIANGLES,nTri,gl.UNSIGNED_SHORT,0); }
+  if(intro){ gl.useProgram(moonP.p); const u=moonP.u; gl.colorMask(false,false,false,false); gl.bindVertexArray(QUAD); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.o,add(c.e,mul(MOON,MD))); gl.uniform3fv(u.X,MX); gl.uniform3fv(u.Y,MY); gl.uniform1f(u.r,MR*MD); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); gl.colorMask(true,true,true,true); }
+  mewU(mewP,m); { const u=mewP.u; gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniformMatrix3fv(u.VR,false,c.VR); gl.uniform3fv(u.eye,c.e); gl.uniform2fv(u.eyeo,m.eye); [['body',2],['eyes',3],['rim',4]].forEach(([k,i])=>{ tex(i,T3[k]); gl.uniform1i(u[k],i); }); gl.uniform3fv(u.aura,mul(H,.10+.22*CH+.07*K*ga+.6*m.charge+.6*drop+.06*pad).map((x,i)=>x+gust*[.55,.6,.75][i]+(hy.f*.5+hy.c*.3)*(hy.wet?[.3,.66,1]:[1,.62,.3])[i])); gl.uniform3fv(u.spot,add(intro?[.34,.27,.3]:[0,0,0],mul(mix3([1,.86,.93],H,.45),.05*ga+.05*CLP+.03*K*ga+.12*drop))); gl.uniform1f(u.flash,CLP+drop); gl.drawElements(gl.TRIANGLES,nTri,gl.UNSIGNED_SHORT,0); }
   arena(true); gl.enable(gl.BLEND); gl.depthMask(false); gl.bindVertexArray(QUAD);
   // shadow and light on the floor
   gl.useProgram(groundP.p); { const u=groundP.u; gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3f(u.at,HOME[0],HOME[2],95); tex(5,SH.t); gl.uniform1i(u.sh,5); gl.uniform4f(u.box,...box,0); gl.uniform2f(u.home,HOME[0],HOME[2]); const rg=new Float32Array(32), rc=new Float32Array(24); while(rings.length&&T-rings[0].at>1500) rings.shift(); rings.slice(-8).forEach((q,i)=>{ const a=(T-q.at)/1050; if(a<0||a>1) return; rg.set([3+(1-Math.pow(1-a,2))*46*q.s,q.v*(1-a)*(1-a)*.55*(ga>.3||q.v>1?1:.75),.7+2.4*a,0],i*4); rc.set(hue2(q.h,.95,.62),i*3); }); gl.uniform4fv(u.ring,rg); gl.uniform3fv(u.rc,rc); gl.uniform3fv(u.glow,mul(H,.03+.09*K+.06*BS+.08*CH+.25*m.charge+.4*drop)); spinA+=dt*(.5+2.2*m.charge)*(1+ga); gl.uniform1f(u.spin,spinA*2); gl.uniform3fv(u.petal,mul(H,ga*(.03+.12*CH+.05*pad)+.22*m.charge)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
@@ -1701,6 +1733,7 @@ function draw(dt){
   // pounce burst, stars when dizzy
   { while(love.length&&T-love[0].at>2300) love.shift(); while(tears.length&&T-tears[0].at>1300) tears.shift(); if(love.length||stars.length||tears.length){ gl.useProgram(zzP.p); const u=zzP.u; gl.bindVertexArray(QUAD); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(u.t,0); gl.uniformMatrix4fv(u.VP,false,c.VP); gl.uniform3fv(u.X,c.x); gl.uniform3fv(u.Y,c.y); const put=(p,r,w,a)=>{ gl.uniform3fv(u.o,p); gl.uniform2f(u.s,r,w); gl.uniform1f(u.a,Math.max(0,a)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
     tex(0,dropT); for(const q of tears){ const s=(T-q.at)/1000, k=s/1.3, p=add(q.p,mul(q.v,s)); p[1]=Math.max(.3,p[1]-5.2*s*s); put(p,q.r*Math.min(1,.3+k*6),-.5*dot(q.v,c.x)/3*(1-k),1-ease((k-.75)/.25)); } tex(0,starT); for(const q of stars) put(q.p,q.r,.35*Math.sin(q.w),q.a); tex(0,heartT); for(const q of love){ const k=(T-q.at)/2300, s=(T-q.at)/1000, pop=1-Math.pow(1-Math.min(1,k*8),3); put(add(q.p,add(mul(q.v,s),mul(c.x,.22*Math.sin(s*5+q.ph)))),q.r*pop*(1+.5*k)*(1+.07*Math.sin(s*13)),q.w+.18*Math.sin(s*5+q.ph),1-ease((k-.7)/.3)); } gl.blendFunc(gl.ONE,gl.ONE); } }
+  if(intro) introStars(c,dt);
   // sparkles
   let n=0; for(const q of bits){ if(q.life<=0) continue; q.life-=dt*1000; if(q.life<=0) continue; q.v[1]+=q.g*dt; const dr=Math.exp(-q.d*dt); q.v=mul(q.v,dr); if(q.sw){ q.v[0]+=Math.sin(T/420+q.ph)*q.sw*dt*3; q.v[2]+=Math.cos(T/420+q.ph)*q.sw*dt*3; } q.p=add(q.p,mul(q.v,dt)); if(q.p[1]<.25) q.p[1]=.25; const a=q.life/q.max, f=.8*Math.min(1,a*2.2)*Math.min(1,(1-a)*9); bitData.set([...q.p,q.size*(.55+.45*a)*2.1,...q.c,f*(.8+.2*Math.sin(T/60+q.ph))],n*8); n++; }
   if(n){ gl.useProgram(bitP.p); gl.bindVertexArray(vaoB); gl.bindBuffer(gl.ARRAY_BUFFER,bitBuf); gl.bufferSubData(gl.ARRAY_BUFFER,0,bitData.subarray(0,n*8)); gl.uniformMatrix4fv(bitP.u.VP,false,c.VP); gl.uniform1f(bitP.u.px,c.px); gl.drawArrays(gl.POINTS,0,n); }
@@ -1853,6 +1886,15 @@ const named=()=>{ $('#setname').textContent=E.SETS[E.S.set].name; }; E.onChange(
 addEventListener('keydown',e=>{ if(!TOUCH||e.repeat||e.ctrlKey||e.altKey||e.metaKey) return;
   if(talking||KEYS.indexOf(e.code)<0&&!/^(Space|ArrowLeft|ArrowRight)$/.test(e.code)) return; if(!typed){ typed=true; page.classList.add('keys'); if(!E.S.playing) tell(line()); }
   setTimeout(()=>{ if(E.ac&&E.ac.state!=='running') say('Tap the screen once to turn the sound on',1); },700); },true);
+})();
+(()=>{ 'use strict';
+// The first screen on an upright phone: Mew flies round the moon and lights the stars (drawn by stage.js). A tap or a key opens the pads, and so does turning the phone.
+const root=document.documentElement, first=document.getElementById('first'), veil=document.getElementById('veil');
+if(root.classList.contains('intro')){ let left=false; BUS.a.postMessage({k:'intro',on:1});
+  const open=()=>{ root.classList.remove('intro'); BUS.a.postMessage({k:'intro',on:0}); };
+  const leave=fade=>{ if(left) return; left=true; if(!fade){ open(); return; } veil.classList.add('on'); setTimeout(()=>{ open(); setTimeout(()=>veil.classList.remove('on'),140); },260); };   // fades through black, because the picture turns
+  const turned=()=>{ if(innerWidth>innerHeight) leave(false); };
+  first.addEventListener('click',()=>leave(true)); addEventListener('keydown',()=>leave(false),{capture:true,once:true}); addEventListener('resize',turned); addEventListener('orientationchange',()=>setTimeout(turned,80)); }
 })();
 }
 </script>
